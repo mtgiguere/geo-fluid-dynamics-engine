@@ -1,0 +1,117 @@
+measure_id,plan_for,fips,county,expected_share,mean_gap,expected_votes,votes_per_point,margin_votes,headroom_votes,votes_at_risk_midterm,bucket,priority
+mo_20261103_amendment_7,conservative side (YES),29183,St. Charles,0.4357,0.0157,170128.0,1701.28,-10937.7973,2672.4427,1701.1026,persuade,1
+mo_20261103_amendment_7,conservative side (YES),29095,Jackson,0.4222,0.0022,145354.0,1453.54,-11309.4057,318.9143,1103.2827,persuade,2
+mo_20261103_amendment_7,conservative side (YES),29077,Greene,0.4234,0.0034,114129.0,1141.29,-8736.954,393.366,2236.228,persuade,3
+mo_20261103_amendment_7,conservative side (YES),29047,Clay,0.4423,0.0223,94921.0,949.21,-5476.5483,2117.1317,2308.0646,persuade,4
+mo_20261103_amendment_7,conservative side (YES),29099,Jefferson,0.4262,0.0062,88015.0,880.15,-6494.6258,546.5742,795.1514,persuade,5
+mo_20261103_amendment_7,conservative side (YES),29019,Boone,0.4216,0.0016,71172.0,711.72,-5579.5056,114.2544,1752.1925,persuade,6
+mo_20261103_amendment_7,conservative side (YES),29165,Platte,0.449,0.029,43455.0,434.55,-2215.9166,1260.4834,688.84,persuade,7
+mo_20261103_amendment_7,conservative side (YES),29037,Cass,0.4752,0.0552,42975.0,429.75,-1065.9948,2372.0052,982.0643,persuade,8
+mo_20261103_amendment_7,conservative side (YES),29071,Franklin,0.434,0.014,41850.0,418.5,-2760.8647,587.1353,726.95,persuade,9
+mo_20261103_amendment_7,conservative side (YES),29097,Jasper,0.4557,0.0357,39458.0,394.58,-1747.7355,1408.9045,0.0,persuade,10
+mo_20261103_amendment_7,conservative side (YES),29043,Christian,0.4246,0.0046,35617.0,356.17,-2686.7085,162.6515,450.8011,persuade,11
+mo_20261103_amendment_7,conservative side (YES),29051,Cole,0.422,0.002,32755.0,327.55,-2555.0199,65.3801,0.0,persuade,12
+mo_20261103_amendment_7,conservative side (YES),29031,Cape Girardeau,0.4253,0.0053,31411.0,314.11,-2347.9526,164.9274,379.7835,persuade,13
+mo_20261103_amendment_7,conservative side (YES),29021,Buchanan,0.4573,0.0373,29481.0,294.81,-1260.0021,1098.4779,0.0,persuade,14
+mo_20261103_amendment_7,conservative side (YES),29145,Newton,0.4344,0.0144,22162.0,221.62,-1454.8603,318.0997,0.0,persuade,15
+mo_20261103_amendment_7,conservative side (YES),29187,St. Francois,0.4238,0.0038,21258.0,212.58,-1620.7632,79.8768,531.495,persuade,16
+mo_20261103_amendment_7,conservative side (YES),29113,Lincoln,0.442,0.022,20935.0,209.35,-1215.1996,459.6004,189.7584,persuade,17
+mo_20261103_amendment_7,conservative side (YES),29213,Taney,0.4728,0.0528,20012.0,200.12,-545.2383,1055.7217,691.3347,persuade,18
+mo_20261103_amendment_7,conservative side (YES),29101,Johnson,0.4424,0.0224,17390.0,173.9,-1001.4646,389.7354,226.6936,persuade,19
+mo_20261103_amendment_7,conservative side (YES),29027,Callaway,0.4452,0.0252,16730.0,167.3,-917.3256,421.0744,0.0,persuade,20
+mo_20261103_amendment_7,conservative side (YES),29159,Pettis,0.459,0.039,14798.0,147.98,-606.7173,577.1227,255.9615,persuade,21
+mo_20261103_amendment_7,conservative side (YES),29209,Stone,0.4626,0.0426,14478.0,144.78,-541.236,617.004,613.9907,persuade,22
+mo_20261103_amendment_7,conservative side (YES),29225,Webster,0.4331,0.0131,14235.0,142.35,-952.2313,186.5687,7.4692,persuade,23
+mo_20261103_amendment_7,conservative side (YES),29109,Lawrence,0.4265,0.0065,13752.0,137.52,-1011.2795,88.8805,0.0,persuade,24
+mo_20261103_amendment_7,conservative side (YES),29219,Warren,0.4307,0.0107,13656.0,136.56,-945.8079,146.6721,277.0836,persuade,25
+mo_20261103_amendment_7,conservative side (YES),29107,Lafayette,0.4466,0.0266,13157.0,131.57,-702.0045,350.5555,185.0907,persuade,26
+mo_20261103_amendment_7,conservative side (YES),29169,Pulaski,0.4416,0.0216,10649.0,106.49,-621.8058,230.1142,0.0,persuade,27
+mo_20261103_amendment_7,conservative side (YES),29127,Marion,0.4316,0.0116,10469.0,104.69,-716.5289,120.9911,107.0559,persuade,28
+mo_20261103_amendment_7,conservative side (YES),29177,Ray,0.4447,0.0247,9229.0,92.29,-510.138,228.182,169.8419,persuade,29
+mo_20261103_amendment_7,conservative side (YES),29175,Randolph,0.4801,0.0601,8681.0,86.81,-172.4281,522.0519,19.876,persuade,30
+mo_20261103_amendment_7,conservative side (YES),29049,Clinton,0.4392,0.0192,8470.0,84.7,-515.0468,162.5532,50.8045,persuade,31
+mo_20261103_amendment_7,conservative side (YES),29007,Audrain,0.4616,0.0416,8447.0,84.47,-324.7634,350.9966,0.0,persuade,32
+mo_20261103_amendment_7,conservative side (YES),29083,Henry,0.4614,0.0414,8428.0,84.28,-325.3811,348.8589,110.2548,persuade,33
+mo_20261103_amendment_7,conservative side (YES),29015,Benton,0.4285,0.0085,8185.0,81.85,-585.5482,69.2518,152.5588,persuade,34
+mo_20261103_amendment_7,conservative side (YES),29195,Saline,0.4247,0.0047,7675.0,76.75,-577.835,36.165,0.0,persuade,35
+mo_20261103_amendment_7,conservative side (YES),29069,Dunklin,0.4734,0.0534,7603.0,76.03,-201.9919,406.2481,0.0,persuade,36
+mo_20261103_amendment_7,conservative side (YES),29003,Andrew,0.4639,0.0439,7443.0,74.43,-268.3983,327.0417,0.0,persuade,37
+mo_20261103_amendment_7,conservative side (YES),29217,Vernon,0.4283,0.0083,6985.0,69.85,-501.0618,57.7382,0.0,persuade,38
+mo_20261103_amendment_7,conservative side (YES),29053,Cooper,0.4769,0.0569,6726.0,67.26,-155.6479,382.4321,0.0,persuade,39
+mo_20261103_amendment_7,conservative side (YES),29013,Bates,0.4624,0.0424,6521.0,65.21,-245.2723,276.4077,132.2212,persuade,40
+mo_20261103_amendment_7,conservative side (YES),29119,McDonald,0.4426,0.0226,6414.0,64.14,-367.9183,145.2017,0.0,persuade,41
+mo_20261103_amendment_7,conservative side (YES),29121,Macon,0.4238,0.0038,6366.0,63.66,-485.0979,24.1821,0.0,persuade,42
+mo_20261103_amendment_7,conservative side (YES),29163,Pike,0.4202,0.0002,6088.0,60.88,-485.5673,1.4727,0.0,persuade,43
+mo_20261103_amendment_7,conservative side (YES),29135,Moniteau,0.426,0.006,5624.0,56.24,-416.374,33.546,0.0,persuade,44
+mo_20261103_amendment_7,conservative side (YES),29143,New Madrid,0.4579,0.0379,5482.0,54.82,-230.7586,207.8014,10.014,persuade,45
+mo_20261103_amendment_7,conservative side (YES),29067,Douglas,0.4268,0.0068,5440.0,54.4,-398.1279,37.0721,0.0,persuade,46
+mo_20261103_amendment_7,conservative side (YES),29039,Cedar,0.4326,0.0126,5321.0,53.21,-358.4688,67.2112,2.9553,persuade,47
+mo_20261103_amendment_7,conservative side (YES),29117,Livingston,0.451,0.031,5038.0,50.38,-246.8427,156.1973,0.0,persuade,48
+mo_20261103_amendment_7,conservative side (YES),29011,Barton,0.4475,0.0275,4935.0,49.35,-259.1713,135.6287,0.0,persuade,49
+mo_20261103_amendment_7,conservative side (YES),29139,Montgomery,0.428,0.008,4606.0,46.06,-331.8254,36.6546,112.1789,persuade,50
+mo_20261103_amendment_7,conservative side (YES),29115,Linn,0.435,0.015,4548.0,45.48,-295.6344,68.2056,0.0,persuade,51
+mo_20261103_amendment_7,conservative side (YES),29173,Ralls,0.4309,0.0109,4257.0,42.57,-294.0726,46.4874,0.0,persuade,52
+mo_20261103_amendment_7,conservative side (YES),29089,Howard,0.4448,0.0248,4062.0,40.62,-224.2786,100.6814,0.0,persuade,53
+mo_20261103_amendment_7,conservative side (YES),29185,St. Clair,0.4316,0.0116,4023.0,40.23,-275.1521,46.6879,0.0,persuade,54
+mo_20261103_amendment_7,conservative side (YES),29155,Pemiscot,0.5457,0.1257,3811.0,38.11,174.0447,478.9247,0.0,persuade,55
+mo_20261103_amendment_7,conservative side (YES),29063,Dekalb,0.4301,0.0101,3715.0,37.15,-259.8185,37.3815,0.0,persuade,56
+mo_20261103_amendment_7,conservative side (YES),29025,Caldwell,0.4224,0.0024,3698.0,36.98,-287.0522,8.7878,38.6579,persuade,57
+mo_20261103_amendment_7,conservative side (YES),29133,Mississippi,0.4371,0.0171,3681.0,36.81,-231.3684,63.1116,0.0,persuade,58
+mo_20261103_amendment_7,conservative side (YES),29033,Carroll,0.4293,0.0093,3645.0,36.45,-257.539,34.061,0.0,persuade,59
+mo_20261103_amendment_7,conservative side (YES),29079,Grundy,0.4213,0.0013,3544.0,35.44,-278.9083,4.6117,0.0,persuade,60
+mo_20261103_amendment_7,conservative side (YES),29137,Monroe,0.4336,0.0136,3541.0,35.41,-235.1666,48.1134,0.0,persuade,61
+mo_20261103_amendment_7,conservative side (YES),29111,Lewis,0.468,0.048,3403.0,34.03,-108.813,163.427,10.7328,persuade,62
+mo_20261103_amendment_7,conservative side (YES),29057,Dade,0.4263,0.0063,3286.0,32.86,-242.089,20.791,0.0,persuade,63
+mo_20261103_amendment_7,conservative side (YES),29041,Chariton,0.432,0.012,3233.0,32.33,-219.6915,38.9485,0.0,persuade,64
+mo_20261103_amendment_7,conservative side (YES),29061,Daviess,0.4356,0.0156,2939.0,29.39,-189.1603,45.9597,0.0,persuade,65
+mo_20261103_amendment_7,conservative side (YES),29081,Harrison,0.4274,0.0074,2782.0,27.82,-202.0717,20.4883,0.0,persuade,66
+mo_20261103_amendment_7,conservative side (YES),29045,Clark,0.4687,0.0487,2608.0,26.08,-81.5697,127.0703,0.0,persuade,67
+mo_20261103_amendment_7,conservative side (YES),29205,Shelby,0.4652,0.0452,2608.0,26.08,-90.768,117.872,0.0,persuade,68
+mo_20261103_amendment_7,conservative side (YES),29075,Gentry,0.4608,0.0408,2484.0,24.84,-97.4243,101.2957,0.0,persuade,69
+mo_20261103_amendment_7,conservative side (YES),29005,Atchison,0.4546,0.0346,2163.0,21.63,-98.1269,74.9131,0.0,persuade,70
+mo_20261103_amendment_7,conservative side (YES),29171,Putnam,0.4342,0.0142,1821.0,18.21,-119.7938,25.8862,0.0,persuade,71
+mo_20261103_amendment_7,conservative side (YES),29197,Schuyler,0.4386,0.0186,1549.0,15.49,-95.1121,28.8079,0.0,persuade,72
+mo_20261103_amendment_7,conservative side (YES),29103,Knox,0.4314,0.0114,1509.0,15.09,-103.4858,17.2342,0.0,persuade,73
+mo_20261103_amendment_7,conservative side (YES),29129,Mercer,0.4284,0.0084,1338.0,13.38,-95.8054,11.2346,0.0,persuade,74
+mo_20261103_amendment_7,conservative side (YES),29189,St. Louis County,0.4075,-0.0125,441663.0,4416.63,-40840.1033,-5507.0633,0.0,hard,75
+mo_20261103_amendment_7,conservative side (YES),29510,St. Louis City,0.3452,-0.0748,111718.0,1117.18,-17292.3116,-8354.8716,0.0,hard,76
+mo_20261103_amendment_7,conservative side (YES),2938000,Kansas City,0.3608,-0.0592,110649.0,1106.49,-15398.3557,-6546.4357,0.0,hard,77
+mo_20261103_amendment_7,conservative side (YES),29029,Camden,0.4043,-0.0157,19542.0,195.42,-1870.5523,-307.1923,377.247,hard,78
+mo_20261103_amendment_7,conservative side (YES),29161,Phelps,0.4099,-0.0101,14992.0,149.92,-1350.9459,-151.5859,215.5297,hard,79
+mo_20261103_amendment_7,conservative side (YES),29091,Howell,0.3701,-0.0499,14144.0,141.44,-1836.664,-705.144,0.0,hard,80
+mo_20261103_amendment_7,conservative side (YES),29201,Scott,0.4038,-0.0162,13953.0,139.53,-1342.5699,-226.3299,0.0,hard,81
+mo_20261103_amendment_7,conservative side (YES),29023,Butler,0.4065,-0.0135,13524.0,135.24,-1265.1506,-183.2306,0.0,hard,82
+mo_20261103_amendment_7,conservative side (YES),29105,Laclede,0.4187,-0.0013,13280.0,132.8,-1079.1569,-16.7569,0.0,hard,83
+mo_20261103_amendment_7,conservative side (YES),29009,Barry,0.4189,-0.0011,11919.0,119.19,-966.4152,-12.8952,115.5025,hard,84
+mo_20261103_amendment_7,conservative side (YES),29167,Polk,0.3978,-0.0222,11008.0,110.08,-1124.7514,-244.1114,0.0,hard,85
+mo_20261103_amendment_7,conservative side (YES),29207,Stoddard,0.3939,-0.0261,10541.0,105.41,-1118.8369,-275.5569,0.0,hard,86
+mo_20261103_amendment_7,conservative side (YES),29131,Miller,0.3939,-0.0261,9549.0,95.49,-1013.0624,-249.1424,0.0,hard,87
+mo_20261103_amendment_7,conservative side (YES),29215,Texas,0.3817,-0.0383,9133.0,91.33,-1080.0955,-349.4555,0.0,hard,88
+mo_20261103_amendment_7,conservative side (YES),29001,Adair,0.4012,-0.0188,8480.0,84.8,-837.5995,-159.1995,63.7311,hard,89
+mo_20261103_amendment_7,conservative side (YES),29055,Crawford,0.3947,-0.0253,8301.0,83.01,-874.1224,-210.0424,4.6548,hard,90
+mo_20261103_amendment_7,conservative side (YES),29141,Morgan,0.4086,-0.0114,7613.0,76.13,-695.6287,-86.5887,28.9388,hard,91
+mo_20261103_amendment_7,conservative side (YES),29147,Nodaway,0.4027,-0.0173,7581.0,75.81,-737.3905,-130.9105,0.0,hard,92
+mo_20261103_amendment_7,conservative side (YES),29186,Ste. Genevieve,0.4069,-0.0131,7158.0,71.58,-666.2517,-93.6117,250.8184,hard,93
+mo_20261103_amendment_7,conservative side (YES),29221,Washington,0.4115,-0.0085,7118.0,71.18,-629.7753,-60.3353,14.0471,hard,94
+mo_20261103_amendment_7,conservative side (YES),29157,Perry,0.3954,-0.0246,6965.0,69.65,-728.525,-171.325,287.8739,hard,95
+mo_20261103_amendment_7,conservative side (YES),29229,Wright,0.3823,-0.0377,6683.0,66.83,-786.8617,-252.2217,0.0,hard,96
+mo_20261103_amendment_7,conservative side (YES),29059,Dallas,0.4037,-0.0163,6328.0,63.28,-609.1766,-102.9366,0.0,hard,97
+mo_20261103_amendment_7,conservative side (YES),29073,Gasconade,0.3989,-0.0211,6209.0,62.09,-627.7348,-131.0148,0.0,hard,98
+mo_20261103_amendment_7,conservative side (YES),29151,Osage,0.3862,-0.0338,5854.0,58.54,-666.3087,-197.9887,0.0,hard,99
+mo_20261103_amendment_7,conservative side (YES),29065,Dent,0.3894,-0.0306,5849.0,58.49,-646.7712,-178.8512,0.0,hard,100
+mo_20261103_amendment_7,conservative side (YES),29017,Bollinger,0.3958,-0.0242,4646.0,46.46,-483.9744,-112.2944,0.0,hard,101
+mo_20261103_amendment_7,conservative side (YES),29223,Wayne,0.3808,-0.0392,4526.0,45.26,-539.503,-177.423,0.0,hard,102
+mo_20261103_amendment_7,conservative side (YES),29181,Ripley,0.3838,-0.0362,4306.0,43.06,-500.1648,-155.6848,18.1511,hard,103
+mo_20261103_amendment_7,conservative side (YES),29123,Madison,0.3814,-0.0386,4285.0,42.85,-508.04,-165.24,0.0,hard,104
+mo_20261103_amendment_7,conservative side (YES),29085,Hickory,0.3924,-0.0276,4021.0,40.21,-432.5198,-110.8398,0.0,hard,105
+mo_20261103_amendment_7,conservative side (YES),29153,Ozark,0.4025,-0.0175,3895.0,38.95,-379.5744,-67.9744,0.0,hard,106
+mo_20261103_amendment_7,conservative side (YES),29125,Maries,0.3473,-0.0727,3839.0,38.39,-586.2419,-279.1219,0.0,hard,107
+mo_20261103_amendment_7,conservative side (YES),29149,Oregon,0.4093,-0.0107,3643.0,36.43,-330.3959,-38.9559,0.0,hard,108
+mo_20261103_amendment_7,conservative side (YES),29093,Iron,0.3946,-0.0254,3442.0,34.42,-362.8368,-87.4768,0.0,hard,109
+mo_20261103_amendment_7,conservative side (YES),29203,Shannon,0.3454,-0.0746,3083.0,30.83,-476.4901,-229.8501,0.0,hard,110
+mo_20261103_amendment_7,conservative side (YES),29179,Reynolds,0.3468,-0.0732,2426.0,24.26,-371.7382,-177.6582,0.0,hard,111
+mo_20261103_amendment_7,conservative side (YES),29035,Carter,0.39,-0.03,2252.0,22.52,-247.7212,-67.5612,0.0,hard,112
+mo_20261103_amendment_7,conservative side (YES),29211,Sullivan,0.4187,-0.0013,1913.0,19.13,-155.4532,-2.4132,0.0,hard,113
+mo_20261103_amendment_7,conservative side (YES),29087,Holt,0.417,-0.003,1880.0,18.8,-155.9881,-5.5881,0.0,hard,114
+mo_20261103_amendment_7,conservative side (YES),29199,Scotland,0.393,-0.027,1542.0,15.42,-164.9881,-41.6281,0.0,hard,115
+mo_20261103_amendment_7,conservative side (YES),29227,Worth,0.4166,-0.0034,896.0,8.96,-74.7625,-3.0825,0.0,hard,116

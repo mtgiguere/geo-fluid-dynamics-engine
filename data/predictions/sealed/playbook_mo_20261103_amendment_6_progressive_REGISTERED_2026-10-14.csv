@@ -1,0 +1,117 @@
+measure_id,plan_for,fips,county,expected_share,mean_gap,expected_votes,votes_per_point,margin_votes,headroom_votes,votes_at_risk_midterm,bucket,priority
+mo_20261103_amendment_6,progressive side (YES),29071,Franklin,0.5691,-0.0509,41850.0,418.5,2892.9928,-2129.0072,0.0,persuade,1
+mo_20261103_amendment_6,progressive side (YES),29097,Jasper,0.5344,-0.0856,39458.0,394.58,1357.9225,-3377.0375,1073.7225,persuade,2
+mo_20261103_amendment_6,progressive side (YES),29043,Christian,0.5658,-0.0542,35617.0,356.17,2342.3444,-1931.6956,0.0,persuade,3
+mo_20261103_amendment_6,progressive side (YES),29031,Cape Girardeau,0.5753,-0.0447,31411.0,314.11,2364.2702,-1405.0498,0.0,persuade,4
+mo_20261103_amendment_6,progressive side (YES),29145,Newton,0.5139,-0.1061,22162.0,221.62,308.5097,-2350.9303,626.9828,persuade,5
+mo_20261103_amendment_6,progressive side (YES),29113,Lincoln,0.5634,-0.0566,20935.0,209.35,1328.298,-1183.902,0.0,persuade,6
+mo_20261103_amendment_6,progressive side (YES),29213,Taney,0.546,-0.074,20012.0,200.12,919.9417,-1481.4983,0.0,persuade,7
+mo_20261103_amendment_6,progressive side (YES),29209,Stone,0.5757,-0.0443,14478.0,144.78,1096.2944,-641.0656,0.0,persuade,8
+mo_20261103_amendment_6,progressive side (YES),29225,Webster,0.5618,-0.0582,14235.0,142.35,880.3049,-827.8951,0.0,persuade,9
+mo_20261103_amendment_6,progressive side (YES),29091,Howell,0.561,-0.059,14144.0,141.44,862.8632,-834.4168,252.1936,persuade,10
+mo_20261103_amendment_6,progressive side (YES),29201,Scott,0.5269,-0.0931,13953.0,139.53,374.7721,-1299.5879,250.1391,persuade,11
+mo_20261103_amendment_6,progressive side (YES),29109,Lawrence,0.5753,-0.0447,13752.0,137.52,1036.0519,-614.1881,53.5479,persuade,12
+mo_20261103_amendment_6,progressive side (YES),29219,Warren,0.5626,-0.0574,13656.0,136.56,854.2475,-784.4725,0.0,persuade,13
+mo_20261103_amendment_6,progressive side (YES),29023,Butler,0.5646,-0.0554,13524.0,135.24,873.1042,-749.7758,361.3013,persuade,14
+mo_20261103_amendment_6,progressive side (YES),29105,Laclede,0.5154,-0.1046,13280.0,132.8,204.2633,-1389.3367,442.3434,persuade,15
+mo_20261103_amendment_6,progressive side (YES),29169,Pulaski,0.5768,-0.0432,10649.0,106.49,817.5725,-460.3075,146.2547,persuade,16
+mo_20261103_amendment_6,progressive side (YES),29207,Stoddard,0.5315,-0.0885,10541.0,105.41,332.4685,-932.4515,234.8535,persuade,17
+mo_20261103_amendment_6,progressive side (YES),29127,Marion,0.54,-0.08,10469.0,104.69,418.9827,-837.2973,0.0,persuade,18
+mo_20261103_amendment_6,progressive side (YES),29131,Miller,0.5713,-0.0487,9549.0,95.49,681.1234,-464.7566,31.7058,persuade,19
+mo_20261103_amendment_6,progressive side (YES),29215,Texas,0.5336,-0.0864,9133.0,91.33,306.4191,-789.5409,149.8746,persuade,20
+mo_20261103_amendment_6,progressive side (YES),29175,Randolph,0.5244,-0.0956,8681.0,86.81,211.9018,-829.8182,0.0,persuade,21
+mo_20261103_amendment_6,progressive side (YES),29001,Adair,0.5708,-0.0492,8480.0,84.8,600.3464,-417.2536,0.0,persuade,22
+mo_20261103_amendment_6,progressive side (YES),29007,Audrain,0.5648,-0.0552,8447.0,84.47,547.4388,-466.2012,42.8907,persuade,23
+mo_20261103_amendment_6,progressive side (YES),29055,Crawford,0.5647,-0.0553,8301.0,83.01,536.7628,-459.3572,0.0,persuade,24
+mo_20261103_amendment_6,progressive side (YES),29141,Morgan,0.5673,-0.0527,7613.0,76.13,512.1107,-401.4493,0.0,persuade,25
+mo_20261103_amendment_6,progressive side (YES),29069,Dunklin,0.5354,-0.0846,7603.0,76.03,269.3428,-643.0172,133.7018,persuade,26
+mo_20261103_amendment_6,progressive side (YES),29147,Nodaway,0.5707,-0.0493,7581.0,75.81,535.6479,-374.0721,88.9908,persuade,27
+mo_20261103_amendment_6,progressive side (YES),29003,Andrew,0.5694,-0.0506,7443.0,74.43,516.2116,-376.9484,127.5971,persuade,28
+mo_20261103_amendment_6,progressive side (YES),29221,Washington,0.5753,-0.0447,7118.0,71.18,535.8178,-318.3422,0.0,persuade,29
+mo_20261103_amendment_6,progressive side (YES),29217,Vernon,0.5364,-0.0836,6985.0,69.85,254.0774,-584.1226,316.7416,persuade,30
+mo_20261103_amendment_6,progressive side (YES),29157,Perry,0.5792,-0.0408,6965.0,69.65,551.5008,-284.2992,0.0,persuade,31
+mo_20261103_amendment_6,progressive side (YES),29053,Cooper,0.5468,-0.0732,6726.0,67.26,315.09,-492.03,19.6079,persuade,32
+mo_20261103_amendment_6,progressive side (YES),29229,Wright,0.4736,-0.1464,6683.0,66.83,-176.2012,-978.1612,334.6419,persuade,33
+mo_20261103_amendment_6,progressive side (YES),29013,Bates,0.5774,-0.0426,6521.0,65.21,504.9798,-277.5402,0.0,persuade,34
+mo_20261103_amendment_6,progressive side (YES),29119,McDonald,0.527,-0.093,6414.0,64.14,173.2334,-596.4466,250.5611,persuade,35
+mo_20261103_amendment_6,progressive side (YES),29121,Macon,0.4609,-0.1591,6366.0,63.66,-249.0615,-1012.9815,187.5457,persuade,36
+mo_20261103_amendment_6,progressive side (YES),29059,Dallas,0.5501,-0.0699,6328.0,63.28,317.0892,-442.2708,151.8588,persuade,37
+mo_20261103_amendment_6,progressive side (YES),29073,Gasconade,0.5281,-0.0919,6209.0,62.09,174.6888,-570.3912,65.9354,persuade,38
+mo_20261103_amendment_6,progressive side (YES),29163,Pike,0.5437,-0.0763,6088.0,60.88,266.0904,-464.4696,19.3053,persuade,39
+mo_20261103_amendment_6,progressive side (YES),29151,Osage,0.4994,-0.1206,5854.0,58.54,-3.2461,-705.7261,227.3268,persuade,40
+mo_20261103_amendment_6,progressive side (YES),29065,Dent,0.5274,-0.0926,5849.0,58.49,160.1613,-541.7187,231.3304,persuade,41
+mo_20261103_amendment_6,progressive side (YES),29135,Moniteau,0.5255,-0.0945,5624.0,56.24,143.2934,-531.5866,254.1242,persuade,42
+mo_20261103_amendment_6,progressive side (YES),29143,New Madrid,0.5465,-0.0735,5482.0,54.82,254.9254,-402.9146,0.0,persuade,43
+mo_20261103_amendment_6,progressive side (YES),29067,Douglas,0.452,-0.168,5440.0,54.4,-261.3619,-914.1619,259.3192,persuade,44
+mo_20261103_amendment_6,progressive side (YES),29039,Cedar,0.5624,-0.0576,5321.0,53.21,332.2659,-306.2541,0.0,persuade,45
+mo_20261103_amendment_6,progressive side (YES),29117,Livingston,0.5726,-0.0474,5038.0,50.38,365.8921,-238.6679,12.6168,persuade,46
+mo_20261103_amendment_6,progressive side (YES),29011,Barton,0.442,-0.178,4935.0,49.35,-286.2538,-878.4538,275.7725,persuade,47
+mo_20261103_amendment_6,progressive side (YES),29017,Bollinger,0.504,-0.116,4646.0,46.46,18.761,-538.759,46.1582,persuade,48
+mo_20261103_amendment_6,progressive side (YES),29139,Montgomery,0.5293,-0.0907,4606.0,46.06,134.9064,-417.8136,0.0,persuade,49
+mo_20261103_amendment_6,progressive side (YES),29115,Linn,0.5458,-0.0742,4548.0,45.48,208.2377,-337.5223,12.663,persuade,50
+mo_20261103_amendment_6,progressive side (YES),29223,Wayne,0.548,-0.072,4526.0,45.26,217.0969,-326.0231,68.8605,persuade,51
+mo_20261103_amendment_6,progressive side (YES),29181,Ripley,0.5476,-0.0724,4306.0,43.06,204.7981,-311.9219,0.0,persuade,52
+mo_20261103_amendment_6,progressive side (YES),29123,Madison,0.5585,-0.0615,4285.0,42.85,250.862,-263.338,5.7028,persuade,53
+mo_20261103_amendment_6,progressive side (YES),29173,Ralls,0.5334,-0.0866,4257.0,42.57,142.3553,-368.4847,35.2123,persuade,54
+mo_20261103_amendment_6,progressive side (YES),29089,Howard,0.5623,-0.0577,4062.0,40.62,253.1898,-234.2502,77.7199,persuade,55
+mo_20261103_amendment_6,progressive side (YES),29185,St. Clair,0.5598,-0.0602,4023.0,40.23,240.4634,-242.2966,42.4803,persuade,56
+mo_20261103_amendment_6,progressive side (YES),29085,Hickory,0.5636,-0.0564,4021.0,40.21,255.6858,-226.8342,137.7711,persuade,57
+mo_20261103_amendment_6,progressive side (YES),29153,Ozark,0.5649,-0.0551,3895.0,38.95,252.7955,-214.6045,0.5326,persuade,58
+mo_20261103_amendment_6,progressive side (YES),29125,Maries,0.5535,-0.0665,3839.0,38.39,205.3501,-255.3299,89.2518,persuade,59
+mo_20261103_amendment_6,progressive side (YES),29155,Pemiscot,0.5197,-0.1003,3811.0,38.11,75.1798,-382.1402,110.6311,persuade,60
+mo_20261103_amendment_6,progressive side (YES),29063,Dekalb,0.5534,-0.0666,3715.0,37.15,198.4679,-247.3321,154.4661,persuade,61
+mo_20261103_amendment_6,progressive side (YES),29133,Mississippi,0.5713,-0.0487,3681.0,36.81,262.3595,-179.3605,49.6949,persuade,62
+mo_20261103_amendment_6,progressive side (YES),29033,Carroll,0.5458,-0.0742,3645.0,36.45,166.8756,-270.5244,97.1267,persuade,63
+mo_20261103_amendment_6,progressive side (YES),29079,Grundy,0.5735,-0.0465,3544.0,35.44,260.5098,-164.7702,53.0155,persuade,64
+mo_20261103_amendment_6,progressive side (YES),29137,Monroe,0.5271,-0.0929,3541.0,35.41,95.8824,-329.0376,27.3543,persuade,65
+mo_20261103_amendment_6,progressive side (YES),29111,Lewis,0.5166,-0.1034,3403.0,34.03,56.3606,-351.9994,0.0,persuade,66
+mo_20261103_amendment_6,progressive side (YES),29057,Dade,0.5566,-0.0634,3286.0,32.86,186.0292,-208.2908,29.8695,persuade,67
+mo_20261103_amendment_6,progressive side (YES),29041,Chariton,0.508,-0.112,3233.0,32.33,25.8936,-362.0664,54.2176,persuade,68
+mo_20261103_amendment_6,progressive side (YES),29081,Harrison,0.5447,-0.0753,2782.0,27.82,124.3056,-209.5344,94.1446,persuade,69
+mo_20261103_amendment_6,progressive side (YES),29045,Clark,0.5282,-0.0918,2608.0,26.08,73.4427,-239.5173,118.4758,persuade,70
+mo_20261103_amendment_6,progressive side (YES),29205,Shelby,0.4346,-0.1854,2608.0,26.08,-170.6011,-483.5611,54.1797,persuade,71
+mo_20261103_amendment_6,progressive side (YES),29075,Gentry,0.5454,-0.0746,2484.0,24.84,112.7628,-185.3172,21.1552,persuade,72
+mo_20261103_amendment_6,progressive side (YES),29179,Reynolds,0.5757,-0.0443,2426.0,24.26,183.7601,-107.3599,32.2221,persuade,73
+mo_20261103_amendment_6,progressive side (YES),29035,Carter,0.5364,-0.0836,2252.0,22.52,81.8849,-188.3551,64.5064,persuade,74
+mo_20261103_amendment_6,progressive side (YES),29005,Atchison,0.5353,-0.0847,2163.0,21.63,76.4272,-183.1328,37.5776,persuade,75
+mo_20261103_amendment_6,progressive side (YES),29211,Sullivan,0.4957,-0.1243,1913.0,19.13,-8.1572,-237.7172,34.5954,persuade,76
+mo_20261103_amendment_6,progressive side (YES),29087,Holt,0.5177,-0.1023,1880.0,18.8,33.3404,-192.2596,49.967,persuade,77
+mo_20261103_amendment_6,progressive side (YES),29171,Putnam,0.5003,-0.1197,1821.0,18.21,0.6015,-217.9185,25.7322,persuade,78
+mo_20261103_amendment_6,progressive side (YES),29197,Schuyler,0.5297,-0.0903,1549.0,15.49,46.0084,-139.8716,43.1904,persuade,79
+mo_20261103_amendment_6,progressive side (YES),29199,Scotland,0.5094,-0.1106,1542.0,15.42,14.4187,-170.6213,31.2138,persuade,80
+mo_20261103_amendment_6,progressive side (YES),29103,Knox,0.4611,-0.1589,1509.0,15.09,-58.7009,-239.7809,30.2758,persuade,81
+mo_20261103_amendment_6,progressive side (YES),29129,Mercer,0.5273,-0.0927,1338.0,13.38,36.4761,-124.0839,60.0812,persuade,82
+mo_20261103_amendment_6,progressive side (YES),29227,Worth,0.4951,-0.1249,896.0,8.96,-4.3709,-111.8909,34.615,persuade,83
+mo_20261103_amendment_6,progressive side (YES),29189,St. Louis County,0.6348,0.0148,441663.0,4416.63,59537.3288,6537.7688,15757.1838,turnout,84
+mo_20261103_amendment_6,progressive side (YES),2938000,Kansas City,0.6965,0.0765,110649.0,1106.49,21743.7316,8465.8516,1611.6563,turnout,85
+mo_20261103_amendment_6,progressive side (YES),29051,Cole,0.5814,-0.0386,32755.0,327.55,2665.8047,-1264.7953,456.6158,turnout,86
+mo_20261103_amendment_6,progressive side (YES),29027,Callaway,0.5837,-0.0363,16730.0,167.3,1399.6735,-607.9265,217.0318,turnout,87
+mo_20261103_amendment_6,progressive side (YES),29167,Polk,0.5983,-0.0217,11008.0,110.08,1082.1698,-238.7902,109.2798,turnout,88
+mo_20261103_amendment_6,progressive side (YES),29203,Shannon,0.5892,-0.0308,3083.0,30.83,275.0702,-94.8898,106.4913,turnout,89
+mo_20261103_amendment_6,progressive side (YES),29510,St. Louis City,0.7631,0.1431,111718.0,1117.18,29393.8471,15987.6871,83.5001,turnout,90
+mo_20261103_amendment_6,progressive side (YES),29061,Daviess,0.5887,-0.0313,2939.0,29.39,260.5755,-92.1045,56.4984,turnout,91
+mo_20261103_amendment_6,progressive side (YES),29093,Iron,0.5895,-0.0305,3442.0,34.42,308.0961,-104.9439,38.2098,turnout,92
+mo_20261103_amendment_6,progressive side (YES),29149,Oregon,0.5823,-0.0377,3643.0,36.43,299.6835,-137.4765,35.2332,turnout,93
+mo_20261103_amendment_6,progressive side (YES),29021,Buchanan,0.6323,0.0123,29481.0,294.81,3898.8923,361.1723,26.8635,turnout,94
+mo_20261103_amendment_6,progressive side (YES),29195,Saline,0.6017,-0.0183,7675.0,76.75,780.5973,-140.4027,14.8903,turnout,95
+mo_20261103_amendment_6,progressive side (YES),29009,Barry,0.582,-0.038,11919.0,119.19,977.6865,-452.5935,0.0,turnout,96
+mo_20261103_amendment_6,progressive side (YES),29015,Benton,0.5998,-0.0202,8185.0,81.85,816.5537,-165.6463,0.0,turnout,97
+mo_20261103_amendment_6,progressive side (YES),29019,Boone,0.6963,0.0763,71172.0,711.72,13970.0733,5429.4333,0.0,turnout,98
+mo_20261103_amendment_6,progressive side (YES),29025,Caldwell,0.5917,-0.0283,3698.0,36.98,338.9971,-104.7629,0.0,turnout,99
+mo_20261103_amendment_6,progressive side (YES),29029,Camden,0.6128,-0.0072,19542.0,195.42,2205.1786,-139.8614,0.0,turnout,100
+mo_20261103_amendment_6,progressive side (YES),29037,Cass,0.625,0.005,42975.0,429.75,5371.6432,214.6432,0.0,turnout,101
+mo_20261103_amendment_6,progressive side (YES),29047,Clay,0.6905,0.0705,94921.0,949.21,18083.1793,6692.6593,0.0,turnout,102
+mo_20261103_amendment_6,progressive side (YES),29049,Clinton,0.6138,-0.0062,8470.0,84.7,963.7333,-52.6667,0.0,turnout,103
+mo_20261103_amendment_6,progressive side (YES),29077,Greene,0.6437,0.0237,114129.0,1141.29,16400.9185,2705.4385,0.0,turnout,104
+mo_20261103_amendment_6,progressive side (YES),29083,Henry,0.6068,-0.0132,8428.0,84.28,899.9365,-111.4235,0.0,turnout,105
+mo_20261103_amendment_6,progressive side (YES),29095,Jackson,0.6836,0.0636,145354.0,1453.54,26680.0799,9237.5999,0.0,turnout,106
+mo_20261103_amendment_6,progressive side (YES),29099,Jefferson,0.6042,-0.0158,88015.0,880.15,9167.9223,-1393.8777,0.0,turnout,107
+mo_20261103_amendment_6,progressive side (YES),29101,Johnson,0.5859,-0.0341,17390.0,173.9,1493.1256,-593.6744,0.0,turnout,108
+mo_20261103_amendment_6,progressive side (YES),29107,Lafayette,0.6078,-0.0122,13157.0,131.57,1418.475,-160.365,0.0,turnout,109
+mo_20261103_amendment_6,progressive side (YES),29159,Pettis,0.5885,-0.0315,14798.0,147.98,1309.3041,-466.4559,0.0,turnout,110
+mo_20261103_amendment_6,progressive side (YES),29161,Phelps,0.5837,-0.0363,14992.0,149.92,1254.6916,-544.3484,0.0,turnout,111
+mo_20261103_amendment_6,progressive side (YES),29165,Platte,0.6713,0.0513,43455.0,434.55,7442.6241,2228.0241,0.0,turnout,112
+mo_20261103_amendment_6,progressive side (YES),29177,Ray,0.6318,0.0118,9229.0,92.29,1216.7467,109.2667,0.0,turnout,113
+mo_20261103_amendment_6,progressive side (YES),29183,St. Charles,0.6079,-0.0121,170128.0,1701.28,18351.9333,-2063.4267,0.0,turnout,114
+mo_20261103_amendment_6,progressive side (YES),29186,Ste. Genevieve,0.6387,0.0187,7158.0,71.58,992.6166,133.6566,0.0,turnout,115
+mo_20261103_amendment_6,progressive side (YES),29187,St. Francois,0.6188,-0.0012,21258.0,212.58,2526.1109,-24.8491,0.0,turnout,116

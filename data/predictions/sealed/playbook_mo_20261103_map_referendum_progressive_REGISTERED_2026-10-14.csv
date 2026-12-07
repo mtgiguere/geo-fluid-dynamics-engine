@@ -1,0 +1,117 @@
+measure_id,plan_for,fips,county,expected_share,mean_gap,expected_votes,votes_per_point,margin_votes,headroom_votes,votes_at_risk_midterm,bucket,priority
+mo_20261103_map_referendum,progressive side (NO),29183,St. Charles,0.5108,-0.0192,170128.0,1701.28,1832.6179,-3271.2221,0.0,persuade,1
+mo_20261103_map_referendum,progressive side (NO),29095,Jackson,0.5504,0.0204,145354.0,1453.54,7328.045,2967.425,0.0,persuade,2
+mo_20261103_map_referendum,progressive side (NO),29077,Greene,0.5528,0.0228,114129.0,1141.29,6024.4714,2600.6014,0.0,persuade,3
+mo_20261103_map_referendum,progressive side (NO),29047,Clay,0.5428,0.0128,94921.0,949.21,4067.0102,1219.3802,0.0,persuade,4
+mo_20261103_map_referendum,progressive side (NO),29099,Jefferson,0.5276,-0.0024,88015.0,880.15,2433.14,-207.31,0.0,persuade,5
+mo_20261103_map_referendum,progressive side (NO),29165,Platte,0.5462,0.0162,43455.0,434.55,2006.3241,702.6741,0.0,persuade,6
+mo_20261103_map_referendum,progressive side (NO),29037,Cass,0.5063,-0.0237,42975.0,429.75,268.8931,-1020.3569,0.0,persuade,7
+mo_20261103_map_referendum,progressive side (NO),29071,Franklin,0.5026,-0.0274,41850.0,418.5,109.5994,-1145.9006,0.0,persuade,8
+mo_20261103_map_referendum,progressive side (NO),29097,Jasper,0.421,-0.109,39458.0,394.58,-3115.5245,-4299.2645,1073.7225,persuade,9
+mo_20261103_map_referendum,progressive side (NO),29043,Christian,0.4536,-0.0764,35617.0,356.17,-1651.3225,-2719.8325,0.0,persuade,10
+mo_20261103_map_referendum,progressive side (NO),29051,Cole,0.4971,-0.0329,32755.0,327.55,-95.0081,-1077.6581,456.6158,persuade,11
+mo_20261103_map_referendum,progressive side (NO),29021,Buchanan,0.543,0.013,29481.0,294.81,1268.0437,383.6137,26.8635,persuade,12
+mo_20261103_map_referendum,progressive side (NO),29187,St. Francois,0.4423,-0.0877,21258.0,212.58,-1226.7697,-1864.5097,0.0,persuade,13
+mo_20261103_map_referendum,progressive side (NO),29113,Lincoln,0.4337,-0.0963,20935.0,209.35,-1387.7647,-2015.8147,0.0,persuade,14
+mo_20261103_map_referendum,progressive side (NO),29213,Taney,0.4406,-0.0894,20012.0,200.12,-1188.6052,-1788.9652,0.0,persuade,15
+mo_20261103_map_referendum,progressive side (NO),29029,Camden,0.4347,-0.0953,19542.0,195.42,-1276.6562,-1862.9162,0.0,persuade,16
+mo_20261103_map_referendum,progressive side (NO),29101,Johnson,0.4934,-0.0366,17390.0,173.9,-114.3244,-636.0244,0.0,persuade,17
+mo_20261103_map_referendum,progressive side (NO),29027,Callaway,0.4816,-0.0484,16730.0,167.3,-308.5858,-810.4858,217.0318,persuade,18
+mo_20261103_map_referendum,progressive side (NO),29161,Phelps,0.4526,-0.0774,14992.0,149.92,-710.1609,-1159.9209,0.0,persuade,19
+mo_20261103_map_referendum,progressive side (NO),29159,Pettis,0.4758,-0.0542,14798.0,147.98,-357.4621,-801.4021,0.0,persuade,20
+mo_20261103_map_referendum,progressive side (NO),29209,Stone,0.452,-0.078,14478.0,144.78,-695.1605,-1129.5005,0.0,persuade,21
+mo_20261103_map_referendum,progressive side (NO),29109,Lawrence,0.4298,-0.1002,13752.0,137.52,-965.3275,-1377.8875,53.5479,persuade,22
+mo_20261103_map_referendum,progressive side (NO),29219,Warren,0.4514,-0.0786,13656.0,136.56,-664.1836,-1073.8636,0.0,persuade,23
+mo_20261103_map_referendum,progressive side (NO),29023,Butler,0.4225,-0.1075,13524.0,135.24,-1047.7457,-1453.4657,361.3013,persuade,24
+mo_20261103_map_referendum,progressive side (NO),29107,Lafayette,0.4811,-0.0489,13157.0,131.57,-249.0047,-643.7147,0.0,persuade,25
+mo_20261103_map_referendum,progressive side (NO),29167,Polk,0.4413,-0.0887,11008.0,110.08,-646.1305,-976.3705,109.2798,persuade,26
+mo_20261103_map_referendum,progressive side (NO),29169,Pulaski,0.4254,-0.1046,10649.0,106.49,-794.4542,-1113.9242,146.2547,persuade,27
+mo_20261103_map_referendum,progressive side (NO),29177,Ray,0.496,-0.034,9229.0,92.29,-36.9286,-313.7986,0.0,persuade,28
+mo_20261103_map_referendum,progressive side (NO),29175,Randolph,0.4378,-0.0922,8681.0,86.81,-539.798,-800.228,0.0,persuade,29
+mo_20261103_map_referendum,progressive side (NO),29001,Adair,0.5118,-0.0182,8480.0,84.8,99.9019,-154.4981,0.0,persuade,30
+mo_20261103_map_referendum,progressive side (NO),29049,Clinton,0.4903,-0.0397,8470.0,84.7,-82.1297,-336.2297,0.0,persuade,31
+mo_20261103_map_referendum,progressive side (NO),29007,Audrain,0.4431,-0.0869,8447.0,84.47,-480.4504,-733.8604,42.8907,persuade,32
+mo_20261103_map_referendum,progressive side (NO),29083,Henry,0.4705,-0.0595,8428.0,84.28,-248.3021,-501.1421,0.0,persuade,33
+mo_20261103_map_referendum,progressive side (NO),29055,Crawford,0.4349,-0.0951,8301.0,83.01,-540.1048,-789.1348,0.0,persuade,34
+mo_20261103_map_referendum,progressive side (NO),29015,Benton,0.4571,-0.0729,8185.0,81.85,-350.8017,-596.3517,0.0,persuade,35
+mo_20261103_map_referendum,progressive side (NO),29195,Saline,0.4904,-0.0396,7675.0,76.75,-73.5133,-303.7633,14.8903,persuade,36
+mo_20261103_map_referendum,progressive side (NO),29141,Morgan,0.424,-0.106,7613.0,76.13,-578.6331,-807.0231,0.0,persuade,37
+mo_20261103_map_referendum,progressive side (NO),29069,Dunklin,0.4551,-0.0749,7603.0,76.03,-341.5355,-569.6255,133.7018,persuade,38
+mo_20261103_map_referendum,progressive side (NO),29003,Andrew,0.4568,-0.0732,7443.0,74.43,-321.6425,-544.9325,127.5971,persuade,39
+mo_20261103_map_referendum,progressive side (NO),29186,Ste. Genevieve,0.4821,-0.0479,7158.0,71.58,-128.282,-343.022,0.0,persuade,40
+mo_20261103_map_referendum,progressive side (NO),29221,Washington,0.4297,-0.1003,7118.0,71.18,-500.5894,-714.1294,0.0,persuade,41
+mo_20261103_map_referendum,progressive side (NO),29217,Vernon,0.4509,-0.0791,6985.0,69.85,-342.775,-552.325,316.7416,persuade,42
+mo_20261103_map_referendum,progressive side (NO),29053,Cooper,0.4625,-0.0675,6726.0,67.26,-252.1155,-453.8955,19.6079,persuade,43
+mo_20261103_map_referendum,progressive side (NO),29013,Bates,0.4277,-0.1023,6521.0,65.21,-471.2745,-666.9045,0.0,persuade,44
+mo_20261103_map_referendum,progressive side (NO),29073,Gasconade,0.4494,-0.0806,6209.0,62.09,-313.9563,-500.2263,65.9354,persuade,45
+mo_20261103_map_referendum,progressive side (NO),29163,Pike,0.4312,-0.0988,6088.0,60.88,-419.1521,-601.7921,19.3053,persuade,46
+mo_20261103_map_referendum,progressive side (NO),29117,Livingston,0.4238,-0.1062,5038.0,50.38,-383.685,-534.825,12.6168,persuade,47
+mo_20261103_map_referendum,progressive side (NO),29123,Madison,0.4331,-0.0969,4285.0,42.85,-286.769,-415.319,5.7028,persuade,48
+mo_20261103_map_referendum,progressive side (NO),29173,Ralls,0.4326,-0.0974,4257.0,42.57,-286.7247,-414.4347,35.2123,persuade,49
+mo_20261103_map_referendum,progressive side (NO),29089,Howard,0.4801,-0.0499,4062.0,40.62,-81.0202,-202.8802,77.7199,persuade,50
+mo_20261103_map_referendum,progressive side (NO),29185,St. Clair,0.4226,-0.1074,4023.0,40.23,-311.3942,-432.0842,42.4803,persuade,51
+mo_20261103_map_referendum,progressive side (NO),29085,Hickory,0.433,-0.097,4021.0,40.21,-269.5842,-390.2142,137.7711,persuade,52
+mo_20261103_map_referendum,progressive side (NO),29125,Maries,0.4247,-0.1053,3839.0,38.39,-288.91,-404.08,89.2518,persuade,53
+mo_20261103_map_referendum,progressive side (NO),29155,Pemiscot,0.4611,-0.0689,3811.0,38.11,-148.4035,-262.7335,110.6311,persuade,54
+mo_20261103_map_referendum,progressive side (NO),29149,Oregon,0.4606,-0.0694,3643.0,36.43,-143.5415,-252.8315,35.2332,persuade,55
+mo_20261103_map_referendum,progressive side (NO),29093,Iron,0.4346,-0.0954,3442.0,34.42,-225.0914,-328.3514,38.2098,persuade,56
+mo_20261103_map_referendum,progressive side (NO),29203,Shannon,0.4367,-0.0933,3083.0,30.83,-195.0586,-287.5486,106.4913,persuade,57
+mo_20261103_map_referendum,progressive side (NO),29061,Daviess,0.4276,-0.1024,2939.0,29.39,-212.9057,-301.0757,56.4984,persuade,58
+mo_20261103_map_referendum,progressive side (NO),29045,Clark,0.4638,-0.0662,2608.0,26.08,-94.316,-172.556,118.4758,persuade,59
+mo_20261103_map_referendum,progressive side (NO),29035,Carter,0.4213,-0.1087,2252.0,22.52,-177.3285,-244.8885,64.5064,persuade,60
+mo_20261103_map_referendum,progressive side (NO),29197,Schuyler,0.4262,-0.1038,1549.0,15.49,-114.2944,-160.7644,43.1904,persuade,61
+mo_20261103_map_referendum,progressive side (NO),29199,Scotland,0.4891,-0.0409,1542.0,15.42,-16.8297,-63.0897,31.2138,persuade,62
+mo_20261103_map_referendum,progressive side (NO),29189,St. Louis County,0.6275,0.0975,441663.0,4416.63,56290.8373,43040.9473,15757.1838,turnout,63
+mo_20261103_map_referendum,progressive side (NO),2938000,Kansas City,0.6725,0.1425,110649.0,1106.49,19089.6671,15770.1971,1611.6563,turnout,64
+mo_20261103_map_referendum,progressive side (NO),29510,St. Louis City,0.7225,0.1925,111718.0,1117.18,24859.1835,21507.6435,83.5001,turnout,65
+mo_20261103_map_referendum,progressive side (NO),29019,Boone,0.6263,0.0963,71172.0,711.72,8990.4651,6855.3051,0.0,turnout,66
+mo_20261103_map_referendum,progressive side (NO),29031,Cape Girardeau,0.4172,-0.1128,31411.0,314.11,-2602.2342,-3544.5642,0.0,hard,67
+mo_20261103_map_referendum,progressive side (NO),29145,Newton,0.4049,-0.1251,22162.0,221.62,-2107.8265,-2772.6865,626.9828,hard,68
+mo_20261103_map_referendum,progressive side (NO),29225,Webster,0.4137,-0.1163,14235.0,142.35,-1227.8852,-1654.9352,0.0,hard,69
+mo_20261103_map_referendum,progressive side (NO),29091,Howell,0.4194,-0.1106,14144.0,141.44,-1140.6357,-1564.9557,252.1936,hard,70
+mo_20261103_map_referendum,progressive side (NO),29201,Scott,0.3927,-0.1373,13953.0,139.53,-1496.6172,-1915.2072,250.1391,hard,71
+mo_20261103_map_referendum,progressive side (NO),29105,Laclede,0.3514,-0.1786,13280.0,132.8,-1973.285,-2371.685,442.3434,hard,72
+mo_20261103_map_referendum,progressive side (NO),29009,Barry,0.4152,-0.1148,11919.0,119.19,-1010.9987,-1368.5687,0.0,hard,73
+mo_20261103_map_referendum,progressive side (NO),29207,Stoddard,0.3934,-0.1366,10541.0,105.41,-1123.5615,-1439.7915,234.8535,hard,74
+mo_20261103_map_referendum,progressive side (NO),29127,Marion,0.4167,-0.1133,10469.0,104.69,-872.0471,-1186.1171,0.0,hard,75
+mo_20261103_map_referendum,progressive side (NO),29131,Miller,0.3769,-0.1531,9549.0,95.49,-1175.2831,-1461.7531,31.7058,hard,76
+mo_20261103_map_referendum,progressive side (NO),29215,Texas,0.4023,-0.1277,9133.0,91.33,-892.6004,-1166.5904,149.8746,hard,77
+mo_20261103_map_referendum,progressive side (NO),29147,Nodaway,0.4145,-0.1155,7581.0,75.81,-647.8567,-875.2867,88.9908,hard,78
+mo_20261103_map_referendum,progressive side (NO),29157,Perry,0.3702,-0.1598,6965.0,69.65,-904.3487,-1113.2987,0.0,hard,79
+mo_20261103_map_referendum,progressive side (NO),29229,Wright,0.3523,-0.1777,6683.0,66.83,-987.0292,-1187.5192,334.6419,hard,80
+mo_20261103_map_referendum,progressive side (NO),29119,McDonald,0.4059,-0.1241,6414.0,64.14,-603.4664,-795.8864,250.5611,hard,81
+mo_20261103_map_referendum,progressive side (NO),29121,Macon,0.3827,-0.1473,6366.0,63.66,-746.9447,-937.9247,187.5457,hard,82
+mo_20261103_map_referendum,progressive side (NO),29059,Dallas,0.4019,-0.1281,6328.0,63.28,-620.9957,-810.8357,151.8588,hard,83
+mo_20261103_map_referendum,progressive side (NO),29151,Osage,0.3796,-0.1504,5854.0,58.54,-704.5766,-880.1966,227.3268,hard,84
+mo_20261103_map_referendum,progressive side (NO),29065,Dent,0.3982,-0.1318,5849.0,58.49,-595.2566,-770.7266,231.3304,hard,85
+mo_20261103_map_referendum,progressive side (NO),29135,Moniteau,0.3974,-0.1326,5624.0,56.24,-576.8126,-745.5326,254.1242,hard,86
+mo_20261103_map_referendum,progressive side (NO),29143,New Madrid,0.4169,-0.1131,5482.0,54.82,-455.5913,-620.0513,0.0,hard,87
+mo_20261103_map_referendum,progressive side (NO),29067,Douglas,0.4154,-0.1146,5440.0,54.4,-459.9762,-623.1762,259.3192,hard,88
+mo_20261103_map_referendum,progressive side (NO),29039,Cedar,0.3983,-0.1317,5321.0,53.21,-541.2779,-700.9079,0.0,hard,89
+mo_20261103_map_referendum,progressive side (NO),29011,Barton,0.3271,-0.2029,4935.0,49.35,-853.1113,-1001.1613,275.7725,hard,90
+mo_20261103_map_referendum,progressive side (NO),29017,Bollinger,0.3469,-0.1831,4646.0,46.46,-711.2267,-850.6067,46.1582,hard,91
+mo_20261103_map_referendum,progressive side (NO),29139,Montgomery,0.4027,-0.1273,4606.0,46.06,-448.3187,-586.4987,0.0,hard,92
+mo_20261103_map_referendum,progressive side (NO),29115,Linn,0.3872,-0.1428,4548.0,45.48,-513.1366,-649.5766,12.663,hard,93
+mo_20261103_map_referendum,progressive side (NO),29223,Wayne,0.4184,-0.1116,4526.0,45.26,-369.3469,-505.1269,68.8605,hard,94
+mo_20261103_map_referendum,progressive side (NO),29181,Ripley,0.4043,-0.1257,4306.0,43.06,-412.2019,-541.3819,0.0,hard,95
+mo_20261103_map_referendum,progressive side (NO),29153,Ozark,0.4165,-0.1135,3895.0,38.95,-325.0542,-441.9042,0.5326,hard,96
+mo_20261103_map_referendum,progressive side (NO),29063,Dekalb,0.3983,-0.1317,3715.0,37.15,-377.9726,-489.4226,154.4661,hard,97
+mo_20261103_map_referendum,progressive side (NO),29025,Caldwell,0.4158,-0.1142,3698.0,36.98,-311.415,-422.355,0.0,hard,98
+mo_20261103_map_referendum,progressive side (NO),29133,Mississippi,0.3871,-0.1429,3681.0,36.81,-415.5416,-525.9716,49.6949,hard,99
+mo_20261103_map_referendum,progressive side (NO),29033,Carroll,0.3707,-0.1593,3645.0,36.45,-471.2539,-580.6039,97.1267,hard,100
+mo_20261103_map_referendum,progressive side (NO),29079,Grundy,0.3997,-0.1303,3544.0,35.44,-355.3998,-461.7198,53.0155,hard,101
+mo_20261103_map_referendum,progressive side (NO),29137,Monroe,0.4173,-0.1127,3541.0,35.41,-292.8453,-399.0753,27.3543,hard,102
+mo_20261103_map_referendum,progressive side (NO),29111,Lewis,0.4002,-0.1298,3403.0,34.03,-339.5256,-441.6156,0.0,hard,103
+mo_20261103_map_referendum,progressive side (NO),29057,Dade,0.4179,-0.1121,3286.0,32.86,-269.9442,-368.5242,29.8695,hard,104
+mo_20261103_map_referendum,progressive side (NO),29041,Chariton,0.4032,-0.1268,3233.0,32.33,-313.0589,-410.0489,54.2176,hard,105
+mo_20261103_map_referendum,progressive side (NO),29081,Harrison,0.3567,-0.1733,2782.0,27.82,-398.6491,-482.1091,94.1446,hard,106
+mo_20261103_map_referendum,progressive side (NO),29205,Shelby,0.4129,-0.1171,2608.0,26.08,-227.2585,-305.4985,54.1797,hard,107
+mo_20261103_map_referendum,progressive side (NO),29075,Gentry,0.4029,-0.1271,2484.0,24.84,-241.2164,-315.7364,21.1552,hard,108
+mo_20261103_map_referendum,progressive side (NO),29179,Reynolds,0.3956,-0.1344,2426.0,24.26,-253.2455,-326.0255,32.2221,hard,109
+mo_20261103_map_referendum,progressive side (NO),29005,Atchison,0.3865,-0.1435,2163.0,21.63,-245.539,-310.429,37.5776,hard,110
+mo_20261103_map_referendum,progressive side (NO),29211,Sullivan,0.3238,-0.2062,1913.0,19.13,-337.0514,-394.4414,34.5954,hard,111
+mo_20261103_map_referendum,progressive side (NO),29087,Holt,0.3235,-0.2065,1880.0,18.8,-331.7825,-388.1825,49.967,hard,112
+mo_20261103_map_referendum,progressive side (NO),29171,Putnam,0.3525,-0.1775,1821.0,18.21,-268.6183,-323.2483,25.7322,hard,113
+mo_20261103_map_referendum,progressive side (NO),29103,Knox,0.4181,-0.1119,1509.0,15.09,-123.6297,-168.8997,30.2758,hard,114
+mo_20261103_map_referendum,progressive side (NO),29129,Mercer,0.261,-0.269,1338.0,13.38,-319.8043,-359.9443,60.0812,hard,115
+mo_20261103_map_referendum,progressive side (NO),29227,Worth,0.3325,-0.1975,896.0,8.96,-150.0471,-176.9271,34.615,hard,116
