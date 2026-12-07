@@ -194,12 +194,15 @@ print(
 
 # %%
 OTHER_STATES = {  # measure_id -> progressive share (source in the comment)
-    # PROVISIONAL: Yes 671,565 / No 386,076, 98.3% counted (NBC News, 2026-11-04,
-    # as reported by Wikipedia's "2026 Nevada Question 6").
-    "nv_20261103_question_6": 671_565 / (671_565 + 386_076),
-    # PROVISIONAL: No 75.8%, about 80% counted (Axios Boston, 2026-11-04). MA
-    # posts results to PD43 (electionstats.state.ma.us) only after certification.
-    "ma_20261103_question_8": 0.758,
+    # FINAL COUNT, certification not shown on the page: Yes 678,152 / No 388,571,
+    # all 17 counties reported, 1,066,723 votes (silverstateelection.nv.gov, read
+    # 2026-12-07). Nevada's Supreme Court canvass was 2026-11-24; replace with the
+    # canvass document's figures if they differ. Election night: 671,565 / 386,076.
+    "nv_20261103_question_6": 678_152 / (678_152 + 388_571),
+    # CERTIFIED: Yes 650,351 / No 2,021,388, blanks 77,870 (PD43,
+    # electionstats.state.ma.us, view 11796, read 2026-12-07). MA posts to PD43
+    # only after certification. Election night: No 75.8%, ~80% counted (Axios).
+    "ma_20261103_question_8": 2_021_388 / (650_351 + 2_021_388),
 }
 levels = reg.groupby("measure_id")[["level_low", "level_central", "level_high"]].first()
 level_rows = []
@@ -577,7 +580,10 @@ print(
 # page's own statewide total.
 
 # %%
-aud = (RAW / f"{ENR_PREFIX}_state_auditor.txt").read_text(encoding="utf-8")
+# The certified portal (Dec 4) serves no county table for State Auditor, so
+# the denominator is the election-night pull, archived under the
+# `_provisional_` prefix. Roll-off is a diagnostic, not a registered grade.
+aud = (RAW / f"{ENR_PREFIX}_provisional_state_auditor.txt").read_text(encoding="utf-8")
 aud_total = int(re.search(r"Total Votes:\t([\d,]+)", aud).group(1).replace(",", ""))
 rows, in_table = {}, False
 for line in aud.splitlines():
