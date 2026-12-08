@@ -49,7 +49,7 @@ R² of each measure's county result against the 2024 presidential vote,
    explains most of the county differences, the county pattern carries over
    and our edge is largest (Amendment 3: R² 0.90, misses 23% smaller than
    the party-only baseline, county ranges held 95%).
-2. **Familiarity sets how well we can call the statewide level.** Measures
+2. **Familiarity to voters (how much they knew about a measure before reaching the ballot) sets how well we can call the statewide level.** Measures
    voters arrive already decided on (months of ads and coverage) land near
    the call; unfamiliar ones drift toward NO, the status-quo default seen
    across direct democracy (Bowler & Donovan, *Demanding Choices*, 1998).
@@ -82,7 +82,7 @@ R² of each measure's county result against the 2024 presidential vote,
   Commission), news coverage (GDELT), citizen initiative vs legislative
   referral, ballot-wording length, sibling partisanship.
 - Backtest on the catalog's certified Missouri measures 2018-2024: do our
-  level misses grow as familiarity falls, and lean NO? Does county skill
+  level misses grow as voter familiarity falls, and lean NO? Does county skill
   rise with partisanship?
 - If it holds, register salience-scaled brackets (tight on identity
   measures, wide and NO-shifted on obscure ones, shift fixed in advance)

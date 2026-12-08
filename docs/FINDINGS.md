@@ -208,13 +208,13 @@ verdict moved between the election-night pass and the certified one.
 
 | Measure | Called | Certified | Our range | Winner | Range |
 |---|---|---|---|---|---|
-| MO Amdt 3 (abortion repeal), NO | 55 | 55.5 | 48.5-59 | right | held |
-| MO Amdt 6 (initiative protection), YES | 62 | 60.0 | 50-70 | right | held |
-| MO Amdt 7 (prosperity fund), NO | 58 | 60.5 | 50-68 | right | held |
-| MO Prop A (congressional map), NO | 53 | 61.9 | 46-60 | right | missed |
-| MO Amdt 8 (elected sheriffs), NO | 36 | 49.0 | 28-45 | right | missed |
-| NV Q6 (abortion), YES | 63 | 63.6 | 58-68 | right | held |
-| MA Q8 (marijuana repeal), NO | 65 | 75.7 | 58-72 | right | missed |
+| MO Amdt 3 (abortion repeal), NO | 55 | 55.5 | 48.5-59 | correct | held |
+| MO Amdt 6 (initiative protection), YES | 62 | 60.0 | 50-70 | correct | held |
+| MO Amdt 7 (prosperity fund), NO | 58 | 60.5 | 50-68 | correct | held |
+| MO Prop A (congressional map), NO | 53 | 61.9 | 46-60 | correct | missed |
+| MO Amdt 8 (elected sheriffs), NO | 36 | 49.0 | 28-45 | correct | missed |
+| NV Q6 (abortion), YES | 63 | 63.6 | 58-68 | correct | held |
+| MA Q8 (marijuana repeal), NO | 65 | 75.7 | 58-72 | correct | missed |
 
 - **Winner called on all seven.** Not a registered grade (the brackets and
   the county map are), but checkable against the frozen files.
@@ -259,21 +259,31 @@ verdict moved between the election-night pass and the certified one.
   position is its party, which is why the map was so good, and its extra
   lean beyond party did not carry into 2026.
 
-**What it suggests (hypotheses, not findings).** Partisanship sets how well
-the county map can be called; familiarity sets how well the statewide level
-can be, with unfamiliar measures drifting toward NO; pocketbook measures are
-high-stakes without party sorting. Recorded before any test in
-`docs/RESEARCH_LOG.md` (2026-12-07), with the backtest that would confirm
-or kill them.
+**What it suggests (hypotheses, not findings).**
+
+- **How partisan a measure is** (how closely its county results follow the
+  party vote) sets how well we can call the county map.
+- **How familiar the measure is to voters** (how much they had heard about
+  it from ads, news and conversation before they reached the ballot) sets
+  how well we can call the statewide result. Measures voters knew little
+  about drifted toward NO, the common default of a voter unsure what a
+  measure does.
+- **Pocketbook measures** (taxes, money) are high-stakes for voters without
+  sorting them by party.
+
+Recorded before any test in `docs/RESEARCH_LOG.md` (2026-12-07), with the
+backtest that would confirm or kill them.
 
 *For the field:* on issues people vote as part of who they are, our county
-map is as good as it gets: trust where it says your ground is. On sleepy
-measures, plan for a late slide toward NO, and spend less time on which
-county and more on making sure voters know what the measure does.
+map is as good as it gets: trust where it says your ground is. On measures
+voters have heard little about, plan for a late slide toward NO, and spend
+less time on which county and more on making sure voters know what the
+measure does.
 
-*For the decision-maker:* we called every winner and beat the party-only
-map where it was registered to, so the targeting is worth acting on. Treat
-our statewide ranges as too tight, especially on low-profile measures, and
+*For the decision-maker:* we called every winner correctly and beat the
+party-only map where it was registered to, so the targeting is worth acting
+on. Treat our statewide ranges as too tight, especially on measures voters
+have heard little about, and
 weight county-record targeting (persuade where a county has run ahead of its
 party) toward measures that do not split cleanly by party.
 
@@ -353,7 +363,7 @@ more than the ones who go *after*) or just **look-alike neighbours**?
   one kind of idea to another (laws vs names ~0.3, against ~0.8-1.0 within a
   kind). Setting it up for a given idea is specialist work.
 - **The wave predicts where an idea goes next.** It does so out of sample:
-  names, 57% of picks right against 36% at random; laws, 27% against 20%.
+  names, 57% of picks correct against 36% at random; laws, 27% against 20%.
 - **It survives the obvious other explanations.** It is not luck (more
   hand-offs than chance), not a common shock (the state clock), not just
   look-alikes (before beats after), and not only local TV (it crosses metro
