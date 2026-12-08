@@ -197,6 +197,100 @@ in public afterward - see `data/predictions/README.md`.
 
 ---
 
+## 7. The November receipt: graded in public, wins and losses
+
+Finding 6's predictions were frozen on 2026-10-14 (tag
+`registration-2026-11-03`), three weeks before the vote. Missouri certified on
+2026-12-04 and the scorecard was run on the certified county counts. No
+verdict moved between the election-night pass and the certified one.
+
+**The calls.** Statewide, on the side we tracked:
+
+| Measure | Called | Certified | Our range | Winner | Range |
+|---|---|---|---|---|---|
+| MO Amdt 3 (abortion repeal), NO | 55 | 55.5 | 48.5-59 | right | held |
+| MO Amdt 6 (initiative protection), YES | 62 | 60.0 | 50-70 | right | held |
+| MO Amdt 7 (prosperity fund), NO | 58 | 60.5 | 50-68 | right | held |
+| MO Prop A (congressional map), NO | 53 | 61.9 | 46-60 | right | missed |
+| MO Amdt 8 (elected sheriffs), NO | 36 | 49.0 | 28-45 | right | missed |
+| NV Q6 (abortion), YES | 63 | 63.6 | 58-68 | right | held |
+| MA Q8 (marijuana repeal), NO | 65 | 75.7 | 58-72 | right | missed |
+
+- **Winner called on all seven.** Not a registered grade (the brackets and
+  the county map are), but checkable against the frozen files.
+- **Four of seven ranges held.** All three misses were the margin, not the
+  winner, and every Missouri miss leaned the same way: toward NO (0.5, 2.0,
+  2.5, 8.9, 13.0 points). One direction, not scatter.
+- **The county map beat party alone: the registered test passed.** Our
+  county predictions missed by less than the partisanship-only baseline
+  (paired Wilcoxon over 580 county-measure rows, z = -3.65, p = 0.00013; the
+  county-blocked bootstrap agrees: misses 5.5% smaller, 95% interval
+  1.8-9.0%). Strongest on abortion (Amdt 3: misses 23% smaller), then the
+  prosperity fund (8%) and sheriffs (6%); about zero on initiative
+  protection; worse than party alone on the map referendum (-6%).
+- **Coupling held.** How tightly the abortion vote tracks party stayed where
+  2024 put it (slope 0.77 vs 0.80), as registered.
+- **The sealed playbooks were graded.** Unsealed 2026-12-07, all ten
+  byte-for-byte equal to their 2026-10-14 fingerprints. Counties flagged as
+  persuasion ground with headroom beat the party-only baseline in the plan's
+  direction on 193 of 252 rows (77%). Against unflagged counties the edge is
+  real on initiative protection (Amdt 6, +6.9 vs +1.2 points) and the
+  prosperity fund (Amdt 7, +6.0 vs +3.9), and absent on abortion (Amdt 3)
+  and the map.
+- **False Bastions held as a group.** 25 of 27 red counties that crossed
+  party on abortion in 2024 stayed ahead of their party peers in 2026,
+  keeping about 79% of their gap; single counties still flipped.
+
+**The losses.**
+
+- **County ranges were too narrow.** They held 75% of results as registered
+  (66% once relevelled to the certified statewide share) against the 90% we
+  claimed.
+- **The sheriffs call rested on the wrong sibling.** The October reasoning
+  called it "low-controversy" and leaned on a Kansas City police measure
+  (no partisan pattern at all); the vote sorted by party almost as tightly
+  as Clean Missouri's repeal (R² 0.76 with the 2024 presidential vote), and
+  missed by the most of any measure.
+- **Our misses cluster on the map** (Moran's I 0.33 on the Amendment 3
+  errors, p = 0.0001): neighbouring counties carry information the model
+  left out. Turnout composition was not the main source (r = -0.07 with the
+  2026/2018 turnout ratio).
+- **Our best forecast had our weakest playbook.** On abortion, a county's
+  position is its party, which is why the map was so good, and its extra
+  lean beyond party did not carry into 2026.
+
+**What it suggests (hypotheses, not findings).** Partisanship sets how well
+the county map can be called; familiarity sets how well the statewide level
+can be, with unfamiliar measures drifting toward NO; pocketbook measures are
+high-stakes without party sorting. Recorded before any test in
+`docs/RESEARCH_LOG.md` (2026-12-07), with the backtest that would confirm
+or kill them.
+
+*For the field:* on issues people vote as part of who they are, our county
+map is as good as it gets: trust where it says your ground is. On sleepy
+measures, plan for a late slide toward NO, and spend less time on which
+county and more on making sure voters know what the measure does.
+
+*For the decision-maker:* we called every winner and beat the party-only
+map where it was registered to, so the targeting is worth acting on. Treat
+our statewide ranges as too tight, especially on low-profile measures, and
+weight county-record targeting (persuade where a county has run ahead of its
+party) toward measures that do not split cleanly by party.
+
+*Side note:* On Point Politics' published county forecast was graded the
+same way (registered 2026-11-02). Across all five Missouri measures, the two
+are statistically indistinguishable (difference in misses 3%, 95% interval
+-8% to +13%); where the two disagreed by five points or more on Amendment 3,
+the result landed closer to ours in 36 of 39 counties.
+
+*Limits:* one state, one cycle; Nevada's share is the state's final count,
+not yet checked against its canvass document; the roll-off diagnostic used
+the election-night State Auditor table (the certified portal serves none);
+playbook comparisons are unweighted and descriptive, beyond the registered
+question. *(Notebook: `mo_2026_scorecard`; runbook: `docs/RUNBOOK_2026.md`.)*
+
+---
+
 ## 8. Deep time: the Populist reservoir discharged into the New Deal
 
 The 1868–2024 spine lets us test whether today's "Second Gilded Age" rhyme has
