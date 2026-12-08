@@ -12,6 +12,93 @@ says so.
 
 ---
 
+## 2026-12-07: Why some measures are easier to call (salience, partisanship, money)
+
+Recorded on the day Missouri's certified results came in (Board of State
+Canvassers, 2026-12-04), **before** any test. These are hypotheses; the
+dated record is the point, so a later result cannot be read back into them.
+All numbers are quick looks (scratch scripts on the tested parsers, plain
+correlations, not vote-weighted, no intervals).
+
+### What prompted it
+
+The certified scorecard (`notebooks/mo_2026_scorecard.py`) called the winner
+on all seven measures, but held only 4 of 7 statewide brackets. The misses
+were not random: Amendment 3 (abortion) landed 0.5 points from our centre,
+Amendment 8 (sheriffs) 13 points out. Every Missouri miss leaned toward NO
+(0.5, 2.0, 2.5, 8.9, 13.0 points). Matt's question: people get up and get
+dressed to vote pro-choice or pro-life; nobody goes to the polls *for* the
+sheriffs question. Should a measure's stakes, and how much it was talked
+about beforehand, tell us in advance how sure we can be?
+
+### How partisan was each vote? (quick look)
+
+R² of each measure's county result against the 2024 presidential vote,
+116 jurisdictions, every Missouri statewide measure since 2018:
+
+| Tier | Measures (R²) |
+|---|---|
+| Identity (0.8-0.9) | abortion 2024 0.91, abortion 2026 0.90, Medicaid 2020 0.89, minimum wage 2024 0.82 |
+| Partisan (0.65-0.8) | Clean Missouri repeal 0.77, **sheriffs 2026 0.76**, RCV ban 0.69, minimum wage 2018 0.68, medical cannabis 0.66 |
+| Mixed (0.4-0.55) | bingo 0.55, sports betting 0.50, **prosperity fund 2026 0.43**, casino 0.43, parks tax 0.40, gas tax 0.39 |
+| Non-partisan (< 0.2) | right-to-work 0.18, initiative limits 0.18, term limits 0.17, childcare tax 0.09, Jackson assessor 0.05, court fees 0.01, income-tax phaseout 0.00, **KC police 2024 0.00** |
+
+### The hypotheses, as stated today
+
+1. **Partisanship sets how well we can call the county map.** Where party
+   explains most of the county differences, the county pattern carries over
+   and our edge is largest (Amendment 3: R² 0.90, misses 23% smaller than
+   the party-only baseline, county ranges held 95%).
+2. **Familiarity sets how well we can call the statewide level.** Measures
+   voters arrive already decided on (months of ads and coverage) land near
+   the call; unfamiliar ones drift toward NO, the status-quo default seen
+   across direct democracy (Bowler & Donovan, *Demanding Choices*, 1998).
+   Sheriffs is the test case: the county map sorted by party as usual
+   (R² 0.76) while the whole state slid toward NO. Prop A shows the two
+   are separate: very partisan (0.84), level still 8.9 points out.
+3. **Pocketbook measures are high stakes without party sorting.** Amendment 7
+   (Show-Me Prosperity Fund, a step toward replacing the income tax) is
+   money in a cost-of-living year, so not low salience, yet party explains
+   under half of it (0.43) and counties barely differ (spread 5.4 points).
+   We called its level well because August's income-tax phaseout (lost
+   83-17) was a loud, recent sibling. For a client: identity measures are a
+   targeting game (which counties), pocketbook measures a message game.
+4. **The topic label does not tell you how partisan a vote is.** Two
+   policing measures: KC police funding 2024 R² 0.00, sheriffs 2026 0.76.
+   Matt's reading (a guess, not a finding): policing has become partisan
+   (the brutality debate, "defund", and some voters may see ICE as part of
+   policing). The 2024 vote cannot test this: it was about Kansas City's own
+   budget, so the state likely split KC against everyone else, not left
+   against right.
+5. **Sibling choice was our weak step.** In October we predicted sheriffs
+   from KC police (flat) and the RCV ban, and called it "low-controversy."
+   Rule to write down for 2028: a sibling must match on topic **and scope**
+   (a statewide question about the whole state, not one city's issue).
+
+### How we will test it (without hindsight)
+
+- Score each measure only from what is known before Election Day: identity
+  flag coded from the subject alone, campaign spending (Missouri Ethics
+  Commission), news coverage (GDELT), citizen initiative vs legislative
+  referral, ballot-wording length, sibling partisanship.
+- Backtest on the catalog's certified Missouri measures 2018-2024: do our
+  level misses grow as familiarity falls, and lean NO? Does county skill
+  rise with partisanship?
+- If it holds, register salience-scaled brackets (tight on identity
+  measures, wide and NO-shifted on obscure ones, shift fixed in advance)
+  for 2028.
+
+### Open
+
+- n = 7 measures in 2026, read after the answers: a story until the backtest.
+- Amendment 7 is the counterexample to "obscure means a big miss"; is the
+  recent loud sibling the reason, or was it never obscure?
+- The roll-off diagnostic used the election-night State Auditor counts (the
+  certified portal serves no auditor county table); revisit if the state
+  publishes the certified canvass PDF.
+
+---
+
 ## 2026-11-07 to 2026-11-11: Is there a wave? Proving it on a known one (rooftop solar)
 
 ### Where we stand (end of 2026-11-11)

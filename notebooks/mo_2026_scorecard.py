@@ -194,12 +194,15 @@ print(
 
 # %%
 OTHER_STATES = {  # measure_id -> progressive share (source in the comment)
-    # PROVISIONAL: Yes 671,565 / No 386,076, 98.3% counted (NBC News, 2026-11-04,
-    # as reported by Wikipedia's "2026 Nevada Question 6").
-    "nv_20261103_question_6": 671_565 / (671_565 + 386_076),
-    # PROVISIONAL: No 75.8%, about 80% counted (Axios Boston, 2026-11-04). MA
-    # posts results to PD43 (electionstats.state.ma.us) only after certification.
-    "ma_20261103_question_8": 0.758,
+    # FINAL COUNT, certification not shown on the page: Yes 678,152 / No 388,571,
+    # all 17 counties reported, 1,066,723 votes (silverstateelection.nv.gov, read
+    # 2026-12-07). Nevada's Supreme Court canvass was 2026-11-24; replace with the
+    # canvass document's figures if they differ. Election night: 671,565 / 386,076.
+    "nv_20261103_question_6": 678_152 / (678_152 + 388_571),
+    # CERTIFIED: Yes 650,351 / No 2,021,388, blanks 77,870 (PD43,
+    # electionstats.state.ma.us, view 11796, read 2026-12-07). MA posts to PD43
+    # only after certification. Election night: No 75.8%, ~80% counted (Axios).
+    "ma_20261103_question_8": 2_021_388 / (650_351 + 2_021_388),
 }
 levels = reg.groupby("measure_id")[["level_low", "level_central", "level_high"]].first()
 level_rows = []
@@ -577,7 +580,10 @@ print(
 # page's own statewide total.
 
 # %%
-aud = (RAW / f"{ENR_PREFIX}_state_auditor.txt").read_text(encoding="utf-8")
+# The certified portal (Dec 4) serves no county table for State Auditor, so
+# the denominator is the election-night pull, archived under the
+# `_provisional_` prefix. Roll-off is a diagnostic, not a registered grade.
+aud = (RAW / f"{ENR_PREFIX}_provisional_state_auditor.txt").read_text(encoding="utf-8")
 aud_total = int(re.search(r"Total Votes:\t([\d,]+)", aud).group(1).replace(",", ""))
 rows, in_table = {}, False
 for line in aud.splitlines():
@@ -729,9 +735,69 @@ print(
 # partisanship baseline in the predicted direction? Not run on a provisional
 # pass, by design.
 
+#
+# *How the grade is read.* In a playbook, `headroom_votes = mean_gap x votes`:
+# positive headroom means the county has run AHEAD of the state for that side
+# on this issue in the past. The predicted direction is that it does so again,
+# beyond what party alone explains: the certified share for that side beats
+# the partisanship-only baseline (both relevelled to the certified statewide
+# share, as in section 3). For the progressive side that is
+# `actual - baseline > 0`; for the conservative side, the mirror. The
+# registration states the question, not a test; the sign test and the
+# comparison with every other county below are descriptive additions, labelled
+# as such.
+
 # %%
+SEALED = sorted((PRED / "sealed").glob("playbook_*_REGISTERED_2026-10-14.csv"))
+grade_rows, flagged_all, other_all = [], [], []
 if STATUS == "CERTIFIED":
-    print("CERTIFIED: unseal and grade the playbooks per RUNBOOK section 4 before publishing.")
+    check = verify_manifest(
+        pd.read_csv(PRED / "SEALED_MANIFEST_REGISTERED_2026-10-14.csv"), root=PRED
+    )
+    if not bool(check["ok"].all()) or len(SEALED) != 10:
+        raise RuntimeError(f"sealed playbooks do not match their manifest:\n{check}")
+    print(f"sealed playbooks verified: {int(check['ok'].sum())}/{len(check)} match")
+    # Progressive-side over-performance vs the party-only baseline, per row.
+    beat_prog = scored.assign(over=-scored["baseline_error"]).set_index(["measure_id", "fips"])[
+        "over"
+    ]
+    for path in SEALED:
+        pb = pd.read_csv(path, dtype={"fips": str})
+        mid = pb["measure_id"].iloc[0]
+        sign = 1.0 if pb["plan_for"].iloc[0].startswith("progressive") else -1.0
+        over = sign * beat_prog.loc[mid].reindex(pb["fips"]).to_numpy()
+        if np.isnan(over).any():
+            raise ValueError(f"{path.name}: playbook counties missing from the scorecard")
+        pb["over_baseline"] = over
+        flagged = (pb["bucket"] == "persuade") & (pb["headroom_votes"] > 0)
+        f, o = pb.loc[flagged, "over_baseline"], pb.loc[~flagged, "over_baseline"]
+        flagged_all.append(f)
+        other_all.append(o)
+        grade_rows.append(
+            {
+                "measure": SHORT[mid],
+                "side": "progressive" if sign > 0 else "conservative",
+                "flagged": len(f),
+                "beat_baseline": int((f > 0).sum()),
+                "share_beat": (f > 0).mean() if len(f) else float("nan"),
+                "mean_over_pts": 100 * f.mean() if len(f) else float("nan"),
+                "others_mean_pts": 100 * o.mean(),
+            }
+        )
+    grades = pd.DataFrame(grade_rows)
+    print(grades.round(3).to_string(index=False))
+    f_all, o_all = pd.concat(flagged_all), pd.concat(other_all)
+    k, n = int((f_all > 0).sum()), len(f_all)
+    p_sign = sum(comb(n, i) for i in range(k, n + 1)) / 2**n  # exact, X ~ Bin(n, 0.5)
+    print(
+        f"\nALL TEN PLAYBOOKS: {k} of {n} flagged county-rows beat the party-only "
+        f"baseline in the predicted direction ({k / n:.0%}); exact one-sided sign "
+        f"test p = {p_sign:.2g} (descriptive, not registered)."
+    )
+    print(
+        f"mean over-performance: flagged {100 * f_all.mean():+.2f} pts vs every other "
+        f"county-row {100 * o_all.mean():+.2f} pts"
+    )
 else:
     print("PROVISIONAL: playbook grading waits for certification.")
 

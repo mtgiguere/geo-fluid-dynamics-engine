@@ -1,0 +1,117 @@
+measure_id,plan_for,fips,county,expected_share,mean_gap,expected_votes,votes_per_point,margin_votes,headroom_votes,votes_at_risk_midterm,bucket,priority
+mo_20261103_map_referendum,conservative side (YES),29183,St. Charles,0.4892,0.0192,170128.0,1701.28,-1832.6179,3271.2221,1701.1026,persuade,1
+mo_20261103_map_referendum,conservative side (YES),29095,Jackson,0.4496,-0.0204,145354.0,1453.54,-7328.045,-2967.425,1103.2827,persuade,2
+mo_20261103_map_referendum,conservative side (YES),29077,Greene,0.4472,-0.0228,114129.0,1141.29,-6024.4714,-2600.6014,2236.228,persuade,3
+mo_20261103_map_referendum,conservative side (YES),29047,Clay,0.4572,-0.0128,94921.0,949.21,-4067.0102,-1219.3802,2308.0646,persuade,4
+mo_20261103_map_referendum,conservative side (YES),29099,Jefferson,0.4724,0.0024,88015.0,880.15,-2433.14,207.31,795.1514,persuade,5
+mo_20261103_map_referendum,conservative side (YES),29165,Platte,0.4538,-0.0162,43455.0,434.55,-2006.3241,-702.6741,688.84,persuade,6
+mo_20261103_map_referendum,conservative side (YES),29037,Cass,0.4937,0.0237,42975.0,429.75,-268.8931,1020.3569,982.0643,persuade,7
+mo_20261103_map_referendum,conservative side (YES),29071,Franklin,0.4974,0.0274,41850.0,418.5,-109.5994,1145.9006,726.95,persuade,8
+mo_20261103_map_referendum,conservative side (YES),29097,Jasper,0.579,0.109,39458.0,394.58,3115.5245,4299.2645,0.0,persuade,9
+mo_20261103_map_referendum,conservative side (YES),29043,Christian,0.5464,0.0764,35617.0,356.17,1651.3225,2719.8325,450.8011,persuade,10
+mo_20261103_map_referendum,conservative side (YES),29051,Cole,0.5029,0.0329,32755.0,327.55,95.0081,1077.6581,0.0,persuade,11
+mo_20261103_map_referendum,conservative side (YES),29021,Buchanan,0.457,-0.013,29481.0,294.81,-1268.0437,-383.6137,0.0,persuade,12
+mo_20261103_map_referendum,conservative side (YES),29187,St. Francois,0.5577,0.0877,21258.0,212.58,1226.7697,1864.5097,531.495,persuade,13
+mo_20261103_map_referendum,conservative side (YES),29113,Lincoln,0.5663,0.0963,20935.0,209.35,1387.7647,2015.8147,189.7584,persuade,14
+mo_20261103_map_referendum,conservative side (YES),29213,Taney,0.5594,0.0894,20012.0,200.12,1188.6052,1788.9652,691.3347,persuade,15
+mo_20261103_map_referendum,conservative side (YES),29029,Camden,0.5653,0.0953,19542.0,195.42,1276.6562,1862.9162,377.247,persuade,16
+mo_20261103_map_referendum,conservative side (YES),29101,Johnson,0.5066,0.0366,17390.0,173.9,114.3244,636.0244,226.6936,persuade,17
+mo_20261103_map_referendum,conservative side (YES),29027,Callaway,0.5184,0.0484,16730.0,167.3,308.5858,810.4858,0.0,persuade,18
+mo_20261103_map_referendum,conservative side (YES),29161,Phelps,0.5474,0.0774,14992.0,149.92,710.1609,1159.9209,215.5297,persuade,19
+mo_20261103_map_referendum,conservative side (YES),29159,Pettis,0.5242,0.0542,14798.0,147.98,357.4621,801.4021,255.9615,persuade,20
+mo_20261103_map_referendum,conservative side (YES),29209,Stone,0.548,0.078,14478.0,144.78,695.1605,1129.5005,613.9907,persuade,21
+mo_20261103_map_referendum,conservative side (YES),29109,Lawrence,0.5702,0.1002,13752.0,137.52,965.3275,1377.8875,0.0,persuade,22
+mo_20261103_map_referendum,conservative side (YES),29219,Warren,0.5486,0.0786,13656.0,136.56,664.1836,1073.8636,277.0836,persuade,23
+mo_20261103_map_referendum,conservative side (YES),29023,Butler,0.5775,0.1075,13524.0,135.24,1047.7457,1453.4657,0.0,persuade,24
+mo_20261103_map_referendum,conservative side (YES),29107,Lafayette,0.5189,0.0489,13157.0,131.57,249.0047,643.7147,185.0907,persuade,25
+mo_20261103_map_referendum,conservative side (YES),29167,Polk,0.5587,0.0887,11008.0,110.08,646.1305,976.3705,0.0,persuade,26
+mo_20261103_map_referendum,conservative side (YES),29169,Pulaski,0.5746,0.1046,10649.0,106.49,794.4542,1113.9242,0.0,persuade,27
+mo_20261103_map_referendum,conservative side (YES),29177,Ray,0.504,0.034,9229.0,92.29,36.9286,313.7986,169.8419,persuade,28
+mo_20261103_map_referendum,conservative side (YES),29175,Randolph,0.5622,0.0922,8681.0,86.81,539.798,800.228,19.876,persuade,29
+mo_20261103_map_referendum,conservative side (YES),29001,Adair,0.4882,0.0182,8480.0,84.8,-99.9019,154.4981,63.7311,persuade,30
+mo_20261103_map_referendum,conservative side (YES),29049,Clinton,0.5097,0.0397,8470.0,84.7,82.1297,336.2297,50.8045,persuade,31
+mo_20261103_map_referendum,conservative side (YES),29007,Audrain,0.5569,0.0869,8447.0,84.47,480.4504,733.8604,0.0,persuade,32
+mo_20261103_map_referendum,conservative side (YES),29083,Henry,0.5295,0.0595,8428.0,84.28,248.3021,501.1421,110.2548,persuade,33
+mo_20261103_map_referendum,conservative side (YES),29055,Crawford,0.5651,0.0951,8301.0,83.01,540.1048,789.1348,4.6548,persuade,34
+mo_20261103_map_referendum,conservative side (YES),29015,Benton,0.5429,0.0729,8185.0,81.85,350.8017,596.3517,152.5588,persuade,35
+mo_20261103_map_referendum,conservative side (YES),29195,Saline,0.5096,0.0396,7675.0,76.75,73.5133,303.7633,0.0,persuade,36
+mo_20261103_map_referendum,conservative side (YES),29141,Morgan,0.576,0.106,7613.0,76.13,578.6331,807.0231,28.9388,persuade,37
+mo_20261103_map_referendum,conservative side (YES),29069,Dunklin,0.5449,0.0749,7603.0,76.03,341.5355,569.6255,0.0,persuade,38
+mo_20261103_map_referendum,conservative side (YES),29003,Andrew,0.5432,0.0732,7443.0,74.43,321.6425,544.9325,0.0,persuade,39
+mo_20261103_map_referendum,conservative side (YES),29186,Ste. Genevieve,0.5179,0.0479,7158.0,71.58,128.282,343.022,250.8184,persuade,40
+mo_20261103_map_referendum,conservative side (YES),29221,Washington,0.5703,0.1003,7118.0,71.18,500.5894,714.1294,14.0471,persuade,41
+mo_20261103_map_referendum,conservative side (YES),29217,Vernon,0.5491,0.0791,6985.0,69.85,342.775,552.325,0.0,persuade,42
+mo_20261103_map_referendum,conservative side (YES),29053,Cooper,0.5375,0.0675,6726.0,67.26,252.1155,453.8955,0.0,persuade,43
+mo_20261103_map_referendum,conservative side (YES),29013,Bates,0.5723,0.1023,6521.0,65.21,471.2745,666.9045,132.2212,persuade,44
+mo_20261103_map_referendum,conservative side (YES),29073,Gasconade,0.5506,0.0806,6209.0,62.09,313.9563,500.2263,0.0,persuade,45
+mo_20261103_map_referendum,conservative side (YES),29163,Pike,0.5688,0.0988,6088.0,60.88,419.1521,601.7921,0.0,persuade,46
+mo_20261103_map_referendum,conservative side (YES),29117,Livingston,0.5762,0.1062,5038.0,50.38,383.685,534.825,0.0,persuade,47
+mo_20261103_map_referendum,conservative side (YES),29123,Madison,0.5669,0.0969,4285.0,42.85,286.769,415.319,0.0,persuade,48
+mo_20261103_map_referendum,conservative side (YES),29173,Ralls,0.5674,0.0974,4257.0,42.57,286.7247,414.4347,0.0,persuade,49
+mo_20261103_map_referendum,conservative side (YES),29089,Howard,0.5199,0.0499,4062.0,40.62,81.0202,202.8802,0.0,persuade,50
+mo_20261103_map_referendum,conservative side (YES),29185,St. Clair,0.5774,0.1074,4023.0,40.23,311.3942,432.0842,0.0,persuade,51
+mo_20261103_map_referendum,conservative side (YES),29085,Hickory,0.567,0.097,4021.0,40.21,269.5842,390.2142,0.0,persuade,52
+mo_20261103_map_referendum,conservative side (YES),29125,Maries,0.5753,0.1053,3839.0,38.39,288.91,404.08,0.0,persuade,53
+mo_20261103_map_referendum,conservative side (YES),29155,Pemiscot,0.5389,0.0689,3811.0,38.11,148.4035,262.7335,0.0,persuade,54
+mo_20261103_map_referendum,conservative side (YES),29149,Oregon,0.5394,0.0694,3643.0,36.43,143.5415,252.8315,0.0,persuade,55
+mo_20261103_map_referendum,conservative side (YES),29093,Iron,0.5654,0.0954,3442.0,34.42,225.0914,328.3514,0.0,persuade,56
+mo_20261103_map_referendum,conservative side (YES),29203,Shannon,0.5633,0.0933,3083.0,30.83,195.0586,287.5486,0.0,persuade,57
+mo_20261103_map_referendum,conservative side (YES),29061,Daviess,0.5724,0.1024,2939.0,29.39,212.9057,301.0757,0.0,persuade,58
+mo_20261103_map_referendum,conservative side (YES),29045,Clark,0.5362,0.0662,2608.0,26.08,94.316,172.556,0.0,persuade,59
+mo_20261103_map_referendum,conservative side (YES),29035,Carter,0.5787,0.1087,2252.0,22.52,177.3285,244.8885,0.0,persuade,60
+mo_20261103_map_referendum,conservative side (YES),29197,Schuyler,0.5738,0.1038,1549.0,15.49,114.2944,160.7644,0.0,persuade,61
+mo_20261103_map_referendum,conservative side (YES),29199,Scotland,0.5109,0.0409,1542.0,15.42,16.8297,63.0897,0.0,persuade,62
+mo_20261103_map_referendum,conservative side (YES),29031,Cape Girardeau,0.5828,0.1128,31411.0,314.11,2602.2342,3544.5642,379.7835,turnout,63
+mo_20261103_map_referendum,conservative side (YES),29157,Perry,0.6298,0.1598,6965.0,69.65,904.3487,1113.2987,287.8739,turnout,64
+mo_20261103_map_referendum,conservative side (YES),29009,Barry,0.5848,0.1148,11919.0,119.19,1010.9987,1368.5687,115.5025,turnout,65
+mo_20261103_map_referendum,conservative side (YES),29139,Montgomery,0.5973,0.1273,4606.0,46.06,448.3187,586.4987,112.1789,turnout,66
+mo_20261103_map_referendum,conservative side (YES),29127,Marion,0.5833,0.1133,10469.0,104.69,872.0471,1186.1171,107.0559,turnout,67
+mo_20261103_map_referendum,conservative side (YES),29025,Caldwell,0.5842,0.1142,3698.0,36.98,311.415,422.355,38.6579,turnout,68
+mo_20261103_map_referendum,conservative side (YES),29181,Ripley,0.5957,0.1257,4306.0,43.06,412.2019,541.3819,18.1511,turnout,69
+mo_20261103_map_referendum,conservative side (YES),29111,Lewis,0.5998,0.1298,3403.0,34.03,339.5256,441.6156,10.7328,turnout,70
+mo_20261103_map_referendum,conservative side (YES),29143,New Madrid,0.5831,0.1131,5482.0,54.82,455.5913,620.0513,10.014,turnout,71
+mo_20261103_map_referendum,conservative side (YES),29225,Webster,0.5863,0.1163,14235.0,142.35,1227.8852,1654.9352,7.4692,turnout,72
+mo_20261103_map_referendum,conservative side (YES),29039,Cedar,0.6017,0.1317,5321.0,53.21,541.2779,700.9079,2.9553,turnout,73
+mo_20261103_map_referendum,conservative side (YES),29005,Atchison,0.6135,0.1435,2163.0,21.63,245.539,310.429,0.0,turnout,74
+mo_20261103_map_referendum,conservative side (YES),29011,Barton,0.6729,0.2029,4935.0,49.35,853.1113,1001.1613,0.0,turnout,75
+mo_20261103_map_referendum,conservative side (YES),29017,Bollinger,0.6531,0.1831,4646.0,46.46,711.2267,850.6067,0.0,turnout,76
+mo_20261103_map_referendum,conservative side (YES),29033,Carroll,0.6293,0.1593,3645.0,36.45,471.2539,580.6039,0.0,turnout,77
+mo_20261103_map_referendum,conservative side (YES),29041,Chariton,0.5968,0.1268,3233.0,32.33,313.0589,410.0489,0.0,turnout,78
+mo_20261103_map_referendum,conservative side (YES),29057,Dade,0.5821,0.1121,3286.0,32.86,269.9442,368.5242,0.0,turnout,79
+mo_20261103_map_referendum,conservative side (YES),29059,Dallas,0.5981,0.1281,6328.0,63.28,620.9957,810.8357,0.0,turnout,80
+mo_20261103_map_referendum,conservative side (YES),29063,Dekalb,0.6017,0.1317,3715.0,37.15,377.9726,489.4226,0.0,turnout,81
+mo_20261103_map_referendum,conservative side (YES),29065,Dent,0.6018,0.1318,5849.0,58.49,595.2566,770.7266,0.0,turnout,82
+mo_20261103_map_referendum,conservative side (YES),29067,Douglas,0.5846,0.1146,5440.0,54.4,459.9762,623.1762,0.0,turnout,83
+mo_20261103_map_referendum,conservative side (YES),29075,Gentry,0.5971,0.1271,2484.0,24.84,241.2164,315.7364,0.0,turnout,84
+mo_20261103_map_referendum,conservative side (YES),29079,Grundy,0.6003,0.1303,3544.0,35.44,355.3998,461.7198,0.0,turnout,85
+mo_20261103_map_referendum,conservative side (YES),29081,Harrison,0.6433,0.1733,2782.0,27.82,398.6491,482.1091,0.0,turnout,86
+mo_20261103_map_referendum,conservative side (YES),29087,Holt,0.6765,0.2065,1880.0,18.8,331.7825,388.1825,0.0,turnout,87
+mo_20261103_map_referendum,conservative side (YES),29091,Howell,0.5806,0.1106,14144.0,141.44,1140.6357,1564.9557,0.0,turnout,88
+mo_20261103_map_referendum,conservative side (YES),29103,Knox,0.5819,0.1119,1509.0,15.09,123.6297,168.8997,0.0,turnout,89
+mo_20261103_map_referendum,conservative side (YES),29105,Laclede,0.6486,0.1786,13280.0,132.8,1973.285,2371.685,0.0,turnout,90
+mo_20261103_map_referendum,conservative side (YES),29115,Linn,0.6128,0.1428,4548.0,45.48,513.1366,649.5766,0.0,turnout,91
+mo_20261103_map_referendum,conservative side (YES),29119,McDonald,0.5941,0.1241,6414.0,64.14,603.4664,795.8864,0.0,turnout,92
+mo_20261103_map_referendum,conservative side (YES),29121,Macon,0.6173,0.1473,6366.0,63.66,746.9447,937.9247,0.0,turnout,93
+mo_20261103_map_referendum,conservative side (YES),29129,Mercer,0.739,0.269,1338.0,13.38,319.8043,359.9443,0.0,turnout,94
+mo_20261103_map_referendum,conservative side (YES),29131,Miller,0.6231,0.1531,9549.0,95.49,1175.2831,1461.7531,0.0,turnout,95
+mo_20261103_map_referendum,conservative side (YES),29133,Mississippi,0.6129,0.1429,3681.0,36.81,415.5416,525.9716,0.0,turnout,96
+mo_20261103_map_referendum,conservative side (YES),29135,Moniteau,0.6026,0.1326,5624.0,56.24,576.8126,745.5326,0.0,turnout,97
+mo_20261103_map_referendum,conservative side (YES),29137,Monroe,0.5827,0.1127,3541.0,35.41,292.8453,399.0753,0.0,turnout,98
+mo_20261103_map_referendum,conservative side (YES),29145,Newton,0.5951,0.1251,22162.0,221.62,2107.8265,2772.6865,0.0,turnout,99
+mo_20261103_map_referendum,conservative side (YES),29147,Nodaway,0.5855,0.1155,7581.0,75.81,647.8567,875.2867,0.0,turnout,100
+mo_20261103_map_referendum,conservative side (YES),29151,Osage,0.6204,0.1504,5854.0,58.54,704.5766,880.1966,0.0,turnout,101
+mo_20261103_map_referendum,conservative side (YES),29153,Ozark,0.5835,0.1135,3895.0,38.95,325.0542,441.9042,0.0,turnout,102
+mo_20261103_map_referendum,conservative side (YES),29171,Putnam,0.6475,0.1775,1821.0,18.21,268.6183,323.2483,0.0,turnout,103
+mo_20261103_map_referendum,conservative side (YES),29179,Reynolds,0.6044,0.1344,2426.0,24.26,253.2455,326.0255,0.0,turnout,104
+mo_20261103_map_referendum,conservative side (YES),29201,Scott,0.6073,0.1373,13953.0,139.53,1496.6172,1915.2072,0.0,turnout,105
+mo_20261103_map_referendum,conservative side (YES),29205,Shelby,0.5871,0.1171,2608.0,26.08,227.2585,305.4985,0.0,turnout,106
+mo_20261103_map_referendum,conservative side (YES),29207,Stoddard,0.6066,0.1366,10541.0,105.41,1123.5615,1439.7915,0.0,turnout,107
+mo_20261103_map_referendum,conservative side (YES),29211,Sullivan,0.6762,0.2062,1913.0,19.13,337.0514,394.4414,0.0,turnout,108
+mo_20261103_map_referendum,conservative side (YES),29215,Texas,0.5977,0.1277,9133.0,91.33,892.6004,1166.5904,0.0,turnout,109
+mo_20261103_map_referendum,conservative side (YES),29223,Wayne,0.5816,0.1116,4526.0,45.26,369.3469,505.1269,0.0,turnout,110
+mo_20261103_map_referendum,conservative side (YES),29227,Worth,0.6675,0.1975,896.0,8.96,150.0471,176.9271,0.0,turnout,111
+mo_20261103_map_referendum,conservative side (YES),29229,Wright,0.6477,0.1777,6683.0,66.83,987.0292,1187.5192,0.0,turnout,112
+mo_20261103_map_referendum,conservative side (YES),29189,St. Louis County,0.3725,-0.0975,441663.0,4416.63,-56290.8373,-43040.9473,0.0,hard,113
+mo_20261103_map_referendum,conservative side (YES),29510,St. Louis City,0.2775,-0.1925,111718.0,1117.18,-24859.1835,-21507.6435,0.0,hard,114
+mo_20261103_map_referendum,conservative side (YES),2938000,Kansas City,0.3275,-0.1425,110649.0,1106.49,-19089.6671,-15770.1971,0.0,hard,115
+mo_20261103_map_referendum,conservative side (YES),29019,Boone,0.3737,-0.0963,71172.0,711.72,-8990.4651,-6855.3051,1752.1925,hard,116
