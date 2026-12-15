@@ -60,7 +60,7 @@ hollow tests.
   fails the suite on it; the protocol is that a revision is a new dated
   file.
 - Claims in prose that the numbers do not support. The findings document
-  prints the losses next to the wins on purpose.
+  prints the misses next to the hits on purpose.
 
 ## Where to start
 

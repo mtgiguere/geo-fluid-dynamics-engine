@@ -57,6 +57,9 @@
   table.plan td { padding:7px 8px; border-bottom:1px solid var(--line);
     font-variant-numeric:tabular-nums; }
   table.plan td:nth-child(n+2) { text-align:right; }
+  .scroll { overflow-x:auto; }
+  .result th:nth-child(n+2) { text-align:right; }
+  .result td { white-space:nowrap; }
   .fine { font-size:13px; color:var(--muted); }
   .diff { margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:8px;
     padding:22px 26px; }
@@ -131,13 +134,58 @@
   <a class="backlink" href="./">&larr; Back to the live map</a>
   <div class="eyebrow">Geo-Fluid Dynamics Engine · The November Receipt</div>
   <h1>We wrote down Missouri's results<br><span class="amber">before Missouri voted.</span></h1>
-  <p class="lede">Seven ballot questions on November 3, 2026. For the five in Missouri, a
-  prediction for every one of the state's 116 counties and cities. All of it committed to a
-  public record before the election, graded in public after it, win or lose. This page is the
-  plain-language version of that promise: what we did, why the geography matters, what we
-  expect, and how we'll know if we were wrong.</p>
-  <div class="status"><b>Registered 2026-10-14.</b> These files are frozen in the public repository and will never be edited; the scorecard runs against them after certification.</div>
+  <p class="lede">Seven ballot questions on November 3, 2026. Three weeks before the vote we put
+  our calls on the public record, with a prediction for every one of Missouri's 116 counties and
+  cities. <b>We called 7 of 7 winners correctly.</b> Here is the grade, what it
+  means for a campaign, and the original forecast exactly as we registered it.</p>
+  <div class="status"><b>Registered 2026-10-14. Graded on the official counts.</b> The prediction files are frozen in the public repository and will never be edited. Missouri certified on 2026-12-04.</div>
 </div></header>
+
+<section class="wrap" id="result">
+  <div class="act"><span class="n">&#10003;</span>The result</div>
+  <h2>7 of 7 winners called correctly.</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results table">
+  <table class="plan result">
+    <thead><tr><th>Measure</th><th>Side</th><th>We said</th><th>Our range</th><th>Result</th>
+      <th>Winner</th><th>Range</th></tr></thead>
+    <tbody>
+      <tr><td>Amendment 3</td><td>NO</td><td>55</td><td>48.5 to 59.0</td><td><b>55.5</b></td><td>Correct</td><td>Inside</td></tr>
+<tr><td>Amendment 6</td><td>YES</td><td>62</td><td>50.0 to 70.0</td><td><b>60.0</b></td><td>Correct</td><td>Inside</td></tr>
+<tr><td>Map referendum</td><td>NO</td><td>53</td><td>46.0 to 60.0</td><td><b>61.9</b></td><td>Correct</td><td>Outside</td></tr>
+<tr><td>Amendment 7</td><td>NO</td><td>58</td><td>50.0 to 68.0</td><td><b>60.5</b></td><td>Correct</td><td>Inside</td></tr>
+<tr><td>Amendment 8</td><td>NO</td><td>36</td><td>28.0 to 45.0</td><td><b>49.0</b></td><td>Correct</td><td>Outside</td></tr>
+<tr><td>Nevada Question 6</td><td>YES</td><td>63</td><td>58.0 to 68.0</td><td><b>63.6</b></td><td>Correct</td><td>Inside</td></tr>
+<tr><td>Massachusetts Question 8</td><td>NO</td><td>65</td><td>58.0 to 72.0</td><td><b>75.7</b></td><td>Correct</td><td>Outside</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Votes out of every 100 for the side we tracked. Missouri and Massachusetts are
+  certified; Nevada is the state's final count.</p>
+  <div class="col2" style="margin-top:28px">
+    <div>
+      <h3>Our county map beat the party map</h3>
+      <p>Across all five Missouri measures, our county misses were <b>5.5% smaller</b>
+      than a forecast built on party alone. That was the test we registered before the vote, and
+      it passed. On abortion, our misses were <b>23% smaller</b>.</p>
+      <h3>What a campaign can do with it</h3>
+      <p>Start with the counties. On an issue people vote as part of who they are, the map shows
+      where your ground is. On a measure voters have heard little about, spend less time on which
+      county and more on making sure voters know what the measure does.</p>
+    </div>
+    <div>
+      <h3>What we're improving next</h3>
+      <p><b>More room in the ranges.</b> 4 of 7 statewide results landed inside
+      our range, and 75% of county results did; the target for counties was
+      90%.</p>
+      <p><b>More from the neighbors.</b> Our misses on abortion cluster on the map, so neighboring
+      counties carry information the model does not use yet.</p>
+      <p><a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/FINDINGS.md#7-the-november-receipt-graded-in-public">Read
+      the full grading &rarr;</a></p>
+    </div>
+  </div>
+  <p class="thesis" style="margin-top:28px">Everything below is the forecast as we published it
+  before the vote. Only the result line on each card is new.</p>
+</section>
 
 <section class="wrap">
   <div class="act"><span class="n">1</span>What we did</div>
@@ -351,6 +399,8 @@
   <div class="odds">Chance the <b>NO</b> side is ahead on election night, as
     things stand: <b>90%</b>. One statewide point its way
     (about 23,687 net votes) moves that to <b>94%</b>.</div>
+  <div class="odds"><b>The result: 55.5</b> of every 100 for
+    NO.</div>
   <p>In 2024, 51.6% of Missourians voted to protect abortion rights on a presidential turnout. A near-total ban asks a harsher question than a viability right did: in Kansas, Kentucky and Ohio the ban side ran 8 to 15 points behind its state's partisan lean. The crowd that votes in a midterm is smaller and a little older, but August's 80-to-20 rejection of the legislature's initiative restriction says the anti-legislature mood is real. Our middle call is 55 of every 100 for NO. The low end of the range allows the ban side a real chance: money, a still-confusing summary, and an older midterm crowd.</p>
   <div class="past">Learned from: 2024 Amendment 3, 51.6% yes</div>
 </article>
@@ -366,6 +416,8 @@
   <div class="odds">Chance the <b>YES</b> side is ahead on election night, as
     things stand: <b>95%</b>. One statewide point its way
     (about 23,687 net votes) moves that to <b>96%</b>.</div>
+  <div class="odds"><b>The result: 60.0</b> of every 100 for
+    YES.</div>
   <p>The closest past vote is Clean Missouri in 2018, an anti-legislature reform that won 62% on the same kind of midterm crowd. And in August the legislature's own attempt to make initiatives harder lost 80 to 20. The risk is that an 80% threshold reads as extreme once the opposition calls it a lock-in, and YES is the change-the-rules answer. Middle call: 62 of 100 for YES.</p>
   <div class="past">Learned from: 2018 Amendment 1 (Clean Missouri), 62.0% yes; Aug-2026 Amendment 4, 80.3% no</div>
 </article>
@@ -381,6 +433,8 @@
   <div class="odds">Chance the <b>NO</b> side is ahead on election night, as
     things stand: <b>76%</b>. One statewide point its way
     (about 23,687 net votes) moves that to <b>83%</b>.</div>
+  <div class="odds"><b>The result: 61.9</b> of every 100 for
+    NO.</div>
   <p>Genuinely close, and the widest range on the page. The legislature's last redistricting power play, the 2020 repeal of Clean Missouri, passed with 51% on a presidential crowd. A referendum on a mid-decade map is easier to explain and the mood is anti-legislature, but this will be the most party-charged question on the ballot in a state that leans Republican by 18. Middle call: 53 of 100 for NO, with a range from 46 to 60.</p>
   <div class="past">Learned from: 2020 Amendment 3 (Clean Missouri repeal), 51.0% yes</div>
 </article>
@@ -396,6 +450,8 @@
   <div class="odds">Chance the <b>NO</b> side is ahead on election night, as
     things stand: <b>95%</b>. One statewide point its way
     (about 23,687 net votes) moves that to <b>97%</b>.</div>
+  <div class="odds"><b>The result: 60.5</b> of every 100 for
+    NO.</div>
   <p>Missouri voters default to NO on referrals they can't picture: court fees in 2024 (39% yes), term limits in 2020 (47%), the childcare tax change in August 2024 (45%). And the tax-elimination agenda's own flagship, Amendment 5, just lost 83 to 17. This one is softer and vaguer, which keeps it off that floor. Middle call: 58 of 100 for NO. Weak party structure, so the county map is flat.</p>
   <div class="past">Learned from: 2024 Amendment 6 (court fees), 39.4% yes; Aug-2026 Amendment 5, 16.7% yes</div>
 </article>
@@ -411,6 +467,8 @@
   <div class="odds">Chance the <b>NO</b> side is ahead on election night, as
     things stand: <b>1%</b>. One statewide point its way
     (about 23,687 net votes) moves that to <b>1%</b>.</div>
+  <div class="odds"><b>The result: 49.0</b> of every 100 for
+    NO.</div>
   <p>Pro-law-enforcement, populist and low-controversy. Its nearest relative is 2024's Amendment 7 (citizen-only voting, 68% yes). We expect it to pass comfortably: the NO side at 36 of 100, and not a single county expected to reject it unless the removal-protection clause draws organized opposition.</p>
   <div class="past">Learned from: 2024 Amendment 7 (citizen voting / RCV ban), 68.4% yes</div>
 </article>
@@ -425,6 +483,8 @@
   <div class="call"><span class="big">63</span>
     <span class="of">of every 100 for <b>YES</b></span></div>
   <div class="range">Range: <b>58 to 68</b>.</div>
+  <div class="odds"><b>The result: 63.6</b> of every
+    100 for YES.</div>
   <p>Identical text to 2024's first passage (64.4%). A midterm crowd and second-vote fatigue argue for a point or two lower; the measure codifies roughly the status quo, so there is no extra push from a harsher question. We hold no Nevada county history, so this is a statewide call only.</p>
 </article>
 <article class="card sw">
@@ -433,6 +493,8 @@
   <div class="call"><span class="big">65</span>
     <span class="of">of every 100 for <b>NO</b></span></div>
   <div class="range">Range: <b>58 to 72</b>.</div>
+  <div class="odds"><b>The result: 75.7</b> of every
+    100 for NO.</div>
   <p>Legalization won 53.7% in 2016; a decade of an operating market and rising national support have moved the default. Status-quo bias now works for the market. Statewide call only: no county history held.</p>
 </article>
   </div>
@@ -591,7 +653,7 @@
 </div></section>
 
 <section class="wrap">
-  <div class="act"><span class="n">6</span>How we'll grade ourselves</div>
+  <div class="act"><span class="n">6</span>How we said we'd grade ourselves</div>
   <h2>The yardstick was chosen before the data exists.</h2>
   <div class="col2">
     <div>

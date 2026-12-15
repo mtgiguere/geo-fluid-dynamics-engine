@@ -16,6 +16,8 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from geofluid.report import (
+    county_grade,
+    graded_calls,
     latest_prediction_file,
     measure_call,
     reader_percent,
@@ -205,3 +207,154 @@ def test_golden_the_receipt_worked_plan_matches_the_registered_record() -> None:
         f"{top['headroom_votes']:+,.0f}",
     ) == ("1,701", "57", "+2,841")
     assert f"{rec['expected_votes_2026'].sum() / 100:,.0f}" == "23,687"
+
+
+def _call(side: str, low: float, central: float, high: float) -> pd.DataFrame:
+    """One registered statewide call for measure "m"."""
+    return pd.DataFrame(
+        {
+            "measure_id": ["m"],
+            "progressive_side": [side],
+            "level_low": [low],
+            "level_central": [central],
+            "level_high": [high],
+        }
+    )
+
+
+def _votes(yes: list[int], no: list[int]) -> pd.DataFrame:
+    """Certified votes for measure "m", one row per jurisdiction."""
+    return pd.DataFrame({"measure_id": "m", "yes_votes": yes, "no_votes": no})
+
+
+def test_a_graded_call_lands_on_the_share_of_the_side_we_tracked() -> None:
+    """Two counties, yes 10 + 30 = 40 and no 50 + 10 = 60, tracking NO: the
+    result is 60 / 100 = 0.60. Votes are summed before dividing; averaging
+    the county shares (50/60 and 10/40) would give 0.54."""
+    graded = graded_calls(_call("no", 0.45, 0.52, 0.58), _votes([10, 30], [50, 10]))
+
+    assert graded.loc["m", "landed"] == pytest.approx(0.60)
+
+
+def test_a_call_is_correct_when_the_side_it_favoured_won() -> None:
+    """Tracking YES at a central 0.36, the call was that YES loses. YES then
+    takes 49 of 100: it lost, so the call was correct although the margin was
+    13 points out. Had YES taken 51, the call would have been wrong."""
+    call = _call("yes", 0.28, 0.36, 0.45)
+
+    assert bool(graded_calls(call, _votes([49], [51])).loc["m", "winner_correct"])
+    assert not bool(graded_calls(call, _votes([51], [49])).loc["m", "winner_correct"])
+
+
+def test_a_result_on_the_edge_of_the_range_is_inside_it() -> None:
+    """Range 0.28 to 0.45. A result of exactly 45 of 100 is inside (the
+    registered rule counts both edges); 46 of 100 is outside."""
+    call = _call("yes", 0.28, 0.36, 0.45)
+
+    assert bool(graded_calls(call, _votes([45], [55])).loc["m", "in_range"])
+    assert not bool(graded_calls(call, _votes([46], [54])).loc["m", "in_range"])
+
+
+def test_a_call_with_no_result_is_named_not_graded_as_wrong() -> None:
+    """A call for "m" and votes only for another measure: a missing share
+    compares as False everywhere, which would publish an ungraded call as a
+    wrong one. It must raise and name the measure (Section 5)."""
+    other = _votes([1], [1]).assign(measure_id="other")
+
+    with pytest.raises(ValueError, match="no certified result.*'m'"):
+        graded_calls(_call("yes", 0.28, 0.36, 0.45), other)
+
+
+def _the_2026_record() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Registered county rows, and the seven statewide calls with their votes."""
+    results = PRED.parent / "results"
+    reg = pd.read_csv(PRED / "mo_2026-11-03_REGISTERED_2026-10-14.csv", dtype={"fips": str})
+    other = pd.read_csv(PRED / "statewide_only_2026-11-03_REGISTERED_2026-10-14.csv")
+    votes = pd.read_csv(results / "mo_2026-11-03_CERTIFIED_2026-12-04.csv", dtype={"fips": str})
+    other_votes = pd.read_csv(results / "statewide_only_2026-11-03.csv")
+    calls = pd.concat([reg.drop_duplicates("measure_id"), other])
+    return reg, calls, pd.concat([votes, other_votes])
+
+
+def test_golden_the_november_2026_statewide_grade() -> None:
+    """Golden numbers, as graded in notebooks/mo_2026_scorecard.py on certified
+    counts and published in FINDINGS 7: all seven winners correct, four of
+    seven ranges held, and where each tracked side landed (of every 100)."""
+    _reg, calls, votes = _the_2026_record()
+    graded = graded_calls(calls, votes)
+
+    assert (int(graded["winner_correct"].sum()), int(graded["in_range"].sum())) == (7, 4)
+    assert (graded["landed"] * 100).round(1).to_dict() == {
+        "mo_20261103_amendment_3": 55.5,
+        "mo_20261103_amendment_6": 60.0,
+        "mo_20261103_amendment_7": 60.5,
+        "mo_20261103_amendment_8": 49.0,
+        "mo_20261103_map_referendum": 61.9,
+        "nv_20261103_question_6": 63.6,
+        "ma_20261103_question_8": 75.7,
+    }
+
+
+def test_the_county_grade_compares_where_not_how_much() -> None:
+    """Two equal counties, NO tracked, certified 0.60 and 0.40 (statewide
+    0.50). Our forecast has the right pattern but the wrong level: both
+    counties shifted by the same amount on the logit scale (odds x 2: 0.75
+    and 4/7). Party alone says 0.50 in both. Relevelled to 0.50 statewide,
+    ours is exact and the baseline misses by 0.10, so misses are 100%
+    smaller, for the measure and overall."""
+    registered = pd.DataFrame(
+        {
+            "measure_id": "m",
+            "progressive_side": "no",
+            "fips": ["29001", "29003"],
+            "pred_progressive_share": [0.75, 4 / 7],
+            "pred_low_90": [0.55, 0.45],
+            "pred_high_90": [0.85, 0.70],
+            "baseline_partisan_only": [0.50, 0.50],
+        }
+    )
+    votes = _votes([40, 60], [60, 40]).assign(fips=["29001", "29003"])
+
+    grade = county_grade(registered, votes)
+
+    assert grade.skill["m"] == pytest.approx(1.0)
+    assert grade.skill_overall == pytest.approx(1.0)
+
+
+def test_county_ranges_are_graded_exactly_as_they_were_registered() -> None:
+    """Certified 0.60 and 0.40 against published ranges 0.55-0.85 and
+    0.45-0.70: the first is inside, the second outside, so half the ranges
+    held. Ranges are NOT relevelled: they are graded as published."""
+    registered = pd.DataFrame(
+        {
+            "measure_id": "m",
+            "progressive_side": "no",
+            "fips": ["29001", "29003"],
+            "pred_progressive_share": [0.75, 4 / 7],
+            "pred_low_90": [0.55, 0.45],
+            "pred_high_90": [0.85, 0.70],
+            "baseline_partisan_only": [0.50, 0.50],
+        }
+    )
+    votes = _votes([40, 60], [60, 40]).assign(fips=["29001", "29003"])
+
+    assert county_grade(registered, votes).ranges_held == pytest.approx(0.5)
+
+
+def test_golden_the_november_2026_county_grade() -> None:
+    """Golden numbers, as graded in notebooks/mo_2026_scorecard.py and
+    published in FINDINGS 7: misses 5.5% smaller than party alone over 580
+    rows; by measure 23, 0, 8, 6 and -6 percent; 75% of ranges held."""
+    reg, _calls, votes = _the_2026_record()
+    grade = county_grade(reg, votes)
+
+    assert len(reg) == 580
+    assert round(grade.skill_overall * 100, 1) == 5.5
+    assert (grade.skill * 100).round(0).to_dict() == {
+        "mo_20261103_amendment_3": 23,
+        "mo_20261103_amendment_6": 0,
+        "mo_20261103_amendment_7": 8,
+        "mo_20261103_amendment_8": 6,
+        "mo_20261103_map_referendum": -6,
+    }
+    assert round(grade.ranges_held * 100) == 75
