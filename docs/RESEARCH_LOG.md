@@ -12,6 +12,87 @@ says so.
 
 ---
 
+## 2026-12-15: When does an idea travel, and does seeded ground burn hotter?
+
+Two hypotheses from a conversation about what the engine can offer a
+grassroots organization, one with no national media reach. Recorded
+**before** any test. Nothing below is a result.
+
+### Hypothesis 1: ideas travel under conditions we can name in advance
+
+**Matt's point:** the wave does not have to work on every topic. It is enough
+to show that it works under stated conditions, above all for groups that
+cannot buy national attention.
+
+The conditions, read off the looks of 2026-11-11 (below):
+
+- **X, slow:** it builds over weeks or months, not from one news shock.
+- **Y, person to person:** it is not already known to everyone, and does not
+  spread mostly online.
+- **Z, an act:** something people do (give, sign up, volunteer, install), not
+  only something they believe.
+
+**Why this is not yet evidence:** X, Y and Z were noticed after seeing the
+answers (Buttigieg 1.64 and Sanders 1.42 against Biden 1.09 and Yang 1.06),
+and those candidates' intervals overlap.
+
+**The test:**
+1. Choose a fresh set of campaigns or causes, none of them already analysed
+   here, from both parties if the raw WinRed filings allow it.
+2. Label each "should travel" or "should not", using only what was known
+   before it launched. Write the reason beside each label.
+3. Freeze the list, the labels and the model settings (50% take-off, 4-week
+   windows, state clock, at least 20 donors per county) before any run.
+4. For the "should travel" group, also predict the next counties, and score
+   the picks against random and against "biggest counties first".
+
+**Supported if** the "should travel" group's past ÷ next ratio is above 1 and
+above the "should not" group's, with the 95% interval of the difference
+excluding zero, **and** the next-county picks beat both yardsticks.
+**Not supported if** the groups cannot be told apart. If the groups differ but
+the picks do not beat the yardsticks, the conditions hold and the forecast
+does not; say exactly that.
+
+**Known limit:** the 2019 donor wave ran within and between metro areas. Rural
+edges showed no learning, so a rural organization is a separate question.
+
+### Hypothesis 2: seeded ground burns hotter when the news hits
+
+**Matt's idea:** an organization could seed an idea in several places ahead of
+time. When national news catches on, the response there is larger. In the
+forest picture, local work lays the fuel and the news is the lightning.
+
+**What we have that bears on it, neither of them proof:**
+- After Dobbs, 735 of the 797 counties that surged did so on the same day.
+  That is **when** they surged. **How large** each surge was, and whether
+  earlier local growth predicts it, has not been looked at.
+- The 1892 Populist vote predicted the 1932 New Deal break (r = +0.38):
+  ground that looks ready long before the trigger (FINDINGS 8).
+
+**First look, on data already in hand** (raw ActBlue filings, Jan-Aug 2022):
+- **Seeding stand-in:** growth in a county's donors from Jan-Feb to Mar-Apr
+  2022, before the leaked draft of 2022-05-02.
+- **Outcome:** newcomers per 10,000 adults in the seven days from 2022-06-24.
+- **Compared like with like:** counties matched on state, party lean,
+  population, and the LEVEL of giving in Jan-Apr.
+- **Placebo:** the same model on an ordinary week with no shock.
+
+**Supported if** earlier growth predicts a larger surge, with a 95% interval
+(resampling states) above zero and above the placebo week's effect.
+**Not supported if** the interval includes zero, or the placebo week shows the
+same effect (then it is only growing places continuing to grow).
+**Reversed if** the effect is negative: seeding may use up the supporters who
+would have surged.
+
+**What even a good result cannot say:** growth in donors is a stand-in, not a
+record that anyone seeded anything; it covers one party's platform and all
+giving, not abortion alone. Only an experiment can show cause: seed counties
+picked at random, leave similar ones alone, and compare them when news
+arrives. That belongs in the first client engagement, with the plain caveat
+that nobody can schedule the news.
+
+---
+
 ## 2026-12-07: Why some measures are easier to call (salience, partisanship, money)
 
 Recorded on the day Missouri's certified results came in (Board of State
