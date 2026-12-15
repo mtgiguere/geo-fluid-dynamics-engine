@@ -250,10 +250,12 @@ verdict moved between the election-night pass and the certified one.
   called it "low-controversy" and leaned on a Kansas City police measure
   (no partisan pattern at all); the vote sorted by party almost as tightly
   as Clean Missouri's repeal (R² 0.76 with the 2024 presidential vote).
-- **Neighbouring counties have more to tell us.** Our misses cluster on the map (Moran's I 0.33 on the Amendment 3
-  errors, p = 0.0001), so neighbours carry information the model does not use yet. Turnout composition was not the main source (r = -0.07 with the
-  2026/2018 turnout ratio).
-- **The playbook adds most where party explains least.** It showed no edge
+- **Neighbouring counties have more to tell us.** Our misses cluster on
+  the map (Moran's I 0.33 on the Amendment 3 errors, p = 0.0001), so
+  neighbours carry information the model does not use yet. Turnout
+  composition was not the main source (r = -0.07 with the 2026/2018 turnout
+  ratio).
+- **The playbook helps on some measures more than others.** It showed no edge
   over unflagged counties on abortion, our best forecast: there a county's
   position is its party, which is why the map was so good, and its extra
   lean beyond party did not carry into 2026.
@@ -282,8 +284,8 @@ measure does.
 *For the decision-maker:* we called every winner correctly and beat the
 party-only map where it was registered to, so the targeting is worth acting
 on. Leave more room around our statewide ranges, especially on measures voters
-have heard little about, and weight county-record targeting (persuade where a county has run ahead of its
-party) toward measures that do not split cleanly by party.
+have heard little about, and weight county-record targeting (persuade where
+a county has run ahead of its party) toward measures that do not split cleanly by party.
 
 *Side note:* On Point Politics' published county forecast was graded the
 same way (registered 2026-11-02). Across all five Missouri measures, the two
