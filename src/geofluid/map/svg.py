@@ -8,6 +8,7 @@ is under test once instead of copied into three untested build scripts.
 
 import math
 from collections.abc import Mapping
+from itertools import groupby
 
 Ring = list[tuple[float, float]]
 MultiPolygon = list[list[Ring]]  # polygons -> rings -> (lon, lat) points
@@ -65,3 +66,34 @@ def lerp_hex(c1: str, c2: str, t: float) -> str:
     a = [int(c1[i : i + 2], 16) for i in (1, 3, 5)]
     b = [int(c2[i : i + 2], 16) for i in (1, 3, 5)]
     return "#" + "".join(f"{round(a[i] + (b[i] - a[i]) * t):02x}" for i in range(3))
+
+
+def grid_paths(rings: Mapping[str, MultiPolygon], *, width: int) -> tuple[dict[str, str], int]:
+    """SVG paths for a map already in flat metres, snapped to a whole grid.
+
+    Returns (paths, height): the viewBox is `width` x `height` steps, y down.
+    Every point is snapped by the same rule, so two neighbours keep the same
+    border and no crack opens between them. Rings smaller than the grid are
+    dropped, but a place with nothing else keeps a one-step square.
+    """
+    pts = [p for parts in rings.values() for poly in parts for ring in poly for p in ring]
+    x0, y1 = min(p[0] for p in pts), max(p[1] for p in pts)
+    step = (max(p[0] for p in pts) - x0) / width
+    paths = {}
+    for fid, parts in rings.items():
+        out = []
+        for poly in parts:
+            for ring in poly:
+                snapped = [(round((x - x0) / step), round((y1 - y) / step)) for x, y in ring[:-1]]
+                grid = [p for p, _repeats in groupby(snapped)]
+                if len(set(grid)) < 3:
+                    continue
+                moves = " ".join(
+                    f"{b[0] - a[0]},{b[1] - a[1]}" for a, b in zip(grid, grid[1:], strict=False)
+                )
+                out.append(f"M{grid[0][0]},{grid[0][1]}l{moves}z")
+        if not out:
+            x, y = parts[0][0][0]
+            out = [f"M{round((x - x0) / step)},{round((y1 - y) / step)}l1,0 0,1 -1,0z"]
+        paths[fid] = "".join(out)
+    return paths, round((y1 - min(p[1] for p in pts)) / step)

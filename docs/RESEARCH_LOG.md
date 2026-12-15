@@ -14,8 +14,9 @@ says so.
 
 ## 2026-12-15: When does an idea travel, and does seeded ground burn hotter?
 
-Two hypotheses from a conversation about what the engine can offer a
-grassroots organization, one with no national media reach. Recorded
+Hypotheses from a conversation about what the engine can offer a
+grassroots organization, one with no national media reach, and a third from
+the Mexico data. Recorded
 **before** any test. Nothing below is a result.
 
 ### Hypothesis 1: ideas travel under conditions we can name in advance
@@ -90,6 +91,28 @@ giving, not abortion alone. Only an experiment can show cause: seed counties
 picked at random, leave similar ones alone, and compare them when news
 arrives. That belongs in the first client engagement, with the plain caveat
 that nobody can schedule the news.
+
+### Hypothesis 3 (added the same day, from the Mexico data): violence is friction
+
+**Matt's question:** how does heavy cartel presence influence a vote? Nobody
+here knows. The guess, written down before any test: nationally it lowers
+turnout more than it flips results; locally it can decide whether a vote is
+held, who can run and who dares to come; and contested ground suffers more
+than ground one group firmly holds.
+
+**What prompted it (quick looks):** INE's 2022 recall file has no voting unit
+at all in five Chiapas municipalities (Frontera Comalapa, Venustiano Carranza,
+Oxchuc, Pantelho, Honduras de la Sierra), where about 91,000 candidate votes
+were cast in 2018. The files do not say why, and local political disputes are
+as possible as cartels. Of the 209 polling tables never counted in 2018, 74
+were in Chiapas and 67 in Puebla, mostly "package not delivered".
+
+**The test:** INEGI's homicide counts by municipality. Did participation fall
+more from 2018 to 2022 where homicides rose, among municipalities matched on
+state, size and 2018 vote? **Not supported if** the 95% interval (resampling
+states) includes zero. **What it cannot say:** homicides are not a measure of
+cartel control, a quiet town may be a firmly held one, and a link is not a
+cause. Trigger: after MPSA, unless the talk needs it.
 
 ---
 

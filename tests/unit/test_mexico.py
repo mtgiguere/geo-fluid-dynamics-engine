@@ -23,6 +23,7 @@ from geofluid.ingest.mexico import (
     municipio_votes,
     parse_pres2018,
     parse_rm2022,
+    recall_coverage,
     section_municipios,
 )
 
@@ -256,3 +257,17 @@ def test_candidate_votes_add_up_by_municipality() -> None:
     out = municipio_votes(table, _sections([(1, 1, "01001"), (1, 2, "01001")]))
 
     assert out.to_dict("records") == [{"fips": "01001", "lopez_obrador": 30, "anaya": 5}]
+
+
+def test_each_municipality_says_how_the_recall_reached_it() -> None:
+    """INE grouped sections into voting units and put each unit's table in one
+    host section. 01001 has votes of its own. 01002's section is in INE's
+    list of units but no table stood there: it voted with a neighbour. 01003
+    is in no unit at all: no vote was recorded there, which is a different
+    fact and must not be painted as the same one."""
+    units = pd.DataFrame({"state": [1, 1], "section": [1, 2]})
+    sections = _sections([(1, 1, "01001"), (1, 2, "01002"), (1, 3, "01003")])
+
+    out = recall_coverage(units, sections, voted={"01001"})
+
+    assert out.to_dict() == {"01001": "own", "01002": "neighbour", "01003": "none"}

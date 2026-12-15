@@ -155,3 +155,19 @@ def municipio_panel(casillas: pd.DataFrame, sections: pd.DataFrame) -> pd.DataFr
         id_vars=["fips"], value_vars=["yes_votes", "no_votes"], var_name="side", value_name="votes"
     )
     return _assemble_referendum_panel(votes, "votes")
+
+
+def recall_coverage(
+    units: pd.DataFrame, sections: pd.DataFrame, *, voted: set[str]
+) -> "pd.Series[str]":
+    """How the 2022 recall reached each municipality: "own" (a polling table
+    stood there), "neighbour" (its sections voted at a table elsewhere) or
+    "none" (INE's list of voting units has none of its sections).
+
+    `units` is INE's CATALOGO_UNIDADES_TERRITORIALES as (state, section);
+    `voted` is the municipalities with results.
+    """
+    listed = set(units.merge(sections, on=["state", "section"])["fips"])
+    fips = pd.Series(sorted(set(sections["fips"].dropna())))
+    status = fips.map(lambda f: "own" if f in voted else "neighbour" if f in listed else "none")
+    return status.set_axis(fips)

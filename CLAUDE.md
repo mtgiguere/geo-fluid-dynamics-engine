@@ -95,7 +95,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/map/`: `layers` (GeoJSON + per-year metrics), `svg` (`project_rings`,
   shared by every page builder), `waves` (wave-player frames, hand-offs, chance hand-offs)
 - `scripts/`: `export_web_data.py` (map data), page builders (`build_targeting_demo`,
-  `build_prediction_receipt`, `build_blueprint`, `build_wave_player`),
+  `build_prediction_receipt`, `build_blueprint`, `build_wave_player`, `build_mexico`),
   `register_predictions.py` (DRAFT → REGISTERED freeze), `fetch_inputs.py` (raw inputs
   vs the registered manifest), `fetch_mo_enr.cjs` (election-night MO results),
   `assemble_measure_catalog.py`
@@ -107,7 +107,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `notebooks/`: jupytext py:percent + executed `.ipynb`; each finding is summarized in
   `docs/FINDINGS.md`; `mo_2026_scorecard` grades the registration
 - `web/`: Vite + TS + Mapbox app (`src/`), E2E in `e2e/`; `public/` holds the static
-  pages (`demo.html`, `forecast.html`, `blueprint.html`, `waves.html`) and their tested
+  pages (`demo.html`, `forecast.html`, `blueprint.html`, `waves.html`, `mexico.html`) and their tested
   logic (`calc.js`, `waves.js`)
 - `tests/unit/`: one test file per module
 - `docs/`: also `RELATED_WORK.md`, `FAQ.md`, `RUNBOOK_2026.md`, `BRING_YOUR_OWN_STATE.md`,

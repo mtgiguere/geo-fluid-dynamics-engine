@@ -75,3 +75,19 @@ test("waves: the player fetches its data at the deploy path and draws every coun
   await expect(page.locator("#topic option")).toHaveCount(7);
   expect(errors).toEqual([]);
 });
+
+test("mexico: every municipality is drawn and the layer switch recolours them", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("./mexico.html");
+
+  // data/mexico.json is fetched at runtime; 2,475 municipalities are what
+  // scripts/build_mexico.py writes.
+  await expect(page.locator("path.place")).toHaveCount(2475, { timeout: 30_000 });
+  // San Pedro Garza Garcia is the largest gap on the map and 16 of 100 in
+  // 2018, so the two layers must paint it differently.
+  const place = page.locator('path.place[data-id="19019"]');
+  const before = await place.getAttribute("fill");
+  await page.locator('[data-layer="2"]').click();
+  await expect(place).not.toHaveAttribute("fill", before ?? "");
+  expect(errors).toEqual([]);
+});

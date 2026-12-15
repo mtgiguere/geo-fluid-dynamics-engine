@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+<title>Mexico — Geo-Fluid Dynamics Engine</title>
+<style>
+  :root { --ink:#15202B; --paper:#F2F3EF; --graphite:#28313B; --muted:#5C6770; --ember:#E8A33D;
+    --line:#D8DAD2; --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--graphite); font-family:var(--sans); line-height:1.6; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header { background:var(--ink); color:#EAF0F4; padding:48px 0 40px; }
+  header a { color:#8FA0AE; font:600 13px var(--mono); text-decoration:none; }
+  h1 { font-size:clamp(32px,5vw,54px); line-height:1.05; letter-spacing:-.02em; margin:.5em 0 .3em; }
+  h1 span { color:var(--ember); }
+  header p { color:#B7C4CE; font-size:18px; max-width:64ch; margin:0; }
+  main.wrap { padding-top:28px; padding-bottom:56px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .bar button { font:600 14px var(--sans); padding:9px 14px; border-radius:6px; border:1px solid #B9BEB6;
+    background:#fff; color:var(--ink); cursor:pointer; }
+  .bar button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .stage { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  svg { width:100%; height:auto; display:block; }
+  .place { stroke:#fff; stroke-width:.6; stroke-opacity:.55; }
+  .place.lit { stroke:#000; stroke-width:4; stroke-opacity:1; }
+  .state { fill:none; stroke:#15202B; stroke-width:1.6; stroke-opacity:.55; pointer-events:none; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13.5px; margin:12px 2px 0; color:var(--muted); }
+  .legend i { display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
+  #readout { min-height:118px; margin-top:14px; padding:14px 18px; background:var(--ink); color:#CDD8E0; border-radius:8px; }
+  #readout h2 { margin:0 0 4px; font-size:19px; color:#fff; } #readout p { margin:2px 0; }
+  #readout b { color:var(--ember); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:34px; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr; gap:8px; } }
+  h3 { font-size:20px; margin:.6em 0 .3em; } .fine { font-size:13.5px; color:var(--muted); }
+  a { color:#9A5A12; } :focus-visible { outline:3px solid var(--ember); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="./">&larr; Back to the live map</a>
+  <h1>We built it in Missouri.<br><span>Then we pointed it at Mexico.</span></h1>
+  <p>Another country, another language, another election system. The same engine, reading
+  2,475 municipalities and matching Mexico's official national count to the last vote.</p>
+</div></header>
+<main class="wrap">
+  <div class="bar" role="group" aria-label="Choose what the map shows">
+    <button type="button" data-layer="0" aria-pressed="true">Where the two votes part ways</button>
+    <button type="button" data-layer="1" aria-pressed="false">The 2022 recall</button>
+    <button type="button" data-layer="2" aria-pressed="false">The 2018 election</button>
+  </div>
+  <div class="stage">
+    <svg id="map" role="img" aria-label="Map of Mexico's municipalities"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div id="readout" aria-live="polite"><h2>Point at a place</h2>
+    <p>On a phone, tap one.</p></div>
+  <div class="cols">
+    <div>
+      <h3>What you are looking at</h3>
+      <p>In 2018 Mexico elected Andrés Manuel López Obrador president. In April 2022 it was asked
+      whether to recall him or keep him. The map compares the two: where did a town support him more,
+      or less, than its 2018 vote would lead you to expect?</p>
+      <p>It is the same question, and the same code, that found Missouri counties voting ahead of
+      their party. Nobody told the engine where to look. Among the larger municipalities, the
+      one furthest below expectation is <b>San Pedro Garza García</b>: 41 of every 100 voted to keep
+      him, against 93 nationally.</p>
+      <h3>What it shows an organization</h3>
+      <p>If your country or state publishes its results place by place, the engine can read them.
+      It checks itself against the official total before it draws anything.</p>
+    </div>
+    <div>
+      <h3>How to read it</h3>
+      <p>About 18 of every 100 registered voters took part in the recall, and many who opposed the
+      president appear to have stayed home. So the map shows who turned up in 2022, not a change of
+      mind. The smallest places can swing on a single polling table. This page shows that the engine
+      runs in Mexico; it is not a forecast.</p>
+      <p>In <b>309</b> small municipalities (purple) the polling tables stood in a neighboring
+      one, so they have no 2022 result of their own. In <b>5</b> (red) no recall vote was
+      recorded at all: Frontera Comalapa, Oxchuc, Pantelhó, Venustiano Carranza, Honduras de la Sierra. The files do not say why.</p>
+      <p class="fine">Sources: INE, Cómputos de la Revocación de Mandato 2022 (57,449 polling tables,
+      16,502,636 ballots) and Cómputos Distritales 2018 (56,611,027 ballots); INEGI, Marco Geoestadístico,
+      December 2022; section-to-municipality table by Eric Magar
+      (<a href="https://github.com/emagar/mxDistritos">mxDistritos</a>; Magar, Trelles, Altman and
+      McDonald 2017, <i>Political Geography</i> 57). Votes from abroad count in the national totals
+      and belong to no municipality.</p>
+    </div>
+  </div>
+</main>
+<script type="module">
+  const KEYS = [
+    [["#2F4A63", "20 points or more below expected"], ["#D8DAD2", "as expected"], ["#C8791F", "20 or more above"]],
+    [["#ece8df", "60 of 100 or fewer voted to keep him"], ["#0b5563", "all of them"]],
+    [["#ece8df", "10 of 100 or fewer voted for him"], ["#0b5563", "90 or more"]],
+  ];
+  const GAPS = [["#b79fd0", "voted in a neighboring municipality"], ["#b3261e", "no vote recorded"]];
+  const data = await (await fetch("./data/mexico.json")).json();
+  const svg = document.getElementById("map");
+  const readout = document.getElementById("readout");
+  svg.setAttribute("viewBox", `0 0 ${data.width} ${data.height}`);
+  const add = (cls, d) => {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("class", cls);
+    path.setAttribute("d", d);
+    return svg.appendChild(path);
+  };
+  const shapes = Object.entries(data.places).map(([id, place]) => {
+    const path = add("place", place.d);
+    path.dataset.id = id;
+    return [path, place];
+  });
+  data.states.forEach((d) => add("state", d));
+  const draw = (layer) => {
+    shapes.forEach(([path, place]) => path.setAttribute("fill", place.fill[layer]));
+    document.querySelectorAll("[data-layer]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(Number(b.dataset.layer) === layer)));
+    document.getElementById("legend").innerHTML = [...KEYS[layer], ...(layer < 2 ? GAPS : [])]
+      .map(([c, text]) => `<span><i style="background:${c}"></i>${text}</span>`).join("");
+  };
+  let lit = null;
+  const show = (event) => {
+    const place = data.places[event.target.dataset?.id];
+    if (!place) return;
+    lit?.classList.remove("lit");
+    lit = event.target;
+    lit.classList.add("lit");
+    readout.innerHTML = `<h2>${place.name}</h2>` + place.text.filter(Boolean).map((t) => `<p>${t}</p>`).join("");
+  };
+  svg.addEventListener("pointerover", show);
+  svg.addEventListener("click", show);
+  document.querySelectorAll("[data-layer]").forEach((b) =>
+    b.addEventListener("click", () => draw(Number(b.dataset.layer))));
+  draw(0);
+</script>
+</body>
+</html>
