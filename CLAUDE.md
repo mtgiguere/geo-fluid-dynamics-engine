@@ -101,6 +101,8 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `data/predictions/`: the 2026 pre-registration. **Never edit a `*_REGISTERED_*` file**;
   the freeze-guard test enforces it. Tags: `registration-2026-11-03`,
   `registration-supplement-2026-11-02`
+- `data/results/`: the certified November 2026 votes behind the published grades
+  (written by `scripts/export_results_2026.py`)
 - `notebooks/`: jupytext py:percent + executed `.ipynb`; each finding is summarized in
   `docs/FINDINGS.md`; `mo_2026_scorecard` grades the registration
 - `web/`: Vite + TS + Mapbox app (`src/`), E2E in `e2e/`; `public/` holds the static

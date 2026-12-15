@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from geofluid.scoring import bracket_odds
+from geofluid.scoring import bracket_odds, relevel, score_counties, score_summary
 
 
 def registration_dates(pred_dir: Path) -> tuple[str, list[str]]:
@@ -94,4 +94,61 @@ def measure_call(rows: pd.DataFrame) -> MeasureCall:
         n_counties=len(rows),
         chance_now=now,
         chance_plus_one=plus_one,
+    )
+
+
+def graded_calls(calls: pd.DataFrame, results: pd.DataFrame) -> pd.DataFrame:
+    """Each registered statewide call next to the certified result.
+
+    `calls` is one row per measure (measure_id, progressive_side and the
+    registered bracket); `results` is certified yes/no votes, one row per
+    jurisdiction. `landed` is the certified share of the side the call
+    tracked, from summed votes.
+    """
+    out = calls.set_index("measure_id")
+    votes = results.groupby("measure_id")[["yes_votes", "no_votes"]].sum()
+    missing = sorted(set(out.index) - set(votes.index))
+    if missing:
+        raise ValueError(f"no certified result for {missing}")
+    yes = (votes["yes_votes"] / votes.sum(axis=1)).reindex(out.index)
+    out["landed"] = yes.where(out["progressive_side"] == "yes", 1 - yes)
+    out["winner_correct"] = (out["level_central"] > 0.5) == (out["landed"] > 0.5)
+    out["in_range"] = out["landed"].between(out["level_low"], out["level_high"])
+    return out
+
+
+@dataclass(frozen=True)
+class CountyGrade:
+    """How much smaller our county misses were than party alone's (0.05 = 5%),
+    and the share of published county ranges that held the result."""
+
+    skill: "pd.Series[float]"
+    skill_overall: float
+    ranges_held: float
+
+
+def county_grade(registered: pd.DataFrame, results: pd.DataFrame) -> CountyGrade:
+    """The registered county test: our map against the partisanship-only map.
+
+    Both are first moved to the certified statewide share (`scoring.relevel`,
+    weighted by votes cast), so the comparison is about WHERE, not how much.
+    `results` is certified yes/no votes, one row per measure and county.
+    """
+    scored = {}
+    for measure, rows in registered.groupby("measure_id"):
+        g = rows.set_index("fips")
+        v = results[results["measure_id"] == measure].set_index("fips")
+        tracked = v[f"{g['progressive_side'].iloc[0]}_votes"]
+        cast = v["yes_votes"] + v["no_votes"]
+        for column in ("pred_progressive_share", "baseline_partisan_only"):
+            g[column] = relevel(
+                g[column], target=float(tracked.sum() / cast.sum()), weights=cast / cast.sum()
+            )
+        scored[str(measure)] = score_counties(g.reset_index(), tracked / cast)
+    skill = {m: score_summary(s)["skill_vs_baseline"] for m, s in scored.items()}
+    overall = score_summary(pd.concat(scored.values()))
+    return CountyGrade(
+        skill=pd.Series(skill),
+        skill_overall=float(overall["skill_vs_baseline"]),
+        ranges_held=float(overall["coverage_90"]),
     )

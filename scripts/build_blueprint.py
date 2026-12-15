@@ -7,8 +7,8 @@ said (figures pulled straight from the executed research notebooks), the
 November plan, and the lock-in. It is the companion to forecast.html: the
 receipt says what we predict; the blueprint says how we got there.
 
-This script only assembles; the one fact it computes, the registration
-date, comes from the tested geofluid.report. The figures are the notebooks'
+This script only assembles; the facts it computes, the registration date and
+the November grade, come from the tested geofluid.report. The figures are the notebooks'
 own rendered outputs (matplotlib PNGs embedded as data URIs) so the page
 cannot show a chart the research didn't produce.
 Run:  uv run python scripts/build_blueprint.py
@@ -17,7 +17,14 @@ Run:  uv run python scripts/build_blueprint.py
 import json
 from pathlib import Path
 
-from geofluid.report import registration_dates
+import pandas as pd
+
+from geofluid.report import (
+    county_grade,
+    graded_calls,
+    latest_prediction_file,
+    registration_dates,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 NB = ROOT / "notebooks"
@@ -57,7 +64,16 @@ def main() -> None:
         "panels": _figure("mo_2026_predictions"),
         "populist": _figure("gilded_age_rhyme"),
     }
-    reg_date, supplements = registration_dates(ROOT / "data/predictions")
+    pred, results = ROOT / "data/predictions", ROOT / "data/results"
+    reg_date, supplements = registration_dates(pred)
+    reg = pd.read_csv(latest_prediction_file(pred, "mo_2026-11-03")[0], dtype={"fips": str})
+    other = pd.read_csv(latest_prediction_file(pred, "statewide_only_2026-11-03")[0])
+    votes = pd.read_csv(results / "mo_2026-11-03_CERTIFIED_2026-12-04.csv", dtype={"fips": str})
+    other_votes = pd.read_csv(results / "statewide_only_2026-11-03.csv")
+    graded = graded_calls(
+        pd.concat([reg.drop_duplicates("measure_id"), other]), pd.concat([votes, other_votes])
+    )
+    county = county_grade(reg, votes)
     html = _TEMPLATE.format(
         favicon=_FAVICON,
         ink=INK,
@@ -66,6 +82,11 @@ def main() -> None:
         slate=SLATE,
         reg_date=reg_date,
         supplements=" and ".join(supplements),
+        n_calls=len(graded),
+        n_correct=int(graded["winner_correct"].sum()),
+        n_in_range=int(graded["in_range"].sum()),
+        skill_all=county.skill_overall * 100,
+        skill_abortion=county.skill["mo_20261103_amendment_3"] * 100,
         **figs,
     )
     HTML_OUT.write_text(html, encoding="utf-8")
@@ -483,17 +504,20 @@ _TEMPLATE = r"""<!doctype html>
       the public repository under the tag <code>registration-2026-11-03</code>. A test now
       re-hashes every registered file on every run of the test suite; any commit, on any
       branch, that changes a byte of them fails. The raw inputs are fingerprinted alongside, so
-      anyone can confirm in December that the predictions came from exactly these certified
-      files. The ten sealed playbooks exist only as digests until the scorecard is public.</p>
+      anyone can confirm that the predictions came from exactly these certified
+      files. The ten sealed playbooks were public only as digests until Missouri
+      certified; all ten then matched, byte for byte.</p>
       <p>Supplements are new dated files ({supplements}); nothing registered is ever
       edited, and the original still gets scored.</p>
     </div>
     <div>
-      <p>Then the honest part of the method, the part the data taught us: wait. The flock
-      turns on November 3. A provisional scorecard follows within a day from the election-night
-      counts; the certified one when the Board of State Canvassers signs, usually early
-      December. Win or lose, both go here.</p>
-      <div class="slot">December 2026: the scorecard goes here.</div>
+      <p>Then we waited. Missouri voted on November 3 and certified on December 4, and we graded
+      every call against the official counts.</p>
+      <div class="slot"><b>{n_correct} of {n_calls} winners called correctly.</b><br>
+      County misses {skill_all:.1f}% smaller than party alone, and {skill_abortion:.0f}% smaller on
+      abortion.<br>{n_in_range} of {n_calls} statewide ranges held: the next version gives them
+      more room.</div>
+      <p><a class="cta" href="forecast.html#result">See the full result &rarr;</a></p>
     </div>
   </div>
 </div></section>
@@ -529,9 +553,9 @@ _TEMPLATE = r"""<!doctype html>
       <h3>What it is not</h3>
       <p>Not a replacement for your voter file; that still tells the canvasser who to knock.
       Not a promise of a lift. Nobody has yet followed one of these plans in a campaign, so
-      nobody, including us, knows how many points doing so produces. In December we can say
-      whether we could see the ground. We cannot say whether acting on it moves votes until
-      someone acts on it.</p>
+      nobody, including us, knows how many points doing so produces. November
+      showed we can see the ground better than party alone. Whether acting on it moves votes is
+      the next thing to measure, and that takes someone acting on it.</p>
       <h3>Which is the offer</h3>
       <p>The first organization to run the plan becomes the measurement: the plan in half of
       a matched set of places, nothing different in the other half, the effort logged by

@@ -2,15 +2,16 @@
 
 Renders data/predictions/ - the registered (or, before the freeze, the latest
 draft) 2026 Missouri county predictions, the statewide-only calls, the
-pre-registered propositions and the sealed-playbook manifest - into a
-self-contained HTML page: what we did, where geo-fluid dynamics comes in for
+pre-registered propositions and the sealed-playbook manifest - and the
+certified results in data/results/ into a self-contained HTML page: how the
+calls were graded, what we did, where geo-fluid dynamics comes in for
 THIS ballot, what we predict and why, and how we will grade ourselves. An
 inline SVG Missouri choropleth switches between the five measures; hover a
 county for its prediction, interval and the partisanship-only baseline.
 
 This script only assembles. Every number on the page comes from the
 prediction files through tested library code (geofluid.report for which file
-is the record, each measure's call and odds and how a chance is worded;
+is the record, each measure's call, odds and grade, and how a chance is worded;
 geofluid.targeting for the worked plan); the prose is the lay narrative.
 Run:  uv run python scripts/build_prediction_receipt.py
 """
@@ -21,11 +22,18 @@ from pathlib import Path
 import pandas as pd
 
 from geofluid.map.svg import lerp_hex, project_rings
-from geofluid.report import latest_prediction_file, measure_call, reader_percent
+from geofluid.report import (
+    county_grade,
+    graded_calls,
+    latest_prediction_file,
+    measure_call,
+    reader_percent,
+)
 from geofluid.targeting import build_playbook, playbook_budget_split, record_at_level
 
 ROOT = Path(__file__).resolve().parents[1]
 PRED = ROOT / "data/predictions"
+RESULTS = ROOT / "data/results"
 HTML_OUT = ROOT / "web/public/forecast.html"
 
 INK = "#15202B"
@@ -165,6 +173,25 @@ def main() -> None:
     props = pd.read_csv(latest_prediction_file(PRED, "propositions_2026-11-03")[0])
     manifest = pd.read_csv(latest_prediction_file(PRED, "SEALED_MANIFEST")[0])
 
+    # The grade: registered calls against certified votes.
+    mo_votes = pd.read_csv(RESULTS / "mo_2026-11-03_CERTIFIED_2026-12-04.csv", dtype={"fips": str})
+    other_votes = pd.read_csv(RESULTS / "statewide_only_2026-11-03.csv")
+    graded = graded_calls(
+        pd.concat([preds.drop_duplicates("measure_id"), statewide_only]),
+        pd.concat([mo_votes, other_votes]),
+    )
+    county = county_grade(preds, mo_votes)
+    result_rows = "\n".join(
+        f"<tr><td>{meta['short']}</td><td>{meta['tracked']}</td>"
+        f"<td>{graded.loc[mid, 'level_central'] * 100:.0f}</td>"
+        f"<td>{graded.loc[mid, 'level_low'] * 100:.1f} to "
+        f"{graded.loc[mid, 'level_high'] * 100:.1f}</td>"
+        f"<td><b>{graded.loc[mid, 'landed'] * 100:.1f}</b></td>"
+        f"<td>{'Correct' if graded.loc[mid, 'winner_correct'] else 'Missed'}</td>"
+        f"<td>{'Inside' if graded.loc[mid, 'in_range'] else 'Outside'}</td></tr>"
+        for mid, meta in {**MEASURES, **STATEWIDE_ONLY}.items()
+    )
+
     # The worked example: the pro-rights (NO) side of Amendment 3, rebuilt from
     # the public record file through the tested playbook generator. Same code
     # path as the sealed playbooks; this one is shown because the receipt is
@@ -267,6 +294,8 @@ def main() -> None:
   <div class="odds">Chance the <b>{meta["tracked"]}</b> side is ahead on election night, as
     things stand: <b>{reader_percent(now)}</b>. One statewide point its way
     (about {point_votes:,.0f} net votes) moves that to <b>{reader_percent(plus_one)}</b>.</div>
+  <div class="odds"><b>The result: {graded.loc[mid, "landed"] * 100:.1f}</b> of every 100 for
+    {meta["tracked"]}.</div>
   <p>{meta["why"]}</p>
   <div class="past">Learned from: {meta["past"]}</div>
 </article>"""
@@ -287,6 +316,8 @@ def main() -> None:
   <div class="call"><span class="big">{r.level_central * 100:.0f}</span>
     <span class="of">of every 100 for <b>{meta["tracked"]}</b></span></div>
   <div class="range">Range: <b>{r.level_low * 100:.0f} to {r.level_high * 100:.0f}</b>.</div>
+  <div class="odds"><b>The result: {graded.loc[r.measure_id, "landed"] * 100:.1f}</b> of every
+    100 for {meta["tracked"]}.</div>
   <p>{meta["why"]}</p>
 </article>"""
         )
@@ -308,8 +339,9 @@ def main() -> None:
     )
     if status == "REGISTERED":
         status_line = (
-            f"<b>Registered {date}.</b> These files are frozen in the public repository and will "
-            "never be edited; the scorecard runs against them after certification."
+            f"<b>Registered {date}. Graded on the official counts.</b> The prediction files are "
+            "frozen in the public repository and will never be edited. Missouri certified on "
+            "2026-12-04."
         )
     else:
         status_line = (
@@ -319,6 +351,13 @@ def main() -> None:
         )
 
     html = _TEMPLATE.format(
+        result_rows=result_rows,
+        n_calls=len(graded),
+        n_correct=int(graded["winner_correct"].sum()),
+        n_in_range=int(graded["in_range"].sum()),
+        skill_all=county.skill_overall * 100,
+        skill_abortion=county.skill["mo_20261103_amendment_3"] * 100,
+        ranges_held=county.ranges_held * 100,
         polys=poly_svg,
         height=round(height, 1),
         data_json=json.dumps(data, separators=(",", ":")),
@@ -414,6 +453,9 @@ _TEMPLATE = r"""<!doctype html>
   table.plan td {{ padding:7px 8px; border-bottom:1px solid var(--line);
     font-variant-numeric:tabular-nums; }}
   table.plan td:nth-child(n+2) {{ text-align:right; }}
+  .scroll {{ overflow-x:auto; }}
+  .result th:nth-child(n+2) {{ text-align:right; }}
+  .result td {{ white-space:nowrap; }}
   .fine {{ font-size:13px; color:var(--muted); }}
   .diff {{ margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:8px;
     padding:22px 26px; }}
@@ -488,13 +530,52 @@ _TEMPLATE = r"""<!doctype html>
   <a class="backlink" href="./">&larr; Back to the live map</a>
   <div class="eyebrow">Geo-Fluid Dynamics Engine · The November Receipt</div>
   <h1>We wrote down Missouri's results<br><span class="amber">before Missouri voted.</span></h1>
-  <p class="lede">Seven ballot questions on November 3, 2026. For the five in Missouri, a
-  prediction for every one of the state's 116 counties and cities. All of it committed to a
-  public record before the election, graded in public after it, win or lose. This page is the
-  plain-language version of that promise: what we did, why the geography matters, what we
-  expect, and how we'll know if we were wrong.</p>
+  <p class="lede">Seven ballot questions on November 3, 2026. Three weeks before the vote we put
+  our calls on the public record, with a prediction for every one of Missouri's 116 counties and
+  cities. <b>We called {n_correct} of {n_calls} winners correctly.</b> Here is the grade, what it
+  means for a campaign, and the original forecast exactly as we registered it.</p>
   <div class="status">{status_line}</div>
 </div></header>
+
+<section class="wrap" id="result">
+  <div class="act"><span class="n">&#10003;</span>The result</div>
+  <h2>{n_correct} of {n_calls} winners called correctly.</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results table">
+  <table class="plan result">
+    <thead><tr><th>Measure</th><th>Side</th><th>We said</th><th>Our range</th><th>Result</th>
+      <th>Winner</th><th>Range</th></tr></thead>
+    <tbody>
+      {result_rows}
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Votes out of every 100 for the side we tracked. Missouri and Massachusetts are
+  certified; Nevada is the state's final count.</p>
+  <div class="col2" style="margin-top:28px">
+    <div>
+      <h3>Our county map beat the party map</h3>
+      <p>Across all five Missouri measures, our county misses were <b>{skill_all:.1f}% smaller</b>
+      than a forecast built on party alone. That was the test we registered before the vote, and
+      it passed. On abortion, our misses were <b>{skill_abortion:.0f}% smaller</b>.</p>
+      <h3>What a campaign can do with it</h3>
+      <p>Start with the counties. On an issue people vote as part of who they are, the map shows
+      where your ground is. On a measure voters have heard little about, spend less time on which
+      county and more on making sure voters know what the measure does.</p>
+    </div>
+    <div>
+      <h3>What we're improving next</h3>
+      <p><b>More room in the ranges.</b> {n_in_range} of {n_calls} statewide results landed inside
+      our range, and {ranges_held:.0f}% of county results did; the target for counties was
+      90%.</p>
+      <p><b>More from the neighbors.</b> Our misses on abortion cluster on the map, so neighboring
+      counties carry information the model does not use yet.</p>
+      <p><a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/FINDINGS.md#7-the-november-receipt-graded-in-public">Read
+      the full grading &rarr;</a></p>
+    </div>
+  </div>
+  <p class="thesis" style="margin-top:28px">Everything below is the forecast as we published it
+  before the vote. Only the result line on each card is new.</p>
+</section>
 
 <section class="wrap">
   <div class="act"><span class="n">1</span>What we did</div>
@@ -726,7 +807,7 @@ _TEMPLATE = r"""<!doctype html>
 </div></section>
 
 <section class="wrap">
-  <div class="act"><span class="n">6</span>How we'll grade ourselves</div>
+  <div class="act"><span class="n">6</span>How we said we'd grade ourselves</div>
   <h2>The yardstick was chosen before the data exists.</h2>
   <div class="col2">
     <div>
