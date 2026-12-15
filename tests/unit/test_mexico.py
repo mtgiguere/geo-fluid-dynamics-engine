@@ -1,10 +1,11 @@
-"""Tests for the Mexico ingest: the 2022 presidential recall.
+"""Tests for the Mexico ingest: the 2022 presidential recall and the 2018
+presidential election it is compared with.
 
 Mexico is the portability test: another country, language and election
 authority, and the same engine. Two sources meet here.
 
-* INE's casilla file (`..._COMPUTOS_RM2022.csv`). Latin-1 text; a preamble
-  that states the national totals; then one row per polling table, keyed by
+* INE's casilla files (`..._COMPUTOS_RM2022.csv`, `presidencia.csv`). Latin-1
+  text; a preamble that states the national totals; then one row per polling table, keyed by
   state and electoral section, with no municipality.
 * The section history kept by Eric Magar (github.com/emagar/mxDistritos, MIT;
   Magar, Trelles, Altman and McDonald 2017, Political Geography 57). It says
@@ -17,7 +18,13 @@ file that does not add up to its own header is refused, as in Missouri.
 import pandas as pd
 import pytest
 
-from geofluid.ingest.mexico import municipio_panel, parse_rm2022, section_municipios
+from geofluid.ingest.mexico import (
+    municipio_panel,
+    municipio_votes,
+    parse_pres2018,
+    parse_rm2022,
+    section_municipios,
+)
 
 REVOKE = "QUE_SE_LE_REVOQUE_EL_MANDATO_POR_PÉRDIDA_DE_LA_CONFIANZA"
 KEEP = "QUE_SIGA_EN_LA_PRESIDENCIA_DE_LA_REPÚBLICA"
@@ -159,3 +166,93 @@ def test_votes_from_abroad_belong_to_no_municipality() -> None:
     )
 
     assert panel["total_votes"].tolist() == [50]
+
+
+# The 2018 ballot let a voter mark any of a coalition's parties, alone or
+# together, so one candidate's votes are spread over up to seven columns.
+PRES_COLUMNS = [
+    *("PAN", "PRI", "PRD", "PVEM", "PT", "MOVIMIENTO CIUDADANO", "NUEVA ALIANZA", "MORENA"),
+    *("ENCUENTRO SOCIAL", "PAN_PRD_MC", "PAN_PRD", "PAN_MC", "PRD_MC", "PRI_PVEM_NA"),
+    *("PRI_PVEM", "PRI_NA", "PVEM_NA", "PT_MORENA_PES", "PT_MORENA", "PT_PES", "MORENA_PES"),
+    *("CAND_IND_01", "CAND_IND_02", "CNR", "VN"),
+]
+
+
+def _pres2018(rows: list[dict[str, object]], *, total: str, actas: str) -> str:
+    """The 2018 presidential file in miniature: pipes, thousands commas in the
+    preamble, and two nameless columns at the end of the header. Each row is
+    one polling table of state 1, section 338, with the votes given."""
+    body = [
+        "|".join(
+            ["'010338B0100'", "1", "0338"]
+            + [str(row.get(c, row.get("every", 0))) for c in PRES_COLUMNS]
+        )
+        for row in rows
+    ]
+    return "\n".join(
+        [
+            "sep=|",
+            "PRESIDENCIA",
+            "21:30 (UTC-5)",
+            "ACTAS_ESPERADAS|ACTAS_COMPUTADAS|TOTAL_VOTOS",
+            f"{actas}|{actas}|{total}",
+            "",
+            "|".join(["CLAVE_CASILLA", "ID_ESTADO", "SECCION", *PRES_COLUMNS, "", ""]),
+            *body,
+        ]
+    )
+
+
+def test_a_candidate_gets_every_vote_for_any_mix_of_the_coalition() -> None:
+    """Column i of the ballot (counting from 0) holds 2**i votes, so every
+    total names exactly which columns went into it. Lopez Obrador is PT (4),
+    MORENA (7), ENCUENTRO SOCIAL (8) and their four mixes (17-20):
+    16 + 128 + 256 + 131072 + 262144 + 524288 + 1048576 = 1966480. Anaya:
+    0, 2, 5, 9-12 = 1 + 4 + 32 + 512 + 1024 + 2048 + 4096 = 7717. Meade:
+    1, 3, 6, 13-16 = 2 + 8 + 64 + 8192 + 16384 + 32768 + 65536 = 122954.
+    Zavala 2**21, Rodriguez 2**22, unregistered names 2**23, null 2**24. All
+    25 columns add to 2**25 - 1 = 33,554,431."""
+    votes = {column: 2**i for i, column in enumerate(PRES_COLUMNS)}
+
+    out = parse_pres2018(_pres2018([votes], total="33,554,431", actas="1"))
+
+    assert out.to_dict("records") == [
+        {
+            "state": 1,
+            "section": 338,
+            "lopez_obrador": 1966480,
+            "anaya": 7717,
+            "meade": 122954,
+            "zavala": 2**21,
+            "rodriguez": 2**22,
+            "unregistered": 2**23,
+            "null_votes": 2**24,
+        }
+    ]
+
+
+def test_a_table_that_was_never_counted_is_no_result_not_zero_votes() -> None:
+    """INE writes "-" in every column of the 209 polling tables it never
+    counted. The header still counts them as tables (2 here), but a table
+    with no count is not a place where nobody voted, so it gives no row."""
+    text = _pres2018([{"MORENA": 10}, {"every": "-"}], total="10", actas="2")
+
+    assert parse_pres2018(text)["lopez_obrador"].tolist() == [10]
+
+
+def test_candidate_votes_add_up_by_municipality() -> None:
+    """Sections 1 and 2 are both in 01001: 10 + 20 = 30 for one candidate and
+    4 + 1 = 5 for the other. The 7 votes from abroad (section 0) are in no
+    municipality."""
+    table = pd.DataFrame(
+        {
+            "state": [1, 1, 1],
+            "section": [1, 2, 0],
+            "lopez_obrador": [10, 20, 7],
+            "anaya": [4, 1, 0],
+        }
+    )
+
+    out = municipio_votes(table, _sections([(1, 1, "01001"), (1, 2, "01001")]))
+
+    assert out.to_dict("records") == [{"fips": "01001", "lopez_obrador": 30, "anaya": 5}]
