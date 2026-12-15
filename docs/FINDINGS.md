@@ -197,7 +197,7 @@ in public afterward - see `data/predictions/README.md`.
 
 ---
 
-## 7. The November receipt: graded in public, wins and losses
+## 7. The November receipt: graded in public
 
 Finding 6's predictions were frozen on 2026-10-14 (tag
 `registration-2026-11-03`), three weeks before the vote. Missouri certified on
@@ -241,7 +241,7 @@ verdict moved between the election-night pass and the certified one.
   party on abortion in 2024 stayed ahead of their party peers in 2026,
   keeping about 79% of their gap; single counties still flipped.
 
-**The losses.**
+**What we're improving next.**
 
 - **County ranges were too narrow.** They held 75% of results as registered
   (66% once relevelled to the certified statewide share) against the 90% we

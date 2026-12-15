@@ -25,7 +25,7 @@ counts (Missouri certified 2026-12-04):**
   (95% interval 1.8% to 9.0%); on Amendment 3 (abortion), 23% smaller.
 - **The False Bastions held:** 25 of 27 red counties that ran ahead of
   their party in 2024 stayed ahead in 2026, keeping about 79% of the gap.
-- **What we got wrong:** our county ranges held 75% of results, not the 90%
+- **What we're improving next:** our county ranges held 75% of results, not the 90%
   we claimed (too narrow), and three statewide ranges missed (Missouri
   Amendment 8 and Prop A, both toward No; Massachusetts Question 8). The
   misses also cluster on the map, which points to the next build: a model
@@ -36,12 +36,12 @@ The predictions were committed on 2026-10-14 under the tag
 `registration-supplement-2026-11-02`, before the vote), and a guard test
 fails the suite if any registered file changes. The scorecard
 (`notebooks/mo_2026_scorecard.py`) was re-run on the certified counts, and no
-verdict moved. The full grading, losses included, is section 7 of
+verdict moved. The full grading, hits and misses, is section 7 of
 [`docs/FINDINGS.md`](docs/FINDINGS.md). See [`data/predictions/README.md`](data/predictions/README.md) and
 the [runbook](docs/RUNBOOK_2026.md).
 
 **What the research found** is in [`docs/FINDINGS.md`](docs/FINDINGS.md),
-in the order the argument built, losses included:
+in the order the argument built, including the ideas that failed their tests:
 
 - Two attempts to find where political change *starts* were falsified on
   real data. Counties move together; there is no first domino.
