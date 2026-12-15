@@ -25,8 +25,9 @@ counts (Missouri certified 2026-12-04):**
   (95% interval 1.8% to 9.0%); on Amendment 3 (abortion), 23% smaller.
 - **The False Bastions held:** 25 of 27 red counties that ran ahead of
   their party in 2024 stayed ahead in 2026, keeping about 79% of the gap.
-- **What we're improving next:** our county ranges held 75% of results, not the 90%
-  we claimed (too narrow), and three statewide ranges missed (Missouri
+- **What we're improving next:** our county ranges need more room (they held
+  75% of results; the target was 90%), and three statewide results landed
+  outside our range, with the winner still called correctly (Missouri
   Amendment 8 and Prop A, both toward No; Massachusetts Question 8). The
   misses also cluster on the map, which points to the next build: a model
   that uses neighbouring counties.

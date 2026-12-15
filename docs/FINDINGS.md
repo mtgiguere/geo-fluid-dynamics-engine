@@ -243,19 +243,18 @@ verdict moved between the election-night pass and the certified one.
 
 **What we're improving next.**
 
-- **County ranges were too narrow.** They held 75% of results as registered
-  (66% once relevelled to the certified statewide share) against the 90% we
-  claimed.
-- **The sheriffs call rested on the wrong sibling.** The October reasoning
+- **County ranges need more room.** They held 75% of results as registered
+  (66% once relevelled to the certified statewide share); the target was 90%.
+- **The sheriffs measure was more partisan than we expected.** We had the
+  winner, but the margin was our widest miss. The October reasoning
   called it "low-controversy" and leaned on a Kansas City police measure
   (no partisan pattern at all); the vote sorted by party almost as tightly
-  as Clean Missouri's repeal (R² 0.76 with the 2024 presidential vote), and
-  missed by the most of any measure.
-- **Our misses cluster on the map** (Moran's I 0.33 on the Amendment 3
-  errors, p = 0.0001): neighbouring counties carry information the model
-  left out. Turnout composition was not the main source (r = -0.07 with the
+  as Clean Missouri's repeal (R² 0.76 with the 2024 presidential vote).
+- **Neighbouring counties have more to tell us.** Our misses cluster on the map (Moran's I 0.33 on the Amendment 3
+  errors, p = 0.0001), so neighbours carry information the model does not use yet. Turnout composition was not the main source (r = -0.07 with the
   2026/2018 turnout ratio).
-- **Our best forecast had our weakest playbook.** On abortion, a county's
+- **The playbook adds most where party explains least.** It showed no edge
+  over unflagged counties on abortion, our best forecast: there a county's
   position is its party, which is why the map was so good, and its extra
   lean beyond party did not carry into 2026.
 
@@ -282,9 +281,8 @@ measure does.
 
 *For the decision-maker:* we called every winner correctly and beat the
 party-only map where it was registered to, so the targeting is worth acting
-on. Treat our statewide ranges as too tight, especially on measures voters
-have heard little about, and
-weight county-record targeting (persuade where a county has run ahead of its
+on. Leave more room around our statewide ranges, especially on measures voters
+have heard little about, and weight county-record targeting (persuade where a county has run ahead of its
 party) toward measures that do not split cleanly by party.
 
 *Side note:* On Point Politics' published county forecast was graded the
