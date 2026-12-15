@@ -167,6 +167,18 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 - `data/catalog/upcoming_2026.json` — the researched November 2026
   landscape, including litigation history and orientation notes.
 
+## Mexico (the portability demo)
+
+| What | File under `data/raw/` | Source | Loader | Acceptance |
+|---|---|---|---|---|
+| 2022 presidential recall | `mx_ine_rm2022_20261109/` | INE, Cómputos de la Revocación de Mandato 2022 | `ingest.mexico.parse_rm2022`, `municipio_panel`, `recall_coverage` | 57,449 polling tables; 1,063,209 revoke, 15,159,323 continue, 280,104 null = 16,502,636 |
+| 2018 presidential | `mx_ine_pres2018_20261109/` | INE, Cómputos Distritales 2018 | `parse_pres2018`, `municipio_votes` | 56,611,027 ballots, 30,113,483 for López Obrador; every candidate on INE's Aguascalientes page |
+| Municipality shapes | `mx_inegi_mg_202212_20261109/` | INEGI, Marco Geoestadístico, December 2022 (product 889463770541) | `scripts/build_mexico.py` | 2,475 municipalities |
+| Section to municipality | `mx_magar_secciones_20261215/` | Eric Magar, github.com/emagar/mxDistritos (MIT); cite Magar, Trelles, Altman and McDonald 2017, *Political Geography* 57 | `section_municipios` | every domestic vote in both elections gets a municipality |
+
+Both loaders refuse a file that does not add up to the totals in its own
+header. INE's own section catalog is offered on CD/DVD only.
+
 ## Where to look when something is missing
 
 Missouri's canvass PDF for a given election appears weeks after the Board
