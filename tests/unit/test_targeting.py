@@ -93,6 +93,39 @@ def test_red_county_voting_its_lean_is_hard_ground() -> None:
     assert itinerary[itinerary["fips"] == "20055"].iloc[0]["category"] == "hard"
 
 
+def test_red_county_already_past_half_is_majority_ground_not_hard() -> None:
+    """A county can vote a majority your way WITHOUT running ahead of its
+    peers. Leavenworth, Kansas is the real case: partisan_share 0.39 (below
+    the 0.45 base line, so not base) and 0.59 on the issue. Dissonance is
+    0.59 - 0.39 = 0.20; with the target line set at 0.25 it is not a target
+    either. The old rule then called it 'hard' and told a volunteer who lives
+    14 miles away to skip a county they had already won. A share above 0.50 is
+    won ground: category 'majority'. Exactly 0.50 is a tie, not a majority, so
+    the Tie county (dissonance 0.50 - 0.39 = 0.11) stays 'hard'. Majority
+    ground is listed before hard ground."""
+    counties = _counties(
+        [
+            {"fips": "20999", "name": "Tie", "progressive_share": 0.50, "partisan_share": 0.39},
+            {
+                "fips": "20103",
+                "name": "Leavenworth",
+                "progressive_share": 0.59,
+                "partisan_share": 0.39,
+            },
+        ]
+    )
+
+    itinerary = build_itinerary(
+        counties,
+        distances_mi={"20103": 14.0, "20999": 20.0},
+        home_fips="20209",
+        target_dissonance_min=0.25,
+    )
+
+    assert list(itinerary["fips"]) == ["20103", "20999"]
+    assert list(itinerary["category"]) == ["majority", "hard"]
+
+
 def test_targets_lead_ranked_by_dissonance_and_home_is_excluded() -> None:
     """The itinerary is an ordered to-do list, not a set. Targets come FIRST,
     ranked by dissonance descending (most persuadable ground at the top of the

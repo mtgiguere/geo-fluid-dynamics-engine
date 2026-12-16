@@ -16,6 +16,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from geofluid.report import (
+    abortion_repeat,
     county_grade,
     graded_calls,
     latest_prediction_file,
@@ -358,3 +359,22 @@ def test_golden_the_november_2026_county_grade() -> None:
         "mo_20261103_map_referendum": -6,
     }
     assert round(grade.ranges_held * 100) == 75
+
+
+def test_golden_red_counties_ahead_on_abortion_in_2024_were_ahead_again_in_2026() -> None:
+    """The public pages say "25 of 27". Pinned here to the committed record:
+    the 2024 county shares registered before the vote, and the certified 2026
+    count. Red counties are those under 35% Democratic in the 2024
+    presidential two-party vote (106 of them); the top quarter of 106 by
+    linear interpolation starts at position 78.75, leaving positions 79-105:
+    27 counties. notebooks/mo_2026_scorecard.py section 9 reports the same
+    25 that stayed ahead."""
+    registered = pd.read_csv(PRED / "mo_2026-11-03_REGISTERED_2026-10-14.csv", dtype={"fips": str})
+    receipts = pd.read_csv(
+        PRED / "county_receipts_mo_REGISTERED_2026-10-14.csv", dtype={"fips": str}
+    )
+    results = pd.read_csv(
+        PRED.parent / "results" / "mo_2026-11-03_CERTIFIED_2026-12-04.csv", dtype={"fips": str}
+    )
+
+    assert abortion_repeat(registered, receipts, results) == (27, 25)

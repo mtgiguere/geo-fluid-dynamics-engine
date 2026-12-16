@@ -99,9 +99,9 @@ describe("storyline — the plain-language sentence for campaign volunteers", ()
     );
   });
 
-  it("wave view counts counties moving together", () => {
+  it("neighbors view counts counties moving together, and does not call one election a wave", () => {
     expect(storyline("swing_lisa_quadrant", 2024, data)).toBe(
-      "2024: the wave — 2 counties moved toward Republicans TOGETHER with their neighbors, 1 toward Democrats.",
+      "2024: 2 counties moved toward Republicans together with their neighbors, 1 toward Democrats.",
     );
   });
 
@@ -152,7 +152,7 @@ describe("legendModel", () => {
     expect(legend).toEqual({
       kind: "categories",
       caption:
-        "Clusters of change vs the previous election — not partisan lean. Gray: no significant cluster.",
+        "Neighboring counties that shifted the same way since the last election — not partisan lean. Gray: no significant cluster.",
       items: [
         { label: "Swung D together", color: "#2166ac" },
         { label: "Swung R together", color: "#b2182b" },

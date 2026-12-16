@@ -44,11 +44,21 @@
   p { max-width:66ch; }
   .col2 { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
   @media (max-width:760px) { .col2 { grid-template-columns:1fr; gap:24px; } }
+  section.wrap { padding:60px 28px; }  /* .wrap alone would zero the vertical padding */
   details { margin:14px 0 0; padding:14px 18px; background:#E9EBE4; border-radius:6px;
     max-width:66ch; }
   details summary { cursor:pointer; font:600 13px var(--mono); color:var(--ink);
     letter-spacing:.04em; }
-  details p { font-size:14.5px; margin:.6em 0 0; }
+  details > p { font-size:14.5px; margin:.6em 0 0; }
+  details.original { max-width:none; margin:0; padding:0; background:none; border-radius:0; }
+  details.original > summary { max-width:1080px; margin:0 auto; padding:26px 28px;
+    font:700 20px var(--sans); color:var(--ember-deep); }
+  .proofs { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
+    margin:26px 0 8px; }
+  .proofs div { background:#fff; border:1px solid var(--line); border-left:4px solid var(--ember);
+    border-radius:6px; padding:18px 20px; }
+  .proofs b { display:block; font:800 34px/1 var(--mono); color:var(--ember-deep);
+    margin-bottom:8px; }
   code { font:500 13px var(--mono); }
   table.plan { width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 6px; }
   table.plan th { text-align:left; font:600 11px var(--mono); letter-spacing:.08em;
@@ -134,10 +144,11 @@
   <a class="backlink" href="./">&larr; Back to the live map</a>
   <div class="eyebrow">Geo-Fluid Dynamics Engine · The November Receipt</div>
   <h1>We wrote down Missouri's results<br><span class="amber">before Missouri voted.</span></h1>
-  <p class="lede">Seven ballot questions on November 3, 2026. Three weeks before the vote we put
-  our calls on the public record, with a prediction for every one of Missouri's 116 counties and
-  cities. <b>We called 7 of 7 winners correctly.</b> Here is the grade, what it
-  means for a campaign, and the original forecast exactly as we registered it.</p>
+  <p class="lede">Seven ballot questions. Three weeks before the vote we put every call on the
+  public record, down to all 116 of Missouri's counties and cities.
+  <b style="color:#fff">We called 7 of 7 winners correctly.</b> Here is the
+  grade, what your group can do with it, and the original forecast as we published it before the
+  vote.</p>
   <div class="status"><b>Registered 2026-10-14. Graded on the official counts.</b> The prediction files are frozen in the public repository and will never be edited. Missouri certified on 2026-12-04.</div>
 </div></header>
 
@@ -146,31 +157,40 @@
   <h2>7 of 7 winners called correctly.</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Results table">
   <table class="plan result">
-    <thead><tr><th>Measure</th><th>Side</th><th>We said</th><th>Our range</th><th>Result</th>
-      <th>Winner</th><th>Range</th></tr></thead>
+    <thead><tr><th>Measure</th><th>Winner</th><th>We said</th><th>Result</th>
+      <th>Our call</th><th>Our range</th><th>In range?</th></tr></thead>
     <tbody>
-      <tr><td>Amendment 3</td><td>NO</td><td>55</td><td>48.5 to 59.0</td><td><b>55.5</b></td><td>Correct</td><td>Inside</td></tr>
-<tr><td>Amendment 6</td><td>YES</td><td>62</td><td>50.0 to 70.0</td><td><b>60.0</b></td><td>Correct</td><td>Inside</td></tr>
-<tr><td>Map referendum</td><td>NO</td><td>53</td><td>46.0 to 60.0</td><td><b>61.9</b></td><td>Correct</td><td>Outside</td></tr>
-<tr><td>Amendment 7</td><td>NO</td><td>58</td><td>50.0 to 68.0</td><td><b>60.5</b></td><td>Correct</td><td>Inside</td></tr>
-<tr><td>Amendment 8</td><td>NO</td><td>36</td><td>28.0 to 45.0</td><td><b>49.0</b></td><td>Correct</td><td>Outside</td></tr>
-<tr><td>Nevada Question 6</td><td>YES</td><td>63</td><td>58.0 to 68.0</td><td><b>63.6</b></td><td>Correct</td><td>Inside</td></tr>
-<tr><td>Massachusetts Question 8</td><td>NO</td><td>65</td><td>58.0 to 72.0</td><td><b>75.7</b></td><td>Correct</td><td>Outside</td></tr>
+      <tr><td>Amendment 3</td><td><b>NO</b></td><td>55</td><td><b>55.5</b></td><td>&#10003; Correct</td><td>48.5 to 59.0</td><td>Inside</td></tr>
+<tr><td>Amendment 6</td><td><b>YES</b></td><td>62</td><td><b>60.0</b></td><td>&#10003; Correct</td><td>50.0 to 70.0</td><td>Inside</td></tr>
+<tr><td>Map referendum</td><td><b>NO</b></td><td>53</td><td><b>61.9</b></td><td>&#10003; Correct</td><td>46.0 to 60.0</td><td>Outside</td></tr>
+<tr><td>Amendment 7</td><td><b>NO</b></td><td>58</td><td><b>60.5</b></td><td>&#10003; Correct</td><td>50.0 to 68.0</td><td>Inside</td></tr>
+<tr><td>Amendment 8</td><td><b>YES</b></td><td>64</td><td><b>51.0</b></td><td>&#10003; Correct</td><td>55.0 to 72.0</td><td>Outside</td></tr>
+<tr><td>Nevada Question 6</td><td><b>YES</b></td><td>63</td><td><b>63.6</b></td><td>&#10003; Correct</td><td>58.0 to 68.0</td><td>Inside</td></tr>
+<tr><td>Massachusetts Question 8</td><td><b>NO</b></td><td>65</td><td><b>75.7</b></td><td>&#10003; Correct</td><td>58.0 to 72.0</td><td>Outside</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fine">Votes out of every 100 for the side we tracked. Missouri and Massachusetts are
+  <p class="fine">Votes out of every 100 for the side that won. Missouri and Massachusetts are
   certified; Nevada is the state's final count.</p>
+  <div class="proofs">
+    <div><b>23%</b>closer than party alone, county by county, on abortion. Across
+      all 580 county predictions: 5.5% closer, the test we set before the
+      vote.</div>
+    <div><b>25 of 27</b>red counties that ran furthest ahead of their party on
+      abortion in 2024 were ahead again in 2026. Luck alone would give about half.</div>
+    <div><b>10 of 10</b>sealed campaign plans opened after the count and matched their
+      pre-election fingerprints, byte for byte.</div>
+  </div>
   <div class="col2" style="margin-top:28px">
     <div>
-      <h3>Our county map beat the party map</h3>
-      <p>Across all five Missouri measures, our county misses were <b>5.5% smaller</b>
-      than a forecast built on party alone. That was the test we registered before the vote, and
-      it passed. On abortion, our misses were <b>23% smaller</b>.</p>
-      <h3>What a campaign can do with it</h3>
-      <p>Start with the counties. On an issue people vote as part of who they are, the map shows
-      where your ground is. On a measure voters have heard little about, spend less time on which
-      county and more on making sure voters know what the measure does.</p>
+      <h3>What your group can do with it</h3>
+      <p><b>Find your ground.</b> On an issue people hold close, the map shows which counties are
+      already with you and which are close enough to win over.</p>
+      <p><b>Spend where it counts.</b> Every county comes priced in votes, so you can see what
+      moving one voter in 100 is worth before you send anyone.</p>
+      <p><b>Know when to explain instead.</b> When voters have heard little about a measure, put
+      your effort into telling them what it does.</p>
+      <p><a href="demo.html">See it work for one volunteer, one weekend &rarr;</a></p>
     </div>
     <div>
       <h3>What we're improving next</h3>
@@ -178,13 +198,36 @@
       our range, and 75% of county results did; the target for counties was
       90%.</p>
       <p><b>More from the neighbors.</b> Our misses on abortion cluster on the map, so neighboring
-      counties carry information the model does not use yet.</p>
+      counties carry information the next version will use.</p>
+      <p><b>Sharper persuasion picks.</b> The October plans compared each county with the state
+      average. Comparing it with its own party is the stronger guide, and the next plans will.</p>
       <p><a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/FINDINGS.md#7-the-november-receipt-graded-in-public">Read
       the full grading &rarr;</a></p>
     </div>
   </div>
-  <p class="thesis" style="margin-top:28px">Everything below is the forecast as we published it
-  before the vote. Only the result line on each card is new.</p>
+  <div class="calc" id="calc">
+    <div class="eyebrow" style="color:var(--ember)">Try it: your budget, county by county</div>
+    <p style="color:#B7C4CE">The October plan for keeping abortion rights in Missouri. Put in your
+    numbers and see where the money goes.</p>
+    <div class="calcrow">
+      <label>Budget <input id="budget" type="number" value="250000" min="0" step="5000"> $</label>
+      <label>Your cost per vote <input id="cpv" type="number" value="40" min="1" step="1"> $</label>
+    </div>
+    <div id="calcout"></div>
+    <p class="fine">Cost per vote is your own figure: what a persuaded or turned-out vote has cost
+    your group. Persuasion money follows what one point is worth in each county. Turnout money
+    follows the supporters who tend to skip midterms.</p>
+  </div>
+</section>
+
+<details class="original" id="original">
+<summary>Read the original forecast: every call, the county map, and the full plan</summary>
+<section class="wrap">
+  <p class="thesis">This is the forecast as we published it before the vote.</p>
+  <p>New since then: the result line on each card, one corrected column label (marked below), and
+  the budget calculator, which moved to the top of the page. One more thing has changed: we went
+  on to catch ideas moving from neighbor to neighbor.
+  <a href="waves.html">Watch one travel &rarr;</a></p>
 </section>
 
 <section class="wrap">
@@ -299,7 +342,7 @@
       <b>30 counties</b> qualify.</p>
       <table class="plan">
         <thead><tr><th>County</th><th>Votes per point</th><th>Record says</th>
-          <th>Lean beyond party</th></tr></thead>
+          <th>Votes ahead of state</th></tr></thead>
         <tbody><tr><td>St. Charles</td><td>1,701</td><td>57</td><td>+2,841</td></tr>
 <tr><td>Greene</td><td>1,141</td><td>53</td><td>-2,659</td></tr>
 <tr><td>Jefferson</td><td>880</td><td>51</td><td>-3,952</td></tr>
@@ -310,8 +353,9 @@
 <tr><td>St. Francois</td><td>213</td><td>44</td><td>-2,409</td></tr></tbody>
       </table>
       <p class="fine">"Record says" is the share for NO the county's own history implies at our
-      statewide middle; "lean beyond party" is the votes the county already leans this way
-      beyond what its presidential vote predicts.</p>
+      statewide middle; "votes ahead of state" is how far that puts the county above or below
+      the state average, in votes. (Label corrected 2026-12-16; it first read "lean beyond party".
+      The numbers are unchanged.)</p>
     </div>
     <div>
       <h3>2. Where showing up is the whole job</h3>
@@ -334,18 +378,6 @@
       record, is nearly all persuasion: it holds almost no counties where its own voters stay
       home. Same data, mirror plans.</p>
     </div>
-  </div>
-  <div class="calc" id="calc">
-    <div class="eyebrow" style="color:var(--ember)">Try it: a budget, in votes and dollars</div>
-    <div class="calcrow">
-      <label>Budget <input id="budget" type="number" value="250000" min="0" step="5000"> $</label>
-      <label>Your cost per vote <input id="cpv" type="number" value="40" min="1" step="1"> $</label>
-    </div>
-    <div id="calcout"></div>
-    <p class="fine">The cost per vote is yours, not ours: what your organization has found a
-    persuaded or turned-out vote costs. We price the ground; you know your own plow. The split
-    applies the shares above; within each bucket, dollars follow what a point buys in each
-    county (votes per point), with the turnout list ranked by votes at risk.</p>
   </div>
   <p class="thesis" style="margin-top:28px">Not “campaign somewhere.” Not “start a domino.”
   Where, what kind, and how much, with the receipt for each.</p>
@@ -653,7 +685,7 @@
 </div></section>
 
 <section class="wrap">
-  <div class="act"><span class="n">6</span>How we said we'd grade ourselves</div>
+  <div class="act"><span class="n">6</span>How we'll grade ourselves</div>
   <h2>The yardstick was chosen before the data exists.</h2>
   <div class="col2">
     <div>
@@ -715,13 +747,17 @@
   </div>
 </section>
 
+</details>
+
 <footer><div class="wrap">
   Every number here is computed by <b>tested code</b> from certified public records: six
   Missouri canvasses, the Election Night Results portal, and county presidential returns. The
   prediction files, the methods notebook, the backtest and the sealed manifest are in the public
   repository, and the raw inputs are fingerprinted alongside them.
   <p style="margin-top:22px"><a class="backlink" href="./">&larr; Back to the live map</a>
-  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a></p>
+  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a>
+  &nbsp;·&nbsp; <a class="backlink" href="waves.html">Watch an idea travel &rarr;</a>
+  &nbsp;·&nbsp; <a class="backlink" href="blueprint.html">The blueprint &rarr;</a></p>
 </div></footer>
 
 <script type="module">
@@ -768,7 +804,7 @@
   });
   recolor();
 
-  const CALC = {"persuasion_share":0.7758,"turnout_share":0.2242,"persuade":[["St. Charles",1701.3],["Greene",1141.3],["Jefferson",880.1],["Cass",429.8],["Franklin",418.5],["Cole",327.6],["Buchanan",294.8],["St. Francois",212.6],["Camden",195.4],["Johnson",173.9],["Callaway",167.3],["Phelps",149.9]],"turnout":[["St. Louis County",4416.6],["Kansas City",1106.5],["St. Louis City",1117.2],["Boone",711.7],["Clay",949.2],["Jackson",1453.5]]};
+  const CALC = {"persuasion_share":0.7758,"turnout_share":0.2242,"persuade":[["St. Charles",1701.3],["Greene",1141.3],["Jefferson",880.1],["Cass",429.8],["Franklin",418.5],["Cole",327.6],["Buchanan",294.8],["St. Francois",212.6],["Camden",195.4],["Johnson",173.9],["Callaway",167.3],["Phelps",149.9]],"turnout":[["St. Louis County",15767.4],["Kansas City",1615.5],["St. Louis City",78.2]]};
   const money = x => '$' + Math.round(x).toLocaleString();
   function calc() {
     const out = allocate(document.getElementById('budget').value,

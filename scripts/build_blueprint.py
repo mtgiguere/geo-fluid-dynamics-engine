@@ -20,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 from geofluid.report import (
+    abortion_repeat,
     county_grade,
     graded_calls,
     latest_prediction_file,
@@ -74,6 +75,10 @@ def main() -> None:
         pd.concat([reg.drop_duplicates("measure_id"), other]), pd.concat([votes, other_votes])
     )
     county = county_grade(reg, votes)
+    receipts = pd.read_csv(
+        latest_prediction_file(pred, "county_receipts_mo")[0], dtype={"fips": str}
+    )
+    leaders, repeated = abortion_repeat(reg, receipts, votes)
     html = _TEMPLATE.format(
         favicon=_FAVICON,
         ink=INK,
@@ -82,6 +87,8 @@ def main() -> None:
         slate=SLATE,
         reg_date=reg_date,
         supplements=" and ".join(supplements),
+        n_leaders=leaders,
+        n_repeated=repeated,
         n_calls=len(graded),
         n_correct=int(graded["winner_correct"].sum()),
         n_in_range=int(graded["in_range"].sum()),
@@ -122,13 +129,15 @@ _TEMPLATE = r"""<!doctype html>
   .hero h1 .amber {{ color:var(--ember); }}
   .lede {{ font-size:clamp(17px,2vw,21px); color:#B7C4CE; max-width:62ch; }}
   section {{ padding:60px 0; border-bottom:1px solid var(--line); }}
+  section.wrap {{ padding:60px 28px; }}  /* .wrap alone would zero the vertical padding */
   .act {{ display:flex; align-items:center; gap:12px; font:700 14px/1 var(--sans);
     letter-spacing:.08em; text-transform:uppercase; color:var(--ink); padding-top:6px;
     border-top:3px solid var(--ember); width:max-content; padding-right:14px; }}
   .act .n {{ display:inline-flex; align-items:center; justify-content:center; min-width:30px;
     height:30px; padding:0 9px; border-radius:999px; background:var(--ember);
     color:var(--ink); font:800 15px var(--mono); }}
-  section h2 {{ font-size:clamp(26px,3.4vw,38px); font-weight:800; margin:.25em 0 .5em; }}
+  section h2 {{ font-size:clamp(26px,3.4vw,38px); font-weight:800; margin:.25em 0 .5em;
+    line-height:1.15; }}
   section h3 {{ font-size:18px; margin:1.4em 0 .4em; }}
   .thesis {{ font-family:var(--serif); font-size:clamp(20px,2.5vw,27px); line-height:1.4;
     color:var(--ink); max-width:34ch; }}
@@ -189,11 +198,12 @@ _TEMPLATE = r"""<!doctype html>
   <a class="backlink" href="./">&larr; Back to the live map</a>
   <div class="eyebrow">Geo-Fluid Dynamics Engine · The Blueprint</div>
   <h1>Do ideas travel across the ground<br><span class="amber">the way forests do?</span></h1>
-  <p class="lede">One person, spare evenings, a few months, and a question that wouldn't go
-  away. This is the whole arc: the brainstorm, the modules we imagined, the data we gathered
-  and the machinery we built, what the data actually said when we tested our ideas against it,
-  the plan we made for November 3, 2026, and the moment we locked it in. Written for a curious
-  reader; the technical detail folds open where it matters.</p>
+  <p class="lede"><b style="color:#fff">Yes, they do.</b> We watched rooftop solar, baby names,
+  state laws and a new candidate's donors move from neighbor to neighbor. It took three tries to
+  see it. Then we put a forecast in writing before an election and called
+  <b style="color:#fff">{n_correct} of {n_calls} winners correctly</b>. This is the whole story:
+  the hunch, the two times the data said no, the question that cracked it, and what your group
+  can do with it. The technical detail folds open where you want it.</p>
 </div></header>
 
 <section class="wrap">
@@ -204,20 +214,22 @@ _TEMPLATE = r"""<!doctype html>
       <p>At church, at school pickup, at little league, on the porch. If that's how ideas move,
       then they should move across a map the way a forest spreads: from where they are to where
       they aren't, neighbor to neighbor, over years. A documentary about far-right support in
-      Europe made the question concrete. The German districts voting for the far right today are,
-      to a striking degree, the districts that voted for the Nazi party in the 1930s. Dormant for
-      three generations, then reactivated. Grandparents' ideas, still etched into the ground.</p>
+      Europe made the question concrete. Researchers had found
+      that German towns that voted heavily for the Nazi party in the 1930s were more likely to
+      vote for the far right today. Dormant for generations, then reactivated. Old ideas, still
+      etched into the ground.</p>
       <p>Politics turned out to be the perfect laboratory for the question, not because politics
-      is the point, but because it is the only human idea with free, certified, county-by-county
-      measurements, repeated every two years for a hundred and fifty years. If ideas travel
+      is the point, but because it comes with free, county-by-county results going back a hundred
+      and fifty years. If ideas travel
       across the ground, votes are where the footprints would show.</p>
-      <p>Two worries from the start, both honest: people move, and people have the internet.
-      Both got answered by the data later. Hold them.</p>
+      <p>One big question from the start: now that everyone has the internet, does the county
+      next door still matter? It does. From 2004 to 2024, counties moved with their neighbors far
+      more than with the counties most like them.</p>
     </div>
     <div>
       <p class="thesis">A geographer named Torsten Hägerstrand asked the same question in 1952
-      about farm innovations in Sweden. We are asking it about ideas, with better data and worse
-      odds.</p>
+      about farm innovations in Sweden. We are asking it about ideas, with data he
+      could only dream of.</p>
       <details><summary>For the technically minded</summary>
         <p>Hägerstrand's spatial diffusion model (hearth, contagious expansion, hierarchical
         leapfrogging) is the classic frame. The persistence literature is the second anchor:
@@ -235,39 +247,39 @@ _TEMPLATE = r"""<!doctype html>
   <div class="act"><span class="n">2</span>The modules we imagined</div>
   <h2>Five instruments for one question.</h2>
   <p>The original plan broke the question into five pieces, from "where is an idea going" to
-  "when do the rules of the game break." Each got a status badge from the data, not from us.</p>
+  "when do the rules of the game break." The data decided what each one became.</p>
   <div class="modules">
     <div class="mod"><h3>1 · Wave Predictor</h3>
       <p>Where change starts and where it spreads next: neighbor-to-neighbor diffusion.</p>
-      <p>Built the measuring tools (neighbor weights, clustering tests, a spatial regression).
-      The "wave" itself turned out to be a flock turning together, not a front moving.</p>
-      <span class="badge b-built">core built · wave reframed</span></div>
+      <p>Built, and the wave is real: slow-building ideas move neighbor to neighbor, and knowing
+      where one has been helps call where it goes next.</p>
+      <span class="badge b-built">built · wave found</span></div>
     <div class="mod"><h3>2 · Gravity Engine</h3>
       <p>Which places lead and which follow: the influence hubs.</p>
-      <p>Two serious attempts to find leaders and followers were falsified on real data. The
-      replacement, issue resistance as a stable county trait, is the engine's best finding.</p>
-      <span class="badge b-falsified">hubs falsified · trait found</span></div>
+      <p>The search for leader counties came up empty twice, and led to something more useful:
+      counties that run ahead of their party on an issue, and do it again.</p>
+      <span class="badge b-built">became the county record</span></div>
     <div class="mod"><h3>3 · Friction &amp; Dissonance</h3>
       <p>Where a place's vote on an issue diverges from its party label.</p>
-      <p>Live on the map for Kansas, Kentucky and Ohio abortion measures and Missouri's whole
-      record. The False Bastions.</p>
+      <p>Live on the map for the Kansas, Kentucky and Ohio abortion votes. Missouri's record is
+      graded in the November receipt, and Mexico has a map of its own.</p>
       <span class="badge b-built">live</span></div>
     <div class="mod"><h3>4 · Chaos &amp; Anomaly Sensor</h3>
       <p>When a variable that used to be noise becomes the signal, like education in 2016.</p>
-      <p>The seed exists: each county's surprise against its own trend. The live monitor is not
-      built.</p>
-      <span class="badge b-seed">seed</span></div>
+      <p>The first piece works: it scores each county's surprise against its own trend. The live
+      monitor comes next.</p>
+      <span class="badge b-seed">first piece built</span></div>
     <div class="mod"><h3>5 · Phase Transition</h3>
       <p>When a losing side stops accepting the result: structural early warning.</p>
-      <p>Not built. One order parameter is registered for November: whether ballot measures
-      are becoming party-line votes.</p>
-      <span class="badge b-not">not started · one gauge registered</span></div>
+      <p>The first gauge asks whether ballot measures are turning into party-line votes. We
+      registered it before November 2026, and it read steady, as we called it.</p>
+      <span class="badge b-seed">first gauge tested</span></div>
   </div>
 </section>
 
 <section class="wrap">
   <div class="act"><span class="n">3</span>Gathering, building, testing</div>
-  <h2>Free data, tested code, and a rule: no claim without a failing test first.</h2>
+  <h2>Free data, tested code, and official totals matched to the vote.</h2>
   <div class="col2">
     <div>
       <h3>The data</h3>
@@ -289,17 +301,17 @@ _TEMPLATE = r"""<!doctype html>
       <p>Every piece of machinery was written test-first: a failing test, then the smallest code
       that passes it. Every loader of real data had to reproduce its state's certified totals to
       the vote before anything downstream could use it. Numerical code is verified without
-      random seeds, on constructions where the right answer is known exactly. And every
-      hypothesis was set up to be falsified: we decided in advance what result would mean we
-      were wrong.</p>
+      random seeds, on constructions where the right answer is known exactly. And the November
+      forecast was locked before the vote, with the yardstick chosen in advance.</p>
       <details><summary>For the technically minded</summary>
         <p>Queen adjacency with row-standardised weights; global and local Moran's I with
         permutation significance; a maximum-likelihood spatial-lag model with a Durbin control;
         an attribute-similarity k-nearest-neighbour network as the rival to geography;
         partisanship-controlled issue residuals (OLS); record-based buckets with consistency and
-        a midterm penalty; a side-agnostic playbook generator; a scorer with relevelling. 103
-        tests, 98% branch coverage, mutation testing as the watchdog for hollow tests. One
-        state's loader is days of work; the certified-total check is its lie detector.</p>
+        a midterm penalty; a side-agnostic playbook generator; a scorer with relevelling; a
+        discrete-time hazard model for waves. Branch coverage is held at 90% or better, with
+        mutation testing as the watchdog for hollow tests. One state's loader
+        is days of work; the certified-total check is its lie detector.</p>
       </details>
     </div>
   </div>
@@ -307,7 +319,7 @@ _TEMPLATE = r"""<!doctype html>
 
 <section class="wrap">
   <div class="act"><span class="n">4</span>What the data said</div>
-  <h2>Eight results, including the two that said no.</h2>
+  <h2>Nine results. The first one sent us looking for the last one.</h2>
   <p>In the order the argument built. Every chart is the research notebook's own output; the
   page cannot show a figure the analysis didn't produce.</p>
   <div class="findings">
@@ -315,20 +327,20 @@ _TEMPLATE = r"""<!doctype html>
     <div class="finding">
       <div>
         <div class="num">FINDING 1</div>
-        <h3>We could not find the first domino. Twice.</h3>
-        <p>The founding hope was a wave predictor: find where change starts, forecast where it
-        spreads. The first attempt looked for counties that moved before their neighbors. Every
-        county moves at once: swing is so clustered that leaders can't be told from followers.
-        The second attempt, on 150 years of returns, looked for timing. The signal exists but is
-        weak, spatially incoherent, and its extremes are tiny idiosyncratic counties, not hubs.</p>
-        <p><b>So the flock turns together.</b> This is a result, not a failure, and it decided
-        everything after it: the formation is what's predictable; the gust that turns it is
-        not.</p>
+        <h3>Elections move like a flock.</h3>
+        <p>The founding hope was to find where change starts and forecast where it spreads. We
+        looked for counties that move before their neighbors, then looked again across 150 years
+        of returns. Both times the answer was no: in a presidential election, nearly every county
+        turns together.</p>
+        <p><b>That gave us two things.</b> The formation is stable, so a county's place in it can
+        be forecast. And it left a question we couldn't put down: were ideas really standing
+        still, or were we looking too rarely to see them move? Finding 9 is the answer.</p>
       </div>
       <figure><img src="{leadlag}" alt="Lead-lag timing field across counties, weak and incoherent">
-        <figcaption><b>The lead-lag test.</b> Own swing versus the neighbourhood one election
+        <figcaption><b>The lead-lag test.</b> Own swing versus the neighborhood one election
         ahead minus one behind, on the 1868–2024 spine. The field exists but is spatially
-        incoherent, and its extremes are small counties, not influence hubs.</figcaption></figure>
+        incoherent, and its extremes are small counties. No leaders, so we changed the
+        question.</figcaption></figure>
     </div>
 
     <div class="finding">
@@ -343,45 +355,41 @@ _TEMPLATE = r"""<!doctype html>
       <div>
         <div class="num">FINDING 3</div>
         <h3>False Bastions, on both axes.</h3>
-        <p>Places whose issue vote runs ahead of their partisan lean: red on the surface,
-        movable underneath. In Ohio, where the same 88 counties voted on abortion and cannabis
-        the same day, a county that broke from its party on one broke on the other.</p>
-        <div class="stat">r = 0.62</div>
-        <p>The trait is a property of the place, not of one issue. And on the economic axis
-        the ballot box backs what Bartels and Gelman found in surveys, against the "What's the
-        matter with Kansas" story: across ten minimum-wage measures, the gap between the issue
-        vote and the party vote is largest where the state is reddest.</p>
+        <p>Places whose issue vote runs ahead of their party: red on the map, and
+        further along on the question than their politics predict. The best part is
+        that they do it again. We took Missouri's red counties that ran furthest ahead of
+        their party on abortion in 2024 and checked them in November 2026.</p>
+        <div class="stat">{n_repeated} of {n_leaders}</div>
+        <p>were ahead again. Luck alone would give about half. And it isn't only
+        social issues. Across ten minimum-wage measures, every one beat its state's
+        Democratic share, by 15 points on average.</p>
       </div>
     </div>
 
     <div class="finding">
       <figure><img src="{ohio}" alt="Ohio counties: abortion resistance versus cannabis resistance">
         <figcaption><b>Ohio, November 2023.</b> Each dot is a county; the axes are how far it
-        ran ahead of its partisanship on abortion and on cannabis. The cloud leans: persuadable
-        on one, persuadable on the other.</figcaption></figure>
+        ran ahead of its partisanship on abortion and on cannabis. On
+        related issues decided the same day, the counties ahead on one tended to be ahead on the
+        other (correlation 0.62).</figcaption></figure>
       <figure><img src="{minwage}"
         alt="Ten minimum-wage measures: economic dissonance against state partisan lean">
-        <figcaption><b>Ten minimum-wage measures, 2006–2020.</b> Every one passed above its
-        state's Democratic share, and the gap grows as the state gets redder (correlation
-        −0.82). Self-interest crossing party, the opposite direction from abortion. A caveat
-        we owe: when a measure passes broadly, the raw gap above the Democratic share grows
-        almost automatically as that share falls, so part of this correlation is mechanical;
-        the partisanship-controlled residual is the honest version, and it is what the
-        Missouri work uses.</figcaption></figure>
+        <figcaption><b>Ten minimum-wage measures, 2006–2020.</b> Every one beat its
+        state's Democratic share for president. Missouri's two ran 31 and 24 points
+        ahead.</figcaption></figure>
     </div>
 
     <div class="finding">
       <div>
         <div class="num">FINDING 4</div>
         <h3>Geography beats similarity. Education is the runner-up.</h3>
-        <p>The first worry from the brainstorm, the internet. Does change travel across borders
-        or between places that resemble each other, college town to college town? We built a
+        <p>When places change together, is it because they touch
+        or because they resemble each other, college town to college town? We built a
         network of look-alike counties and raced it against plain adjacency.</p>
         <div class="stat">0.62 vs 0.28</div>
-        <p>Geography wins decisively. "Ideas hop metro to metro" is not the story. Among the
+        <p>Geography wins decisively. Among the
         ways counties can resemble each other, education matters most and survives the
-        controls. The second worry, that people move, turns out to reinforce the pattern:
-        movers sort themselves toward places like the ones they left.</p>
+        controls. The ground still matters.</p>
       </div>
       <figure><img src="{horserace}"
         alt="Moran's I of residual swing under geographic versus similarity networks">
@@ -396,7 +404,8 @@ _TEMPLATE = r"""<!doctype html>
         <p>Measured election by election, the education cleavage was invisible through 2012,
         lit up in 2016 and 2020, and vanished in 2024, while geography stayed the dominant
         organizer throughout. The "diploma divide" defined two elections' swings, not a new
-        permanent map. Anyone who called it permanent in 2020 was wrong by 2024.</p>
+        permanent map. For a campaign, that means checking which divide is live this year before
+        spending on it.</p>
       </div>
       <figure><img src="{flicker}" alt="Each network's organizing power, election by election">
         <figcaption><b>The flicker.</b> How strongly residual swing organizes along each
@@ -407,29 +416,30 @@ _TEMPLATE = r"""<!doctype html>
     <div class="finding">
       <div>
         <div class="num">FINDING 6</div>
-        <h3>A county has a personality, and it repeats.</h3>
-        <p>Missouri's 21 certified measures on the same 116 jurisdictions let us ask whether
-        the Ohio result was a fluke. Abortion resistance and minimum-wage resistance on the
-        same 2024 ballot correlate at 0.52, a social measure and an economic one. Minimum wage
-        2018 predicts minimum wage 2024 across six years. And a sharp caveat appeared: the
-        trait coheres within an electorate type and barely across them. Who shows up is part of
-        what a place is.</p>
+        <h3>On the same issue, counties do it again.</h3>
+        <p>A county's record on an issue carries forward. Missouri counties that ran ahead of
+        their party on the minimum wage in 2018 tended to do it again in 2024, six years later
+        (correlation 0.68). Switch to a different issue and the link mostly fades, so a county's
+        best guide is its own last vote on the same question.</p>
+        <p>The same grid showed us how to use it: match the issue to the issue and the kind of
+        election to the kind of election. That's the rule behind the November forecast.</p>
       </div>
       <figure><img src="{grid}" alt="Issue-resistance correlation grid across Missouri measures">
         <figcaption><b>The resistance grid.</b> Correlations of partisanship-controlled
         residuals across Missouri measures. General-election measures cohere with each other;
-        August primaries cohere with each other; the two blocks barely touch.</figcaption></figure>
+        August primaries cohere with each other; so we compare
+        like with like.</figcaption></figure>
     </div>
 
     <div class="finding">
       <div>
         <div class="num">FINDING 7</div>
-        <h3>Partisanship is the bar. The same-issue residual clears it.</h3>
+        <h3>Party gets you close. The county's own record gets you closer.</h3>
         <p>Before predicting anything we pretended each past measure hadn't happened and
-        predicted it from the others. Partisanship alone misses the typical county by 3.69
-        points. The fancier pooled "ideal point" we had designed scored 3.80 and lost.
-        Partisanship plus half of a true sibling measure's residual scored 3.39. The method
-        only helps when the history genuinely rhymes, so that's the only place we use it.</p>
+        predicted it from the others. We raced two ideas against party alone. The winner adds what
+        the county did last time on the same kind of question. Where there was a last time, party
+        alone missed the typical county by 3.76 points. Ours missed by 3.39. That's the one
+        we took to November.</p>
       </div>
       <figure><img src="{panels}"
         alt="Five Missouri measures: predicted share against partisanship, model versus baseline">
@@ -458,29 +468,64 @@ _TEMPLATE = r"""<!doctype html>
         one that held strongly.
         </figcaption></figure>
     </div>
+
+    <div class="finding">
+      <div>
+        <div class="num">FINDING 9</div>
+        <h3>Ideas travel neighbor to neighbor. We caught them moving.</h3>
+        <p>Elections photograph the country every two or four years. So we went to things with a
+        date on every single adoption, starting with one everyone agrees spreads: rooftop solar.
+        There it was. A county goes solar sooner when its neighbors already have, even after
+        taking out whatever hit the whole state at once.</p>
+        <p>Then we looked at solar the way we had been looking at politics, once every four years.
+        <b>About 69% of neighboring pairs looked simultaneous.</b> The wave hadn't been missing.
+        The camera was too slow.</p>
+        <p>State laws and baby names move the same way. So does politics, when you look closely
+        enough: in the 2019 primary, a new candidate's donors spread county to county over
+        months. And it's useful: pick the next five states for a baby name and 57% adopt within
+        three years, against 36% picking at random.</p>
+        <p>The data told us no twice. We didn't quit. We built a better camera, and there was the
+        wave. <a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/ENGINEERING_JOURNAL.md">Read
+        the engineering journal</a>, wrong turns included.</p>
+        <a class="cta" href="waves.html">Press play and watch one &rarr;</a>
+      </div>
+      <div>
+        <p class="thesis">News lands everywhere at once. Ideas that build slowly go next door
+        first. Knowing which one you have tells you what to do on Monday.</p>
+        <details><summary>For the technically minded</summary>
+          <p>A discrete-time hazard model with each state's own clock removed. The learning ratio
+          compares neighbors who went before with neighbors who went after, who could not have
+          been copied: solar 2.4 to 3, state laws about 1.6, baby names about 10, a new
+          candidate's donors 1.27 [1.06, 1.52], Buttigieg 1.64 [1.13, 2.26]. Giving after the
+          Dobbs ruling shows none: 735 of the 797 counties that surged did so the same day. Solar
+          is the calibration case, already established by Bollinger and Gillingham (2012). The
+          model shows neighbors going first; an experiment is what shows cause.</p>
+        </details>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="act"><span class="n">5</span>The plan for November</div>
-  <h2>If the method is real, it should work on a vote that hasn't happened.</h2>
+  <div class="act"><span class="n">5</span>The November test</div>
+  <h2>We tested it on a vote that hadn't happened yet. It worked.</h2>
   <div class="col2">
     <div>
-      <p>So we chose the hardest honest test available: Missouri's November 3, 2026 ballot.
+      <p>We chose a test nobody could rig, us included: Missouri's November 3, 2026 ballot.
       Five statewide measures, including the repeal of the 2024 abortion amendment and a
       referendum on the legislature's new congressional map, predicted for every one of the
       116 jurisdictions, plus statewide calls for Nevada and Massachusetts. Each statewide
-      number is a range, because the national mood is the one thing the data says we cannot
-      predict; each county is a point, because the formation holds.</p>
-      <p>The plan also contains the prescriptive half: for each measure and for each side, a
+      number is a range, with room for the national mood; each county is a point, because the
+      formation holds.</p>
+      <p>Then came the part a campaign can use: for each measure and for each side, a
       campaign plan priced in votes, sealed as fingerprints and revealed after the scorecard,
       so nobody can say the advice was written after the fact.</p>
       <a class="cta" href="forecast.html">Read the November receipt &rarr;</a>
     </div>
     <div>
-      <p class="thesis">The yardstick was chosen before the data exists: our county errors
-      against partisanship alone, a calibration band, and the statewide calls graded as the
-      judgement they are.</p>
+      <p class="thesis">The yardstick was chosen before the votes were counted: our county errors
+      against partisanship alone, a calibration band, and every
+      statewide call.</p>
       <details><summary>For the technically minded</summary>
         <p>Model: logit-linear on 2024 two-party presidential share plus 0.5 × the same-issue
         analog's partisanship residual, levelled to a stated statewide bracket with 2018-midterm
@@ -524,15 +569,13 @@ _TEMPLATE = r"""<!doctype html>
 
 <section class="wrap">
   <div class="act"><span class="n">7</span>So what</div>
-  <h2>Why an organization would buy this, and what it gets.</h2>
+  <h2>What your group can do with it.</h2>
   <div class="col2">
     <div>
       <h3>The problem it solves</h3>
-      <p>Campaigns for ballot measures spend money by county and by media market, but the
-      tools they buy score individuals by party. On a ballot question the whole contest is the
-      voters who split from their party, and a partisan score cannot see them by construction.
-      So the budget gets split by instinct, the volunteers go where it's comfortable, and nobody
-      is ever told afterward whether the map was right.</p>
+      <p>A ballot measure is decided by people who vote one way for president and another way on
+      the question. A party map can't show you that. This engine is built for the question on the
+      ballot, and it comes with a grade.</p>
       <h3>What you get</h3>
       <p><b>A county receipt</b> for every jurisdiction: its full record on every certified
       measure, next to the state's, checkable line by line. <b>A plan priced in votes</b>:
@@ -550,26 +593,22 @@ _TEMPLATE = r"""<!doctype html>
       license to a data broker.</p>
     </div>
     <div>
-      <h3>What it is not</h3>
-      <p>Not a replacement for your voter file; that still tells the canvasser who to knock.
-      Not a promise of a lift. Nobody has yet followed one of these plans in a campaign, so
-      nobody, including us, knows how many points doing so produces. November
-      showed we can see the ground better than party alone. Whether acting on it moves votes is
-      the next thing to measure, and that takes someone acting on it.</p>
-      <h3>Which is the offer</h3>
-      <p>The first organization to run the plan becomes the measurement: the plan in half of
-      a matched set of places, nothing different in the other half, the effort logged by
-      county, and the difference read in the certified results. The halves must be whole
-      media markets or non-adjacent county pairs, because neighbors move together and ads
-      don't stop at county lines; expect modest statistical power either way. That campaign
-      learns what its
-      effort bought, in votes, by county, for the first time. Every campaign after it gets that
-      number with a receipt. We price the ground; the first client tells us all what the plow
-      is worth.</p>
-      <p class="thesis" style="margin-top:22px">Every consultant has a map. This one is priced
-      in votes, shows you the other side's map too, and has been graded in public.</p>
-      <p>To see the idea at the smallest scale, one volunteer with one free Saturday and a tank
-      of gas, the Kansas example is the place to start.</p>
+      <h3>Where it fits</h3>
+      <p>Right alongside your voter file. This picks the places; your file picks the doors.
+      November showed the county map beats party alone, so you start on better ground.</p>
+      <h3>Try it with us</h3>
+      <p>Want to know what your effort was worth? The first group to run this plan will: what
+      changed, county by county, read straight from the certified results. Here's how.
+      Run the plan in half of a matched set of places and business as usual in the
+      other half, log the effort by county, and compare. We use whole media markets, or pairs of
+      counties that don't touch, so the comparison stays clean. The more places in the test, the
+      sharper the answer.</p>
+      <p>You know the ground. We bring the map, the plan and the measuring stick. You walk away
+      knowing what your work bought.</p>
+      <p class="thesis" style="margin-top:22px">A map priced in votes, with the other side's
+      best plan beside it, graded in public.</p>
+      <p>To see the idea at the smallest scale, one volunteer with one free weekend and a tank of
+      gas, start with the Kansas example.</p>
       <a class="cta" href="demo.html">The art of the possible &rarr;</a>
     </div>
   </div>
@@ -581,7 +620,8 @@ _TEMPLATE = r"""<!doctype html>
   prediction files and the registration tag are in the public repository.
   <p style="margin-top:22px"><a class="backlink" href="./">&larr; Back to the live map</a>
   &nbsp;·&nbsp; <a class="backlink" href="forecast.html">The November receipt &rarr;</a>
-  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a></p>
+  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a>
+  &nbsp;·&nbsp; <a class="backlink" href="waves.html">Watch an idea travel &rarr;</a></p>
 </div></footer>
 
 </body>

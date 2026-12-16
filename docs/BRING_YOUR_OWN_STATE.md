@@ -112,13 +112,16 @@ you saw in the Missouri demo:
   well ahead of their label — are the **False Bastions**: written off by the
   party map, reachable in reality.
 - **The itinerary**: given a home base, a ranked plan — which counties are
-  persuadable TARGETs, which are BASE (turn out, don't persuade), which are
-  HARD (skip), with drive distances.
+  TARGETs (ahead of their party), which are MAJORITY (red, but the issue already
+  won there), which are BASE (turn out, don't persuade), which are HARD (skip),
+  with distances. The **playbook** (`build_playbook`) then ranks them by what one
+  point is worth in votes; the public Kansas page shows that plan.
 
 And if your state voted on *several* issues (like Missouri's eight), the
-engine can pool them: Missouri showed that a county that defies its label on
-one issue tends to defy it on others (a wage measure predicts an abortion
-measure), so every past vote sharpens the picture for the next one.
+engine uses the closest match: Missouri counties that ran ahead of their party
+on the minimum wage in 2018 tended to do it again in 2024, and 25 of the 27
+furthest ahead on abortion in 2024 were ahead again in 2026. A past vote on the
+same issue is the best guide you can have.
 
 ## How to read what you're looking at (a guided walk)
 
@@ -209,16 +212,16 @@ translated from map-language into Tuesday-afternoon language:
    comfortable?
 4. Is the gap I'm looking at from an electorate like the one that votes
    next time? (A primary-day gap may not survive a general-day crowd.)
-5. What's the *second* measure this county voted on? (Missouri showed
-   defiance travels across issues — two data points on a county beat one.)
+5. Has this county voted on the *same* issue before? (Missouri showed
+   the record repeats on the same issue. That's your best evidence.)
 
-## See it done for a vote that hasn't happened
+## See it done, and graded
 
 The whole path, run end to end on Missouri's November 2026 ballot and
 frozen before the vote, is on the public site: the blueprint (how we got
 here), the November receipt (the predictions and the plan, priced in votes),
-and the art of the possible (one volunteer's weekend). The scorecard follows
-in December.
+and the art of the possible (one volunteer's weekend). The receipt carries the
+grade: 7 of 7 winners called correctly.
 
 ## What it will never tell you
 

@@ -33,6 +33,15 @@ const US_BOUNDS: [[number, number], [number, number]] = [
   [-66.5, 49.5],
 ];
 
+// The control panel floats over the top of the map, so the camera keeps its
+// subject below it: otherwise the northern states open hidden underneath.
+function clearOfPanel(margin: number): mapboxgl.PaddingOptions {
+  const panel = document.getElementById("bar")!.getBoundingClientRect().bottom;
+  // Never hand the panel so much that no room is left to draw the map.
+  const top = Math.min(panel, window.innerHeight * 0.6) + margin;
+  return { top, bottom: margin, left: margin, right: margin };
+}
+
 for (const def of METRIC_DEFS) {
   const option = document.createElement("option");
   option.value = def.key;
@@ -45,9 +54,9 @@ mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 const map = new mapboxgl.Map({
   container: "map",
   style: "mapbox://styles/mapbox/light-v11",
-  center: [-96.5, 38.5],
-  zoom: 3.6,
-  minZoom: 3,
+  bounds: US_BOUNDS,
+  fitBoundsOptions: { padding: clearOfPanel(20) },
+  minZoom: 2,
 });
 
 const metricsCache = new Map<number, YearMetrics>();
@@ -196,13 +205,13 @@ function applyScope(): void {
   if (!scope || scope.kind === "nation") {
     map.setFilter("county-fills", null);
     map.setFilter("county-lines", null);
-    map.fitBounds(US_BOUNDS, { padding: 20, duration: 700 });
+    map.fitBounds(US_BOUNDS, { padding: clearOfPanel(20), duration: 700 });
   } else {
     const filter = ["in", ["get", "fips"], ["literal", scope.fips]] as never;
     map.setFilter("county-fills", filter);
     map.setFilter("county-lines", filter);
     map.fitBounds(boundsForScope(features, new Set(scope.fips)), {
-      padding: 40,
+      padding: clearOfPanel(40),
       duration: 700,
     });
   }

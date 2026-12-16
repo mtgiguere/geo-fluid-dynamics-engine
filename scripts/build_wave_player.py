@@ -35,11 +35,26 @@ DATA_OUT = ROOT / "web/public/data/waves.json"
 OFF_MAP = ("02", "15", "60", "66", "69", "72", "78")
 
 CANDIDATES = {
-    "buttigieg": ("Pete Buttigieg's donors, 2019", "1.64 [1.13, 2.26]: a wave"),
-    "sanders": ("Bernie Sanders' donors, 2019", "1.42 [1.09, 1.88]: a wave"),
-    "warren": ("Elizabeth Warren's donors, 2019", "1.45 [0.95, 2.13]: probably a wave"),
-    "yang": ("Andrew Yang's donors, 2019", "1.06 [0.64, 1.82]: no county wave"),
-    "biden": ("Joe Biden's donors, 2019", "1.09 [0.79, 1.47]: a broadcast"),
+    "buttigieg": (
+        "Pete Buttigieg's donors, 2019",
+        "A wave. Neighbors who gave first pulled 1.6 times as hard [1.13 to 2.26].",
+    ),
+    "sanders": (
+        "Bernie Sanders' donors, 2019",
+        "A wave. Neighbors who gave first pulled 1.4 times as hard [1.09 to 1.88].",
+    ),
+    "warren": (
+        "Elizabeth Warren's donors, 2019",
+        "Probably a wave. Neighbors who gave first pulled 1.5 times as hard [0.95 to 2.13].",
+    ),
+    "yang": (
+        "Andrew Yang's donors, 2019",
+        "No county wave. Who gave first made little difference: 1.1 [0.64 to 1.82].",
+    ),
+    "biden": (
+        "Joe Biden's donors, 2019",
+        "A broadcast. Already known everywhere, he landed everywhere at once: 1.1 [0.79 to 1.47].",
+    ),
 }
 # The state where each idea is easiest to SEE, from a scratch scan
 # (2026-11-14) of hand-offs against chance (`chance_handoffs`) at every mark
@@ -84,7 +99,8 @@ def _solar() -> dict:
         "labels": [f"{p.year} Q{(p.month - 1) // 3 + 1}" for p in pd.to_datetime(periods)],
         "series": running_share_levels(counts, periods, min_total=25),
         "mark": 5,
-        "verdict": "Learning ratio 2.4-3: a wave. Neighbours about 9 months apart.",
+        "verdict": "A wave. Neighbors who went first pulled 2.4 to 3 times as hard, "
+        "about 9 months apart.",
     }
 
 
@@ -102,7 +118,7 @@ def _candidates(look: pd.DataFrame) -> list[dict]:
     donors["period"] = donors["date"] - pd.to_timedelta(donors["date"].dt.weekday, unit="D")
     periods = list(pd.date_range("2018-12-31", "2020-01-27", freq="W-MON"))
     topics = []
-    for cand, (title, ratio) in CANDIDATES.items():
+    for cand, (title, verdict) in CANDIDATES.items():
         counts = donors[donors["cand"] == cand].groupby(["fips", "period"])["new_donors"].sum()
         counts = counts.rename("count").reset_index()
         topics.append(
@@ -115,7 +131,7 @@ def _candidates(look: pd.DataFrame) -> list[dict]:
                 # candidate's mark lands on the summer debates and the June 30
                 # deadline, a broadcast that hides the difference.
                 "mark": 2,
-                "verdict": f"Learning ratio {ratio}.",
+                "verdict": verdict,
             }
         )
     return topics

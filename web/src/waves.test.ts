@@ -18,6 +18,7 @@ import {
   levelAt,
   levelColor,
   markCurve,
+  openingFrame,
   tally,
   zoomBox,
 } from "../public/waves.js";
@@ -143,5 +144,17 @@ describe("arrivalColor", () => {
     expect(arrivalColor(4, 0, 4)).toBe(LATE);
     expect(arrivalColor(1, 0, 4)).toBe("#742a6d");
     expect(arrivalColor(7, 7, 7)).toBe(EARLY);
+  });
+});
+
+describe("openingFrame: where the page starts playing", () => {
+  it("starts a few frames before the first county crosses, never before the beginning", () => {
+    // The curve is the share of counties past the mark. It first leaves zero
+    // at frame 5, so with a lead of 2 the show opens on frame 3. When the
+    // first crossing is at frame 1 the lead would reach back to -1: open on 0.
+    // A curve that never leaves zero has nothing to skip to: open on 0.
+    expect(openingFrame([0, 0, 0, 0, 0, 0.1, 0.4], 2)).toBe(3);
+    expect(openingFrame([0, 0.2, 0.5], 2)).toBe(0);
+    expect(openingFrame([0, 0, 0], 2)).toBe(0);
   });
 });

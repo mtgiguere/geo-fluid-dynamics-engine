@@ -182,7 +182,7 @@ test("the Demo button opens the public prescriptive demo page", async ({ page })
   // itinerary names actual nearby Kansas targets and the inline map renders.
   // (Scope to the itinerary list — the county name also appears in an invisible
   // SVG <title> tooltip earlier in the DOM.)
-  await expect(page.locator("ol.itin")).toContainText("Miami County");
+  await expect(page.locator("ol.itin")).toContainText("Osage County");
   await expect(page.locator("svg.map path.county").first()).toBeVisible();
   // The back-link returns to the live map.
   await expect(page.locator("a.backlink").first()).toHaveAttribute("href", "./");
@@ -216,6 +216,8 @@ test("the Receipt button opens the public pre-registration page", async ({ page 
   // of the 115 county polygons (Kansas City reports separately, no polygon).
   await expect(page.locator("#measure option")).toHaveCount(5);
   await expect(page.locator("svg.map path.county")).toHaveCount(115);
+  // The original forecast is folded under the result; open it to reach the map.
+  await page.locator("#original > summary").click();
   // Switching the measure recolors without error and the readout responds to hover.
   await page.selectOption("#measure", "mo_20261103_amendment_8");
   await page.locator('svg.map path.county[data-fips="29019"]').hover();
@@ -273,6 +275,19 @@ test("the Mexico button opens the portability page", async ({ page }) => {
   await expect(page.locator("a.backlink").first()).toHaveAttribute("href", "./");
 });
 
+test("the wave player opens from the map and leads back", async ({ page }) => {
+  // Integration only: the link resolves at the base path, the player draws,
+  // and a visitor can return to the map.
+  await page.goto("./");
+  const link = page.locator("#waves-link");
+  await expect(link).toHaveAttribute("href", /(^|\/)waves\.html$/);
+  await link.click();
+
+  await expect(page).toHaveURL(/\/geo-fluid-dynamics-engine\/waves\.html$/);
+  await expect(page.locator("#map > path").first()).toBeAttached({ timeout: 30_000 });
+  await expect(page.locator("a.backlink").first()).toHaveAttribute("href", "./");
+});
+
 test("the Receipt button says the vote has been graded", async ({ page }) => {
   // The result is in, so the way in must not still read as a forecast.
   await page.goto("./");
@@ -290,7 +305,7 @@ for (const [device, width] of [
     await page.setViewportSize({ width, height: 800 });
     await page.goto("./");
     const links = page.locator("#controls a");
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(5);
     const edges = await links.evaluateAll((all) =>
       all.map((a) => a.getBoundingClientRect().right),
     );

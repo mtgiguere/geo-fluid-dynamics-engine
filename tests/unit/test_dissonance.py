@@ -23,7 +23,12 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from geofluid.dissonance import build_measure_overlay, compute_dissonance, issue_resistance
+from geofluid.dissonance import (
+    build_measure_overlay,
+    compute_dissonance,
+    issue_resistance,
+    repeat_leaders,
+)
 
 
 def test_dissonance_is_issue_share_minus_partisan_share() -> None:
@@ -216,3 +221,21 @@ def test_issue_resistance_county_with_no_partisan_baseline_is_nan_not_dropped() 
     assert pd.isna(resistance["c"])
     assert abs(resistance["a"]) < 1e-9  # a, b lie on their own fitted line
     assert abs(resistance["b"]) < 1e-9
+
+
+def test_repeat_leaders_counts_the_top_quarter_that_led_again() -> None:
+    """Did the places furthest ahead of their party do it AGAIN? Eight
+    counties, first-vote gaps 1..8 points. The 75th percentile by linear
+    interpolation sits at position 0.75 * 7 = 5.25 of the sorted values, i.e.
+    0.06 + 0.25 * 0.01 = 0.0625, so the leaders are the two counties at 0.07
+    and 0.08 (G and H). On the second vote G is still ahead of its peers
+    (+0.02) and H is level with them (0.00). Level is not ahead, so 1 of 2
+    repeated. Every other county is ahead the second time, which must not
+    count: they were not leaders. The second series is in reverse order, so
+    alignment has to be by county, never by position (Bug #3)."""
+    first = pd.Series({c: (i + 1) / 100 for i, c in enumerate("ABCDEFGH")})
+    second = pd.Series({"H": 0.00, "G": 0.02, **dict.fromkeys("FEDCBA", 0.05)})
+
+    leaders, repeated = repeat_leaders(first, second)
+
+    assert (leaders, repeated) == (2, 1)

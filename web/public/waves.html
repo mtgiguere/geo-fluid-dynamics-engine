@@ -20,6 +20,8 @@
     line-height:1.5; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
   header { background:var(--ink); color:#EAF0F4; padding:36px 0 28px; }
+  .backlink { display:inline-block; margin-bottom:18px; font:600 13px var(--mono); color:#8FA0AE; text-decoration:none; }
+  .backlink:hover { color:var(--ember); }
   .eyebrow { font:600 12px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ember); }
   h1 { font-size:clamp(28px,4.4vw,46px); font-weight:800; margin:.3em 0 .15em; letter-spacing:-.02em; line-height:1.05; }
   .lede { color:#B7C4CE; max-width:62ch; margin:0; }
@@ -67,10 +69,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Geo-Fluid Dynamics Engine · wave player (draft)</div>
+    <a class="backlink" href="./">&larr; Back to the live map</a>
+    <div class="eyebrow">Geo-Fluid Dynamics Engine · The Wave Player</div>
     <h1>Watch an idea travel</h1>
-    <p class="lede">Pick an idea and press play. Each county darkens as the idea fills it in.
-      The <span style="color:var(--ember)">orange flash</span> is the moment a county crosses the mark
+    <p class="lede">Ideas that build slowly go next door first. Watch rooftop solar do it across New York,
+      then pick another idea. Each county darkens as the idea fills it in. The <span style="color:var(--ember)">orange flash</span> is the moment a county crosses the mark
       (a set share of its own final total): the edge of the wave.</p>
   </div>
 </header>
@@ -112,50 +115,50 @@
     <span class="play-legend">Nothing yet</span><span class="ramp play-legend"></span><span class="play-legend">All of it</span>
     <span class="play-legend"><span class="sw" style="background:var(--ember)"></span><span id="marklabel">Crossing the mark</span></span>
     <span><span class="sw" style="background:var(--nodata)"></span>Too few to read</span>
-    <span id="arrowkey" hidden>→ from a neighbour that crossed in the last few <span id="arrowstep"></span>s
+    <span id="arrowkey" hidden>→ from a neighbor that crossed in the last few <span id="arrowstep"></span>s
       (faint: earlier hand-offs)</span>
   </div>
   <div class="verdict" id="verdict"></div>
   <details class="faq">
-    <summary>How do you know it's the neighbours, and not something else?</summary>
-    <p>We don't claim to know what changed each county's mind. We test every kind of outside cause we can
-      measure, and the pattern survives:</p>
+    <summary>How do you know it's the neighbors, and not something else?</summary>
+    <p>We tried to explain it away four times: luck, national news, look-alike neighbors and local TV. It held.</p>
     <ul>
       <li><b>Luck?</b> The counter above: hand-offs against the number you'd get by shuffling the dates around
         the state. Solar beats it (New York: 80 against 49).</li>
       <li><b>Something that hits everyone at once</b> (news, a tax credit, a debate)? The model takes out each
-        state's week-by-week rhythm first. The neighbour effect is what's left.</li>
-      <li><b>Neighbours are just alike?</b> Then the counties that go <em>after</em> you would predict your
-        timing as well as those that went <em>before</em>. Before wins: solar 2.4-3×, a new candidate's donors
-        ~1.3×.</li>
+        state's week-by-week rhythm first. The neighbor effect is what's left.</li>
+      <li><b>Neighbors are just alike?</b> Then the counties that go <em>after</em> you would predict your
+        timing as well as those that went <em>before</em>. Before wins: by 2.4 to 3 times for solar, and about 1.3
+        times for a new candidate's donors.</li>
       <li><b>Local TV?</b> The pattern crosses metro lines too.</li>
     </ul>
-    <p>The one thing this data can't separate: a cause that travels county by county in order, like a salesman
-      or a campaign opening offices one town at a time. An experiment can (work some counties, leave matched
-      ones alone). For planning it doesn't matter which: the counties next to the ones that just caught on are
-      where it shows up next.</p>
+    <p>So plan around it: look first at the counties next to the ones that just caught on. Want to know
+      whether your own team can start a wave? Work some counties, leave matched ones alone, and compare. We'd
+      love to run it with you.</p>
   </details>
   <footer>
-    <p>Each county is coloured by the share of its <em>own</em> final total reached so far, so a big county and a
+    <p>Each county is colored by the share of its <em>own</em> final total reached so far, so a big county and a
       small one are read by the shape of their arrival, not their size. The line under the map is the share of
       counties past the mark: a wave draws an S-curve over months, a broadcast draws a cliff.</p>
-    <p>"Learning ratio": in the hazard model, how much more a county is pulled by neighbours who went in the last
-      few weeks than by neighbours who go in the next few (which it could not have learned from); 95% ranges from
-      resampling states. 1 means no neighbour-to-neighbour spread. Details: docs/RESEARCH_LOG.md.</p>
-    <p>Arrows (when zoomed to a state): when a county crosses the mark, an arrow comes from each neighbour that
-      crossed in the few frames before it. They draw the hand-offs the hazard model counts. An arrow is not proof
-      the idea crossed that border; the learning ratio is the test of that. The "clearest state" for each idea is
+    <p>"Pulled 2 times as hard" is a learning ratio of 2: in the hazard model, how much more a county is pulled by neighbors who
+      went in the last few weeks than by neighbors who go in the next few (which it could not have learned from).
+      The range in brackets is 95%, from resampling states; 1 means no neighbor-to-neighbor spread.
+      <a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/RESEARCH_LOG.md">Read the research
+      log</a>.</p>
+    <p>Arrows (when zoomed to a state): when a county crosses the mark, an arrow comes from each neighbor that
+      crossed in the few frames before it. Each arrow is a hand-off: one county crosses the mark, then its
+      neighbor. The learning ratio is the test that the order is more than luck. The "clearest state" for each idea is
       the one where hand-offs most clearly beat chance. "By chance alone": the arrows you would expect if each
       state's crossing times were shuffled among its counties (computed exactly, no random draws). A broadcast
-      lands near 1×. Candidates' waves are real in the model (learning ratio up to 1.6) but stay near 1× here:
-      too small to see by eye.</p>
+      lands near 1×. Solar's wave is big enough to watch. Candidates' waves are finer (learning ratio up to 1.6):
+      the model picks them out where the eye can't.</p>
     <p>Sources: Lawrence Berkeley National Laboratory, Tracking the Sun (solar); FEC, ActBlue's raw filings (donors,
       counted by ZIP and day; no names kept); Census ZIP-county file. Alaska, Hawaii and Puerto Rico not shown.</p>
   </footer>
 </main>
 <script type="module">
 import {
-  EARLY, FULL, LATE, MID, arrivalColor, crossFrame, frameDelay, isFront, levelAt, levelColor, markCurve, tally, zoomBox,
+  EARLY, FULL, LATE, MID, arrivalColor, crossFrame, frameDelay, isFront, levelAt, levelColor, markCurve, openingFrame, tally, zoomBox,
 } from "./waves.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -361,6 +364,13 @@ playBtn.addEventListener("click", () => (timer ? stop() : play()));
 speedSel.addEventListener("change", () => { if (timer) { stop(); play(); } });
 slider.addEventListener("input", () => { stop(); frame = Number(slider.value); draw(); });
 choose(0);
+// Open on the clearest wave, already moving; a visitor who asked for less
+// motion gets the same view with the play button waiting.
+stateSel.value = topic.featured.state;
+zoom(topic.featured.state);
+frame = openingFrame(curveVals, 4);
+draw();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
 </script>
 </body>
 </html>

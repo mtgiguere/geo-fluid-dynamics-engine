@@ -46,6 +46,7 @@ body {
 #demo-link,
 #forecast-link,
 #blueprint-link,
+#waves-link,
 #mexico-link {
   font: inherit;
   font-size: 13px;
@@ -61,6 +62,7 @@ body {
 #demo-link:hover,
 #forecast-link:hover,
 #blueprint-link:hover,
+#waves-link:hover,
 #mexico-link:hover {
   background: #d8932c;
 }
@@ -71,6 +73,15 @@ body {
   color: #333;
   border-top: 1px solid #eee;
   padding-top: 6px;
+}
+
+#pitch {
+  flex-basis: 100%;
+}
+
+#pitch p {
+  font-size: 14px;
+  color: #333;
 }
 
 #bar h1 {
@@ -183,4 +194,38 @@ body {
 
 .mapboxgl-popup-content small {
   color: #777;
+}
+
+/* On a phone the panel must leave room for the map: drop the fine print. */
+@media (max-width: 600px) {
+  #bar {
+    gap: 6px 10px;
+    padding: 8px 12px;
+  }
+
+  #controls {
+    gap: 6px;
+  }
+
+  #scope {
+    width: 120px;
+  }
+
+  #metric {
+    width: 170px;
+  }
+
+  #year {
+    width: 130px;
+  }
+
+  #controls a {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+  #status,
+  #legend .caption {
+    display: none;
+  }
 }

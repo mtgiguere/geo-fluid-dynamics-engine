@@ -8,6 +8,8 @@ Live: https://mtgiguere.github.io/geo-fluid-dynamics-engine/
 
 - **Status and results:** `README.md` ("Where it stands").
 - **What has been learned, losses included:** `docs/FINDINGS.md`.
+- **How we got here (the story, wrong turns included):** `docs/ENGINEERING_JOURNAL.md`.
+  Add an entry when something changes direction.
 - **Research questions asked and answered, dated:** `docs/RESEARCH_LOG.md`.
 - **Research design and the 2026 protocol:** `docs/MEASUREMENT_DESIGN.md`.
 - **Dated plan to MPSA (April 1-4, 2027):** `docs/TODO_2027.md`.
@@ -42,6 +44,8 @@ registered. Prescriptive layer: `targeting`.
 12. A handed-over PR is final; further work goes to a new branch.
 13. Never pipe `pytest` through `tail` (or any filter) in a gate chain: the
     pipe's exit code hides a failure. Run pytest as its own step.
+14. A public sentence is a claim: it has a source and is re-read when that
+    source changes (contract Section 7).
 
 Notebooks (`notebooks/`) are TDD-exempt EDA but must lean on the tested library.
 
