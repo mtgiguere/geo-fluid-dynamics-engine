@@ -1,6 +1,7 @@
 # Bring Your Own State (and Your Own Issue)
 
-*A plain-language guide to what it actually takes. No computer skills assumed.*
+*A plain-language guide to what it actually takes. No computer skills assumed.
+Outside the United States? See [`BRING_YOUR_OWN_COUNTRY.md`](BRING_YOUR_OWN_COUNTRY.md).*
 
 You've seen the Missouri demo: a map that finds the counties where people
 vote differently on an **issue** than their **party label** predicts — the

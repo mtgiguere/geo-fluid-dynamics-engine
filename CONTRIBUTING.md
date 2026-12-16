@@ -65,6 +65,8 @@ hollow tests.
 ## Where to start
 
 - `docs/BRING_YOUR_OWN_STATE.md` — the lay guide to what a new state needs.
+- `docs/BRING_YOUR_OWN_COUNTRY.md` — what Mexico took, as a guide for the next
+  country.
 - `docs/ADD_A_STATE.md` — the programmer's companion: schema, loader
   pattern, acceptance, catalog entry.
 - `docs/DATA_SOURCES.md` — where every raw file comes from.

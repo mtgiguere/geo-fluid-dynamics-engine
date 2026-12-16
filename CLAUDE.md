@@ -111,4 +111,5 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   logic (`calc.js`, `waves.js`)
 - `tests/unit/`: one test file per module
 - `docs/`: also `RELATED_WORK.md`, `FAQ.md`, `RUNBOOK_2026.md`, `BRING_YOUR_OWN_STATE.md`,
+  `BRING_YOUR_OWN_COUNTRY.md`,
   `ADD_A_STATE.md`, `DATA_SOURCES.md`, `DEMO.md`
