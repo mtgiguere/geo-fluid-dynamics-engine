@@ -23,6 +23,7 @@ from geofluid.spatial.timing import (
     at_risk_table,
     fit_hazard,
     fit_neighbour_hazard,
+    photograph_takeoffs,
     takeoff_quarters,
 )
 
@@ -393,3 +394,38 @@ def test_at_risk_table_can_split_neighbours_into_the_last_and_next_few_periods()
     assert table["event"].tolist() == [1, 0, 1, 0, 0]
     assert table["past_window_share"].tolist() == [0.0, 0.0, 0.5, 0.0, 0.0]
     assert table["next_window_share"].tolist() == [1.0, 0.5, 0.5, 1.0, 0.0]
+
+
+def test_a_photograph_dates_a_takeoff_to_the_first_picture_that_shows_it() -> None:
+    """The clock test. An election is a photograph: it shows who has moved by
+    that day, never when they moved. To learn what a four-year camera does to a
+    wave we KNOW is there, each take-off is re-dated to the first photograph
+    that shows it.
+
+    Pictures in October 2004, 2008 and 2012:
+      A takes off 2005-01 -> first visible in 2008
+      B takes off 2008-07 -> 2008 too, so A and B now look simultaneous,
+                            although A went three and a half years earlier
+      C takes off 2008-10, the day of the picture -> in it: 2008
+      D takes off 2009-01, one quarter after C    -> 2012
+      E takes off 2013-01, after the last picture -> never seen, left out"""
+    takeoffs = _takeoffs(
+        {
+            "A": "2005-01-01",
+            "B": "2008-07-01",
+            "C": "2008-10-01",
+            "D": "2009-01-01",
+            "E": "2013-01-01",
+        }
+    )
+    pictures = pd.DatetimeIndex(["2004-10-01", "2008-10-01", "2012-10-01"])
+
+    seen = photograph_takeoffs(takeoffs, pictures)
+
+    assert list(seen.columns) == TAKEOFF_COLUMNS
+    assert dict(zip(seen["fips"], seen["takeoff"].dt.year, strict=True)) == {
+        "A": 2008,
+        "B": 2008,
+        "C": 2008,
+        "D": 2012,
+    }

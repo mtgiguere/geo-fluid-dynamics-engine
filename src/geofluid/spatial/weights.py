@@ -78,6 +78,32 @@ def attribute_knn_adjacency(features: pd.DataFrame, k: int) -> dict[str, frozens
     return {fips[i]: frozenset(fips[j] for j in nearest[i]) for i in range(len(fips))}
 
 
+def flow_adjacency(flows: pd.DataFrame, k: int) -> dict[str, frozenset[str]]:
+    """A neighbour map made of people instead of borders: each county's k
+    strongest ties in a county-to-county flow table.
+
+    `flows` is `geofluid.ingest.county_flows` output (commuting or household
+    moves). The strength of a tie is the flow in both directions added up: an
+    idea can come home with a commuter as well as arrive with one. Returns the
+    same shape as `county_adjacency`, so any model that runs on borders runs on
+    this road unchanged.
+
+    Like `attribute_knn_adjacency`, the map is not symmetric: a suburb's
+    strongest tie is its city, while the city's strongest ties are its largest
+    suburbs. A county with fewer than k ties keeps the ones it has.
+    """
+    reverse = flows.rename(columns={"from_fips": "to_fips", "to_fips": "from_fips"})
+    both_ways = pd.concat([flows, reverse])
+    ties = both_ways.groupby(["from_fips", "to_fips"])["flow"].sum().reset_index()
+    # Equal ties are ordered by fips, so the same file always gives the same map.
+    ties = ties.sort_values(["from_fips", "flow", "to_fips"], ascending=[True, False, True])
+    strongest = ties.groupby("from_fips").head(k)
+    return {
+        str(fips): frozenset(partners)
+        for fips, partners in strongest.groupby("from_fips")["to_fips"]
+    }
+
+
 def spatial_weights(
     adjacency: dict[str, frozenset[str]],
 ) -> tuple[npt.NDArray[np.float64], list[str]]:

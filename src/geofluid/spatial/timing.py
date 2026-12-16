@@ -41,6 +41,23 @@ def takeoff_quarters(panel: pd.DataFrame, share: float, min_installs: int) -> pd
     return takeoffs.loc[:, TAKEOFF_COLUMNS]
 
 
+def photograph_takeoffs(takeoffs: pd.DataFrame, pictures: pd.DatetimeIndex) -> pd.DataFrame:
+    """The same take-offs as a slow camera records them: each one re-dated to
+    the first of `pictures` (in date order) that shows it.
+
+    An election is such a camera. It shows who has moved by that day, not when.
+    Run on an idea whose true dates are known, this measures what the camera
+    hides: pass the result to `at_risk_table` in place of the true dates and
+    compare the two answers. Take-offs after the last picture are never seen
+    and are left out.
+    """
+    first_to_show = pictures.searchsorted(takeoffs["takeoff"], side="left")
+    seen = first_to_show < len(pictures)
+    return pd.DataFrame(
+        {"fips": takeoffs.loc[seen, "fips"], "takeoff": pictures[first_to_show[seen]]}
+    )
+
+
 AT_RISK_COLUMNS = ["fips", "period", "event", "neighbour_share"]
 WINDOW_COLUMNS = ["past_window_share", "next_window_share"]
 
