@@ -23,6 +23,7 @@ import pandas as pd
 
 from geofluid.map.svg import lerp_hex, project_rings
 from geofluid.report import (
+    abortion_repeat,
     county_grade,
     graded_calls,
     latest_prediction_file,
@@ -165,6 +166,25 @@ def _fill(share: float) -> str:
     return lerp_hex(NEUTRAL, EMBER_DEEP, min(1.0, (share - 0.5) / 0.3))
 
 
+def _result_row(short: str, tracked: str, row: pd.Series) -> str:
+    """One graded call, read from the side that WON: "NO, 49.0, correct" makes a
+    reader stop and work out that the other side won."""
+    call, low, high, landed = (
+        float(row[c]) for c in ("level_central", "level_low", "level_high", "landed")
+    )
+    winner = tracked
+    if landed < 0.5:
+        winner = {"YES": "NO", "NO": "YES"}[tracked]
+        call, low, high, landed = 1 - call, 1 - high, 1 - low, 1 - landed
+    return (
+        f"<tr><td>{short}</td><td><b>{winner}</b></td><td>{call * 100:.0f}</td>"
+        f"<td><b>{landed * 100:.1f}</b></td>"
+        f"<td>{'&#10003; Correct' if row['winner_correct'] else 'Missed'}</td>"
+        f"<td>{low * 100:.1f} to {high * 100:.1f}</td>"
+        f"<td>{'Inside' if row['in_range'] else 'Outside'}</td></tr>"
+    )
+
+
 def main() -> None:
     pred_path, status = latest_prediction_file(PRED, "mo_2026-11-03")
     date = pred_path.stem.split("_")[-1]
@@ -181,14 +201,12 @@ def main() -> None:
         pd.concat([mo_votes, other_votes]),
     )
     county = county_grade(preds, mo_votes)
+    receipts = pd.read_csv(
+        latest_prediction_file(PRED, "county_receipts_mo")[0], dtype={"fips": str}
+    )
+    n_leaders, n_repeated = abortion_repeat(preds, receipts, mo_votes)
     result_rows = "\n".join(
-        f"<tr><td>{meta['short']}</td><td>{meta['tracked']}</td>"
-        f"<td>{graded.loc[mid, 'level_central'] * 100:.0f}</td>"
-        f"<td>{graded.loc[mid, 'level_low'] * 100:.1f} to "
-        f"{graded.loc[mid, 'level_high'] * 100:.1f}</td>"
-        f"<td><b>{graded.loc[mid, 'landed'] * 100:.1f}</b></td>"
-        f"<td>{'Correct' if graded.loc[mid, 'winner_correct'] else 'Missed'}</td>"
-        f"<td>{'Inside' if graded.loc[mid, 'in_range'] else 'Outside'}</td></tr>"
+        _result_row(meta["short"], meta["tracked"], graded.loc[mid])
         for mid, meta in {**MEASURES, **STATEWIDE_ONLY}.items()
     )
 
@@ -226,8 +244,10 @@ def main() -> None:
             for r in plan[plan["bucket"] == "persuade"].nlargest(12, "votes_per_point").itertuples()
         ],
         "turnout": [
-            [r.county, round(float(r.votes_per_point), 1)]
-            for r in plan[plan["bucket"] == "turnout"]
+            # Turnout money follows the supporters at risk of staying home; a
+            # county with none at risk gets none.
+            [r.county, round(float(r.votes_at_risk_midterm), 1)]
+            for r in plan[(plan["bucket"] == "turnout") & (plan["votes_at_risk_midterm"] > 0)]
             .nlargest(6, "votes_at_risk_midterm")
             .itertuples()
         ],
@@ -353,6 +373,9 @@ def main() -> None:
     html = _TEMPLATE.format(
         result_rows=result_rows,
         n_calls=len(graded),
+        n_leaders=n_leaders,
+        n_repeated=n_repeated,
+        n_predictions=len(preds),
         n_correct=int(graded["winner_correct"].sum()),
         n_in_range=int(graded["in_range"].sum()),
         skill_all=county.skill_overall * 100,
@@ -440,11 +463,21 @@ _TEMPLATE = r"""<!doctype html>
   p {{ max-width:66ch; }}
   .col2 {{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }}
   @media (max-width:760px) {{ .col2 {{ grid-template-columns:1fr; gap:24px; }} }}
+  section.wrap {{ padding:60px 28px; }}  /* .wrap alone would zero the vertical padding */
   details {{ margin:14px 0 0; padding:14px 18px; background:#E9EBE4; border-radius:6px;
     max-width:66ch; }}
   details summary {{ cursor:pointer; font:600 13px var(--mono); color:var(--ink);
     letter-spacing:.04em; }}
-  details p {{ font-size:14.5px; margin:.6em 0 0; }}
+  details > p {{ font-size:14.5px; margin:.6em 0 0; }}
+  details.original {{ max-width:none; margin:0; padding:0; background:none; border-radius:0; }}
+  details.original > summary {{ max-width:1080px; margin:0 auto; padding:26px 28px;
+    font:700 20px var(--sans); color:var(--ember-deep); }}
+  .proofs {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
+    margin:26px 0 8px; }}
+  .proofs div {{ background:#fff; border:1px solid var(--line); border-left:4px solid var(--ember);
+    border-radius:6px; padding:18px 20px; }}
+  .proofs b {{ display:block; font:800 34px/1 var(--mono); color:var(--ember-deep);
+    margin-bottom:8px; }}
   code {{ font:500 13px var(--mono); }}
   table.plan {{ width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 6px; }}
   table.plan th {{ text-align:left; font:600 11px var(--mono); letter-spacing:.08em;
@@ -530,10 +563,11 @@ _TEMPLATE = r"""<!doctype html>
   <a class="backlink" href="./">&larr; Back to the live map</a>
   <div class="eyebrow">Geo-Fluid Dynamics Engine · The November Receipt</div>
   <h1>We wrote down Missouri's results<br><span class="amber">before Missouri voted.</span></h1>
-  <p class="lede">Seven ballot questions on November 3, 2026. Three weeks before the vote we put
-  our calls on the public record, with a prediction for every one of Missouri's 116 counties and
-  cities. <b>We called {n_correct} of {n_calls} winners correctly.</b> Here is the grade, what it
-  means for a campaign, and the original forecast exactly as we registered it.</p>
+  <p class="lede">Seven ballot questions. Three weeks before the vote we put every call on the
+  public record, down to all 116 of Missouri's counties and cities.
+  <b style="color:#fff">We called {n_correct} of {n_calls} winners correctly.</b> Here is the
+  grade, what your group can do with it, and the original forecast as we published it before the
+  vote.</p>
   <div class="status">{status_line}</div>
 </div></header>
 
@@ -542,25 +576,34 @@ _TEMPLATE = r"""<!doctype html>
   <h2>{n_correct} of {n_calls} winners called correctly.</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Results table">
   <table class="plan result">
-    <thead><tr><th>Measure</th><th>Side</th><th>We said</th><th>Our range</th><th>Result</th>
-      <th>Winner</th><th>Range</th></tr></thead>
+    <thead><tr><th>Measure</th><th>Winner</th><th>We said</th><th>Result</th>
+      <th>Our call</th><th>Our range</th><th>In range?</th></tr></thead>
     <tbody>
       {result_rows}
     </tbody>
   </table>
   </div>
-  <p class="fine">Votes out of every 100 for the side we tracked. Missouri and Massachusetts are
+  <p class="fine">Votes out of every 100 for the side that won. Missouri and Massachusetts are
   certified; Nevada is the state's final count.</p>
+  <div class="proofs">
+    <div><b>{skill_abortion:.0f}%</b>closer than party alone, county by county, on abortion. Across
+      all {n_predictions} county predictions: {skill_all:.1f}% closer, the test we set before the
+      vote.</div>
+    <div><b>{n_repeated} of {n_leaders}</b>red counties that ran furthest ahead of their party on
+      abortion in 2024 were ahead again in 2026. Luck alone would give about half.</div>
+    <div><b>10 of 10</b>sealed campaign plans opened after the count and matched their
+      pre-election fingerprints, byte for byte.</div>
+  </div>
   <div class="col2" style="margin-top:28px">
     <div>
-      <h3>Our county map beat the party map</h3>
-      <p>Across all five Missouri measures, our county misses were <b>{skill_all:.1f}% smaller</b>
-      than a forecast built on party alone. That was the test we registered before the vote, and
-      it passed. On abortion, our misses were <b>{skill_abortion:.0f}% smaller</b>.</p>
-      <h3>What a campaign can do with it</h3>
-      <p>Start with the counties. On an issue people vote as part of who they are, the map shows
-      where your ground is. On a measure voters have heard little about, spend less time on which
-      county and more on making sure voters know what the measure does.</p>
+      <h3>What your group can do with it</h3>
+      <p><b>Find your ground.</b> On an issue people hold close, the map shows which counties are
+      already with you and which are close enough to win over.</p>
+      <p><b>Spend where it counts.</b> Every county comes priced in votes, so you can see what
+      moving one voter in 100 is worth before you send anyone.</p>
+      <p><b>Know when to explain instead.</b> When voters have heard little about a measure, put
+      your effort into telling them what it does.</p>
+      <p><a href="demo.html">See it work for one volunteer, one weekend &rarr;</a></p>
     </div>
     <div>
       <h3>What we're improving next</h3>
@@ -568,13 +611,36 @@ _TEMPLATE = r"""<!doctype html>
       our range, and {ranges_held:.0f}% of county results did; the target for counties was
       90%.</p>
       <p><b>More from the neighbors.</b> Our misses on abortion cluster on the map, so neighboring
-      counties carry information the model does not use yet.</p>
+      counties carry information the next version will use.</p>
+      <p><b>Sharper persuasion picks.</b> The October plans compared each county with the state
+      average. Comparing it with its own party is the stronger guide, and the next plans will.</p>
       <p><a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/FINDINGS.md#7-the-november-receipt-graded-in-public">Read
       the full grading &rarr;</a></p>
     </div>
   </div>
-  <p class="thesis" style="margin-top:28px">Everything below is the forecast as we published it
-  before the vote. Only the result line on each card is new.</p>
+  <div class="calc" id="calc">
+    <div class="eyebrow" style="color:var(--ember)">Try it: your budget, county by county</div>
+    <p style="color:#B7C4CE">The October plan for keeping abortion rights in Missouri. Put in your
+    numbers and see where the money goes.</p>
+    <div class="calcrow">
+      <label>Budget <input id="budget" type="number" value="250000" min="0" step="5000"> $</label>
+      <label>Your cost per vote <input id="cpv" type="number" value="40" min="1" step="1"> $</label>
+    </div>
+    <div id="calcout"></div>
+    <p class="fine">Cost per vote is your own figure: what a persuaded or turned-out vote has cost
+    your group. Persuasion money follows what one point is worth in each county. Turnout money
+    follows the supporters who tend to skip midterms.</p>
+  </div>
+</section>
+
+<details class="original" id="original">
+<summary>Read the original forecast: every call, the county map, and the full plan</summary>
+<section class="wrap">
+  <p class="thesis">This is the forecast as we published it before the vote.</p>
+  <p>New since then: the result line on each card, one corrected column label (marked below), and
+  the budget calculator, which moved to the top of the page. One more thing has changed: we went
+  on to catch ideas moving from neighbor to neighbor.
+  <a href="waves.html">Watch one travel &rarr;</a></p>
 </section>
 
 <section class="wrap">
@@ -685,12 +751,13 @@ _TEMPLATE = r"""<!doctype html>
       <b>{n_persuade} counties</b> qualify.</p>
       <table class="plan">
         <thead><tr><th>County</th><th>Votes per point</th><th>Record says</th>
-          <th>Lean beyond party</th></tr></thead>
+          <th>Votes ahead of state</th></tr></thead>
         <tbody>{plan_rows}</tbody>
       </table>
       <p class="fine">"Record says" is the share for NO the county's own history implies at our
-      statewide middle; "lean beyond party" is the votes the county already leans this way
-      beyond what its presidential vote predicts.</p>
+      statewide middle; "votes ahead of state" is how far that puts the county above or below
+      the state average, in votes. (Label corrected 2026-12-16; it first read "lean beyond party".
+      The numbers are unchanged.)</p>
     </div>
     <div>
       <h3>2. Where showing up is the whole job</h3>
@@ -709,18 +776,6 @@ _TEMPLATE = r"""<!doctype html>
       record, is nearly all persuasion: it holds almost no counties where its own voters stay
       home. Same data, mirror plans.</p>
     </div>
-  </div>
-  <div class="calc" id="calc">
-    <div class="eyebrow" style="color:var(--ember)">Try it: a budget, in votes and dollars</div>
-    <div class="calcrow">
-      <label>Budget <input id="budget" type="number" value="250000" min="0" step="5000"> $</label>
-      <label>Your cost per vote <input id="cpv" type="number" value="40" min="1" step="1"> $</label>
-    </div>
-    <div id="calcout"></div>
-    <p class="fine">The cost per vote is yours, not ours: what your organization has found a
-    persuaded or turned-out vote costs. We price the ground; you know your own plow. The split
-    applies the shares above; within each bucket, dollars follow what a point buys in each
-    county (votes per point), with the turnout list ranked by votes at risk.</p>
   </div>
   <p class="thesis" style="margin-top:28px">Not “campaign somewhere.” Not “start a domino.”
   Where, what kind, and how much, with the receipt for each.</p>
@@ -807,7 +862,7 @@ _TEMPLATE = r"""<!doctype html>
 </div></section>
 
 <section class="wrap">
-  <div class="act"><span class="n">6</span>How we said we'd grade ourselves</div>
+  <div class="act"><span class="n">6</span>How we'll grade ourselves</div>
   <h2>The yardstick was chosen before the data exists.</h2>
   <div class="col2">
     <div>
@@ -857,13 +912,17 @@ _TEMPLATE = r"""<!doctype html>
   </div>
 </section>
 
+</details>
+
 <footer><div class="wrap">
   Every number here is computed by <b>tested code</b> from certified public records: six
   Missouri canvasses, the Election Night Results portal, and county presidential returns. The
   prediction files, the methods notebook, the backtest and the sealed manifest are in the public
   repository, and the raw inputs are fingerprinted alongside them.
   <p style="margin-top:22px"><a class="backlink" href="./">&larr; Back to the live map</a>
-  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a></p>
+  &nbsp;·&nbsp; <a class="backlink" href="demo.html">The art of the possible &rarr;</a>
+  &nbsp;·&nbsp; <a class="backlink" href="waves.html">Watch an idea travel &rarr;</a>
+  &nbsp;·&nbsp; <a class="backlink" href="blueprint.html">The blueprint &rarr;</a></p>
 </div></footer>
 
 <script type="module">

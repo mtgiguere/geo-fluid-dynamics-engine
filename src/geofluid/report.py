@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from geofluid.dissonance import issue_resistance, repeat_leaders
 from geofluid.scoring import bracket_odds, relevel, score_counties, score_summary
 
 
@@ -151,4 +152,27 @@ def county_grade(registered: pd.DataFrame, results: pd.DataFrame) -> CountyGrade
         skill=pd.Series(skill),
         skill_overall=float(overall["skill_vs_baseline"]),
         ranges_held=float(overall["coverage_90"]),
+    )
+
+
+def abortion_repeat(
+    registered: pd.DataFrame, receipts: pd.DataFrame, results: pd.DataFrame
+) -> tuple[int, int]:
+    """Missouri's red counties furthest ahead of their party on abortion in
+    2024, and how many were ahead again in November 2026.
+
+    Each year's gap is the county's abortion-rights share against counties
+    with the same 2024 presidential vote, fitted over all 116 jurisdictions;
+    only then are the red counties (under 35% Democratic) picked out, so
+    "ahead" always means ahead of the whole state's pattern. In 2026 the
+    abortion-rights side was NO. Returns (leaders, repeated).
+    """
+    a3 = "mo_20261103_amendment_3"
+    dem = registered[registered["measure_id"] == a3].set_index("fips")["dem_two_party_2024"]
+    v24 = receipts[receipts["measure"] == "abortion_2024"].set_index("fips")["county_share"]
+    v26 = results[results["measure_id"] == a3].set_index("fips")
+    share_26 = v26["no_votes"] / (v26["yes_votes"] + v26["no_votes"])
+    red = dem.index[dem < 0.35]
+    return repeat_leaders(
+        issue_resistance(v24, dem).reindex(red), issue_resistance(share_26, dem).reindex(red)
     )

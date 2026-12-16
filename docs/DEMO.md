@@ -5,10 +5,8 @@ what to click, what it shows, what to say, and why it matters. Written for a
 live demo (e.g. an interview), but it doubles as the "how to read this" guide.
 
 **The one-sentence pitch:**
-> We got curious whether the same public election data behind a map could answer
-> a question the map can't: where should an organizer actually *go*? This is the
-> result — it turns the data into a plain-English plan: which counties to campaign
-> in, in what order, and which to skip.
+> You have one free weekend and you want to help. This turns free public election
+> data into a plan: where to go, in what order, and why.
 
 **The arc to keep in your head** (this is the whole story — each stage is a
 question we wanted the data to answer, building on the one before):
@@ -17,7 +15,7 @@ question we wanted the data to answer, building on the one before):
 |-------|-------------------------|
 | **Descriptive** | *What happened?* |
 | **Diagnostic** | *Where is something surprising?* |
-| **Predictive** | *Is that surprise a reliable signal?* |
+| **Predictive** | *Will it happen again?* |
 | **Prescriptive** | *So what do I do about it?* |
 
 The demo walks top to bottom and lands on the last row.
@@ -47,18 +45,16 @@ page** — it stands alone.
 
 Open the live map. While it paints:
 
-> "This is deployed, live, and interactive — every U.S. county, real election
-> data back to 1868. Let me start with the map view, then show you the question
+> "This is deployed, live, and interactive — every U.S. county, real presidential
+> election since 2000. Let me start with the map view, then show you the question
 > we wanted to chase from there."
 
 - **Metric dropdown → "Two-party result"** (the default). Colored map.
 - **Click any county** → a popup with its result and demographics.
 - **Metric dropdown → "Swing since last election"**, then hit **▶ Play** for a
-  second or two — the decades animate.
+  second or two — the elections animate.
 
-> "That's the map view — accurate, and genuinely useful. But if your job is to
-> *decide where to go*, it leaves you to work that out yourself. That's the part
-> we got curious about."
+> "That's the map. Now let's turn it into a decision."
 
 ### 1 · The diagnostic view (≈45 sec) — the surprise
 
@@ -69,8 +65,8 @@ Open the live map. While it paints:
 > and shocks everyone. This layer isn't the result; it's the **gap** between how
 > each county voted on the question and how its *party* vote predicted it would.
 > Blue = voted more pro-choice than its partisanship predicts. We call those
-> **False Bastions** — red on the surface, more movable than they look. A
-> statement about places, not about any one voter."
+> **False Bastions** — red on the party map, and a different story on the
+> question in front of them."
 
 That's the diagnostic. Now the turn.
 
@@ -83,51 +79,41 @@ Click the **🧭 "The art of the possible"** button. The demo page opens. Scroll
 its three acts — you've just previewed Acts 1–2 on the live map, so move quickly
 to **Act 3**, where the payoff is.
 
-**Act 3 — "You live in Kansas City. Here's your Saturday."**
+**Act 3 — "You live in Kansas City, Kansas. Here's your weekend."**
 
-This is the screen to linger on. Point at the **map + the ranked list side by
-side**:
+This is the screen to linger on. Point at the **map and the list side by side**:
 
-- **The map:** amber counties = go here (persuadable), slate = your base, grey =
-  skip. The pulsing dot is "you" (Kansas City).
-- **The list = marching orders.** Read a couple aloud:
-  - *"Miami County — **37 miles** away — voted 53% to protect rights in a
-    county only 30% Democratic, **4 points ahead** of counties with the same
-    politics. That's your easy first stop."*
-  - *"Osage County — **10 points ahead of its peers**, the strongest persuadable
-    county in range."*
-- **Hover a row or a county** — they're **linked**: the county lights up on the
-  map and everything else dims. *"Hover any stop and it shows you where to
-  drive."*
-- **Point at the "Skip your base" line:** *"Johnson, Douglas, Shawnee — already
-  with you. The tool tells you NOT to waste a Saturday there. Knowing where not
-  to go is half the value."*
+- **The map:** teal = in play (persuade), amber = strong No (turn them out), grey =
+  save for later. The numbers are the stops; the pulsing dot is you.
+- **The list.** Read two aloud:
+  - *"Miami County, 37 miles. 30% voted Democratic for president. 53% voted No.
+    Move one voter in a hundred and you gain 120 votes."*
+  - *"Osage County. 27% Democratic, 56% No. Party alone would tell you to drive
+    right past it."*
+- **Hover a stop** and it lights up on the map.
+- **Point at "Only have the morning?":** *"Johnson County is 14 miles away and cast
+  254,713 votes. They're with you. Go turn them out."*
 
-> "So instead of a map I have to interpret, I have a route: start in Miami
-> County, then Franklin and Osage to the south-west. Ranked by how far a county
-> runs ahead of its peers, ordered by drive time, with the reason in plain
-> English."
+> "Four stops, biggest payoff first, with the reason for each. Pick two and make a
+> day of it."
 
-**Then the proof it's predictive** (scroll to the Act 2 callout if you skipped
-it, or just say it):
+**Then the proof** (the Act 2 box):
 
-> "Fair question: is this just an abortion map? No. In Ohio, the same 88 counties
-> voted on *two* different things the same day — abortion and cannabis. The
-> counties that broke from their party on one broke on the other too —
-> correlation **0.62**, with partisanship held constant. **Persuadability is a
-> stable trait of a place.** That's what makes this a prediction, not a
-> coincidence."
+> "Will it hold? We took the 27 Missouri red counties furthest ahead of their party
+> on abortion in 2024 and checked them when it was on the ballot again this
+> November. **25 of 27 were ahead again.**"
 
-### 3 · The honest close (≈45 sec) — the reason to hire you
+### 3 · The close (≈45 sec)
 
-> "I want to be straight about what this is: it's **stage one**. One issue, one
-> state, fixed thresholds. What I've proven is the *pipeline* — descriptive to
-> diagnostic to predictive to a prescriptive recommendation a volunteer can act
-> on — and that the signal underneath it is real and generalizes.
+> "And we put our own name on it. Three weeks before the November vote we published
+> our calls: seven ballot questions in three states. **Seven of seven winners
+> correct**, with every prediction locked in public before a vote was counted.
 >
-> What's next is the fun part: more issues and states, a persuadability score
-> that travels, drive-time routing, and turning this into a live mode inside the
-> map. That's the work I'd love to do with you."
+> The next step is yours. Run the plan in half your places, and you'll be the first
+> group to know, county by county, what its effort bought."
+
+If there's time, open **🌊 Watch an idea travel**, pick rooftop solar, zoom to New
+York and press play.
 
 ---
 
@@ -137,60 +123,52 @@ it, or just say it):
 side won ~59% — our panel matches the certified Secretary-of-State canvass to
 the vote. Home county: **Wyandotte (Kansas City, KS)**.
 
-The ranked itinerary the page shows (the eight nearest target counties, ordered
-by how far each ran ahead of counties with the same partisan lean — the
-partisanship-controlled residual, not the raw gap; updated 2026-10-15 after an
-outside review found the raw gap called 81 of 104 counties persuadable):
+The plan the page shows is the November receipt's own rule: counties within 8
+points of even are in play, ranked by what one point is worth in votes; above that
+the job is turnout. Within 75 straight-line miles:
 
-| Stop | County | Drive | Ahead of its peers |
-|-----:|--------|------:|-------------------:|
-| 1 | Osage | 61 mi | **+10 pts** |
-| 2 | Franklin | 47 mi | +7 pts |
-| 3 | Coffey | 80 mi | +7 pts |
-| 4 | Chase | 114 mi | +6 pts |
-| 5 | Morris | 106 mi | +6 pts |
-| 6 | Jackson | 61 mi | +5 pts |
-| 7 | **Miami** | **37 mi** | +4 pts |
-| 8 | Allen | 89 mi | +4 pts |
+| Stop | County | Miles | Voted No | Democratic for president | One point is worth | Ahead of its peers |
+|-----:|--------|------:|---------:|-------------------------:|-------------------:|-------------------:|
+| 1 | **Miami** | 37 | 53% | 30% | **120 votes** | +4 |
+| 2 | Franklin | 47 | 56% | 30% | 89 | +7 |
+| 3 | Jefferson | 35 | 55% | 34% | 67 | +4 |
+| 4 | Osage | 61 | 56% | 27% | 55 | +10 |
 
-**Skip (your base):** Johnson (69% pro-choice), Douglas (82%), Shawnee (66%).
+**Also in play:** Atchison (41 mi), Jackson (61), Brown (67).
+**Turnout:** Leavenworth (59% No), Johnson (69%), Douglas (82%), Shawnee (66%).
 
-**Classification across Kansas:** 22 persuadable targets · 4 base · 78 hard
-ground (of 104 counties ranked; your home county is excluded). The cutoff is
-four points ahead of peers (about 0.8 standard deviations of the residual).
+**Across Kansas:** 43 in play · 8 for turnout · 53 for later (104 ranked; home is
+left out). 22 False Bastions, at least four points ahead of their peers.
 
-**The predictive proof:** Ohio Nov-2023, abortion (Issue 1) vs cannabis
-(Issue 2), same 88 counties, same ballot — partial correlation **r ≈ 0.62**
-(controlling for partisanship). Persuadability is a stable cross-issue trait.
+**The proof:** 25 of 27 (Missouri abortion votes, 2024 and 2026); 7 of 7 winners;
+county misses on abortion 23% smaller than party alone.
 
 ---
 
 ## Questions you should expect (and honest answers)
 
-For the wave questions ("how do you know it's the neighbours, and not Santa
+For the wave questions ("how do you know it's the neighbors, and not Santa
 Claus?", "isn't this just news?", "couldn't anyone run it?") the ready answers
 are in `docs/FAQ.md`.
 
 **"Isn't this just showing me Democratic-leaning counties?"**
-> No — the opposite. It deliberately sets your base aside. A target is a county
-> that voted *against* its partisanship — Republican by the numbers, but
-> persuadable on the issue. The whole point is finding voters your party map
-> would tell you to ignore.
+> No, the opposite. It sets your base aside. Every stop votes Republican for president
+> and voted No on the issue. A party map would tell you to skip it.
 
 **"Does this generalize beyond abortion?"**
-> That's the Ohio result — r ≈ 0.62 across two unrelated issues on the same
-> counties. The honest caveat: it's one state, and abortion and cannabis both
-> have a 'personal-liberty' flavor, so the next test is an *off-cluster* measure
-> (say, an economic one). But the first generalization test came back positive.
+> Yes, issue by issue. Missouri counties ahead on the minimum wage in 2018 tended to
+> be ahead again in 2024. So we use a county's record on the *same* issue: match the
+> issue to the issue, and the kind of election to the kind of election.
+
+**"If I follow the plan, how many votes do I gain?"**
+> You'd be the first to find out. We've shown the map is better than party alone.
+> Measuring what a campaign adds takes a campaign, and we've designed that test.
 
 **"What about predicting waves — where change spreads from?"**
-> We tested that and it mostly *didn't* hold: in presidential voting, change is
-> one national tide hitting everywhere at once, not a wave that ripples
-> county-to-county. We have the analysis. That negative result is *why* the tool
-> targets persuadable *places* instead of chasing phantom wavefronts — good
-> prediction starts with refusing to predict what you can't. (There's a promising
-> open idea: that change may diffuse through *similarity* networks — big metro to
-> big metro — rather than geographic adjacency. That's on the roadmap.)
+> Slow-building ideas do spread neighbor to neighbor: solar, baby names, state laws, a
+> new candidate's donors. News lands everywhere at once, and presidential swings move
+> like a flock. Knowing which one you have tells you what to do. Open the wave player
+> and show them solar in New York.
 
 **"How current / where's the data from?"**
 > Public records: county presidential returns (1868–2024), Census ACS
@@ -215,8 +193,8 @@ are in `docs/FAQ.md`.
 
 Open `…/demo.html`, scroll to **Act 3**, and say:
 
-> "Same public election data behind any map — but turned into a route. It hands
-> a Kansas City volunteer a weekend plan — drive to Miami County first, 37 miles,
-> a place that runs ahead of counties with the same politics; skip Johnson County,
-> they're already with you. Ranked, reasoned, and it's proven to generalize across issues.
-> That's the leap from *what happened* to *what to do* — and it's stage one."
+> "This hands a Kansas City volunteer a weekend plan. First stop, Miami County: 30%
+> Democratic for president, 53% on abortion rights. Four stops, each with its reason.
+> And the record holds: in Missouri, 25 of the 27 red counties furthest ahead of their
+> party did it again two years later. We called seven of seven winners in writing before the vote. That's the leap
+> from *what happened* to *what to do*."

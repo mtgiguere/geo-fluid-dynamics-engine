@@ -91,3 +91,9 @@ export function arrivalColor(frame, lo, hi) {
   const t = hi > lo ? (frame - lo) / (hi - lo) : 0;
   return t <= 0.5 ? lerp(EARLY, MID, t * 2) : lerp(MID, LATE, (t - 0.5) * 2);
 }
+
+// Where to start playing: a few frames before anything crosses the mark, so a
+// visitor sees the wave arrive instead of years of empty map.
+export function openingFrame(curve, lead) {
+  return Math.max(0, curve.findIndex((v) => v > 0) - lead);
+}

@@ -19,3 +19,4 @@ export const EARLY: string;
 export const MID: string;
 export const LATE: string;
 export function arrivalColor(frame: number, lo: number, hi: number): string;
+export function openingFrame(curve: number[], lead: number): number;

@@ -40,6 +40,8 @@ test("forecast: 115 Missouri counties are drawn and the measure switcher recolou
   // Adair is 0.489 on Amendment 3 and 0.347 on Amendment 8: switching
   // measure must change its colour, which proves the embedded data and the
   // page script are wired together.
+  // The map sits inside the folded original forecast.
+  await page.locator("#original > summary").click();
   const adair = page.locator('path.county[data-fips="29001"]');
   const before = await adair.getAttribute("fill");
   await page.locator("#measure").selectOption("mo_20261103_amendment_8");

@@ -4,14 +4,17 @@
 · [The blueprint](https://mtgiguere.github.io/geo-fluid-dynamics-engine/blueprint.html)
 · [The November receipt](https://mtgiguere.github.io/geo-fluid-dynamics-engine/forecast.html)
 · [The art of the possible](https://mtgiguere.github.io/geo-fluid-dynamics-engine/demo.html)
+· [Watch an idea travel](https://mtgiguere.github.io/geo-fluid-dynamics-engine/waves.html)
 
-Do ideas travel across the ground the way forests do? This is an open
-instrument for finding out, using the one human idea with free, certified,
-county-by-county measurements repeated for 150 years: the vote. It reads
-certified election returns and ballot-measure results, measures how a
-county's vote on an *issue* diverges from its *party* label, tests whether
-change moves neighbor to neighbor, and turns what survives testing into a
-plan a campaign can act on and a prediction that can be graded.
+Do ideas travel across the ground the way forests do? **Yes, the slow-building
+ones do.** Rooftop solar, baby names, state laws and a new candidate's donors
+all moved from neighbor to neighbor. This is an open instrument for seeing it
+happen and for putting it to work: it reads certified election results, finds
+the counties that run ahead of their party on an issue, turns them into a plan
+a campaign can act on, and makes predictions in writing that get graded.
+
+It took two failed tests and a better question to get here. That story is in
+the [engineering journal](docs/ENGINEERING_JOURNAL.md).
 
 ## Where it stands (December 2026)
 
@@ -23,8 +26,8 @@ counts (Missouri certified 2026-12-04):**
 - **County map: a real edge over party alone.** Across 580 county-measure
   rows our misses were 5.5% smaller than a partisanship-only forecast
   (95% interval 1.8% to 9.0%); on Amendment 3 (abortion), 23% smaller.
-- **The False Bastions held:** 25 of 27 red counties that ran ahead of
-  their party in 2024 stayed ahead in 2026, keeping about 79% of the gap.
+- **The False Bastions did it again:** of the 27 Missouri red counties furthest
+  ahead of their party on abortion in 2024, 25 were ahead again in 2026.
 - **What we're improving next:** our county ranges need more room (they held
   75% of results; the target was 90%), and three statewide results landed
   outside our range, with the winner still called correctly (Missouri
@@ -44,19 +47,22 @@ the [runbook](docs/RUNBOOK_2026.md).
 **What the research found** is in [`docs/FINDINGS.md`](docs/FINDINGS.md),
 in the order the argument built, including the ideas that failed their tests:
 
-- Two attempts to find where political change *starts* were falsified on
-  real data. Counties move together; there is no first domino.
+- Presidential elections move like a flock: two searches for counties that
+  lead the others found none.
+- Slow-building ideas travel neighbor to neighbor, and where one has been helps
+  call where it goes next (baby names: 57% of picks correct against 36% at
+  random). News lands everywhere at once.
 - Party is a label; disposition is the signal. Direct issue votes expose it.
 - "False Bastions": places whose issue vote runs ahead of their party, on the
   social axis (abortion) and the economic one (minimum wage, strongest in the
-  reddest states). Persuadability is a stable trait of a place (Ohio
-  r = 0.62 across issues; Missouri 0.52 across issues, 0.68 across years).
+  reddest states). A county's record repeats on the same issue (Missouri
+  minimum wage 2018 and 2024, r = 0.68).
 - Geography beats demographic similarity as the organizer of change
   (Moran's I 0.62 vs 0.28); education is the secondary edge.
 - Realignments flicker (the education cleavage lit in 2016–2020, faded 2024).
 - For predicting a new measure, partisanship alone is a strong baseline
-  (3.69 pp county error); the pooled ideal point lost to it (3.80); the
-  same-issue residual beat it (3.39) — only where the history truly rhymes.
+  (3.69 pp county error); the pooled ideal point lost to it (3.80). Where a past
+  measure on the same issue exists, adding it won: 3.39 against party's 3.76.
 - Deep time: the 1892 Populist vote predicted the 1932 New Deal break forty
   years later (r = +0.38), the same dormant-then-activated structure seen in
   modern European persistence studies.
@@ -67,15 +73,16 @@ scoped focus; a play-the-decades time-lapse). Public pages built from
 data by scripts: the blueprint (the whole arc with the notebooks' own
 figures), the November receipt (the registered predictions explained for
 volunteers and decision-makers, with a plan priced in votes and a budget
-calculator), the art of the possible (one volunteer's weekend itinerary
-from real Kansas data), and Mexico (the same gap measure, unchanged, on 2,475
+calculator), the art of the possible (one volunteer's weekend plan
+from real Kansas data), the wave player (press play and watch an idea travel),
+and Mexico (the same gap measure, unchanged, on 2,475
 municipalities).
 
-**Modules, by status.** Wave Predictor: measuring tools built, the "wave"
-reframed as a flock. Gravity Engine: influence hubs falsified; issue
-resistance found instead. Friction & Dissonance: live. Chaos & Anomaly
-Sensor: seed built (trend surprise). Phase Transition: not started; one
-order parameter registered. The original spec is
+**Modules, by status.** Wave Predictor: built; waves found in slow-building
+ideas. Gravity Engine: no influence hubs; became the county
+record on an issue. Friction & Dissonance: live. Chaos & Anomaly
+Sensor: seed built (trend surprise). Phase Transition: first
+gauge registered and graded. The original spec is
 `docs/geo-fluid-dynamics-engine.docx`; the forward research design is
 [`docs/MEASUREMENT_DESIGN.md`](docs/MEASUREMENT_DESIGN.md).
 
@@ -83,6 +90,7 @@ order parameter registered. The original spec is
 
 | If you want to… | Read |
 |---|---|
+| read how we got here, wrong turns included | [`docs/ENGINEERING_JOURNAL.md`](docs/ENGINEERING_JOURNAL.md) |
 | understand what was learned | [`docs/FINDINGS.md`](docs/FINDINGS.md) |
 | see the November predictions and how they were graded | [`data/predictions/README.md`](data/predictions/README.md), the receipt page |
 | run election night and the December scorecard | [`docs/RUNBOOK_2026.md`](docs/RUNBOOK_2026.md) |

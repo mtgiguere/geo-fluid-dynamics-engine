@@ -52,7 +52,7 @@ measure.
 ## 3. False Bastions: where disposition diverges from party
 
 A "False Bastion" is a place whose **issue vote runs ahead of its partisan lean**
-— red on the surface, persuadable underneath. We find them on two independent
+— red on the party map, ahead of it on the question. We find them on two independent
 axes:
 
 ### Social axis — abortion (Module 3, live on the map)
@@ -61,15 +61,19 @@ each ingested from its state's certified canvass and validated to the vote. Ever
 county in these red/purple states voted more pro-choice than its presidential
 Democratic share. *(Module 3; the live map's dissonance overlays.)*
 
-### Issue resistance is a stable *cross-issue* county trait
+### Counties ahead on one issue, the same day, tend to be ahead on a related one
 Ohio's Nov-2023 ballot carried **two** questions — abortion *and* cannabis — on
 the **same 88 counties, same day**. Controlling for partisanship (the rigorous
 `dissonance.issue_resistance` residual), a county's abortion resistance and its
-cannabis resistance correlate **r ≈ 0.62**. Persuadability is a real, stable
-trait of a *place*, not a one-issue fluke — the first county-level structure the
-project found that swing never could. *Caveat:* one state; the two issues share a
-"personal-liberty" flavor, so an off-cluster (e.g. economic) measure is the next
-test. *(Notebooks: `issue_resistance_starter`, `issue_generality_ohio`.)*
+cannabis resistance correlate **r ≈ 0.62**, the first county-level structure the
+project found that swing never could. **Corrected 2026-12-16:** this section first
+called that a stable trait of a place across issues. Missouri's larger record does
+not support it: across *different* general-election measures the median
+correlation is 0.09, and between primary and general electorates it averages 0.06.
+What does repeat is the *same* issue: minimum wage 2018 and 2024 (r = 0.68), and
+abortion 2024 and 2026 (25 of the 27 leading red counties ahead again, Finding 7).
+Running ahead describes how a county voted; whether a campaign can move it
+further is untested. *(Notebooks: `issue_resistance_starter`, `issue_generality_ohio`.)*
 
 ### Economic axis — minimum wage (agrees with Bartels and Gelman et al., against "What's the Matter with Kansas?")
 Across 10 verified statewide minimum-wage measures (2006–2020), every one passed
@@ -95,8 +99,7 @@ with this caveat attached (outside review, 2026-10-15).
 
 **Why this matters together:** disposition is multi-dimensional. A place can be
 socially one way and economically another; only direct issue votes expose that
-cross-pressure — and the cross-pressured places are exactly where minds are
-movable. That is what the prescriptive demo turns into a targeting recommendation.
+cross-pressure. The prescriptive demo turns those places into a starting list.
 
 ---
 
@@ -255,10 +258,17 @@ verdict moved between the election-night pass and the certified one.
   neighbours carry information the model does not use yet. Turnout
   composition was not the main source (r = -0.07 with the 2026/2018 turnout
   ratio).
-- **The playbook helps on some measures more than others.** It showed no edge
-  over unflagged counties on abortion, our best forecast: there a county's
-  position is its party, which is why the map was so good, and its extra
-  lean beyond party did not carry into 2026.
+- **The playbook should measure counties against their party, not the state.**
+  Its persuasion flag used each county's gap to the STATE average, and on
+  abortion the flagged counties showed no edge. Corrected 2026-12-16: this
+  bullet first said the "extra lean beyond party did not carry into 2026". It
+  did. With party held fixed, a county's same-issue record tracks how far it beat
+  the party forecast in 2026 (partial r = 0.57 on abortion, 0.59 on Amendment 6,
+  0.50 on Amendment 7; exploratory, not registered), in line with the 25 of 27
+  above. Much of the raw edge on Amendments 6 and 7 was the measures splitting
+  less by party than expected: all 83 counties flagged on Amendment 6 beat the
+  party forecast, and with party held fixed the flag is worth about 2.5 points
+  there, not 5.8.
 
 **What it suggests (hypotheses, not findings).**
 
@@ -389,8 +399,7 @@ The engine is a poor oracle and an excellent instrument. Its value is:
 
 1. **Localization** — turning a known national force (the education cleavage, the
    abortion backlash) into a specific local action at the unit a human acts on (a
-   county, a drive). *This is the prescriptive "art of the possible" demo — it
-   makes no predictive claim.*
+   county, a drive). *This is the prescriptive "art of the possible" demo.*
 2. **Anomaly-finding** — surfacing the *residual*, the places the simple
    partisan model gets wrong (the False Bastions), because that's where the
    leverage and the surprise are.
@@ -400,7 +409,7 @@ The engine is a poor oracle and an excellent instrument. Its value is:
 
 ## Open questions (see `BACKLOG.md`)
 
-- **Off-cluster generality — ANSWERED YES (2026-08-14):** across Missouri's
+- **Off-cluster generality — one pair says yes (2026-08-14), the wider record says mostly no (median r = 0.09 across measures, 2026-11-04):** across Missouri's
   eight-measure, 116-jurisdiction panel, the same-ballot 2024 abortion ×
   minimum-wage resistance correlation is **r = +0.52** — a social measure and
   an economic one, maximally off the personal-liberty cluster. The trait also

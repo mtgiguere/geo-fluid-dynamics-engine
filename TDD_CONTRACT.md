@@ -115,6 +115,15 @@ code path instead of a new config value.
   real deploy path and that the pages connect.
 - **Page-builder scripts** follow the same line: logic that computes a number
   a page publishes moves into the tested library; the script only assembles.
+- **A public sentence is a claim.** It has a source, and it is re-read when
+  that source changes. When a finding or a method changes, search the public
+  pages, README and demo script for every sentence that repeats it, in the same
+  pull request. Counts, cutoffs and featured examples are filled in from the
+  data, never typed. Before a page is published, and after any method change,
+  someone reads it cold: is it true, does it match the code, would a local
+  laugh? Fix a weak claim by replacing it with a stronger true one. Say only
+  what was measured: "voted ahead of its peers" is measured, "persuadable" is
+  not.
 - **Notebooks / EDA are TDD-exempt.** They call tested library functions; new
   analytical capability arrives as a tested library function first. A bug
   fixed inside a notebook needs a regression test only if the same hazard

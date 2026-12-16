@@ -15,7 +15,9 @@ Each county is scored on two axes and sorted into a plain-language bucket:
            don't spend persuasion effort here
   TARGET — red but overperformed on the issue (dissonance at/above the target
            line): the persuadable "False Bastion", your best ground
-  HARD   — red and voted close to its partisan lean: skip for now
+  MAJORITY — red and not ahead of its peers, but the issue already won there:
+           won ground, worth keeping warm, never "skip"
+  HARD   — red, voted close to its partisan lean, no majority: skip for now
 
 The engine is politics-agnostic, like the ingest loaders: it speaks only in
 progressive_share / dissonance and never hardcodes an issue or a side.
@@ -28,8 +30,8 @@ import pandas as pd
 
 from geofluid.dissonance import issue_resistance
 
-# Itinerary order: persuadable targets first, then your base, then hard ground.
-_CATEGORY_RANK = {"target": 0, "base": 1, "hard": 2}
+# Itinerary order: targets first, then won ground, then your base, then hard ground.
+_CATEGORY_RANK = {"target": 0, "majority": 1, "base": 2, "hard": 3}
 # Playbook order: persuade (the argument decides it), turnout (show up), hard.
 _PLAYBOOK_RANK = {"persuade": 0, "turnout": 1, "hard": 2}
 
@@ -83,11 +85,16 @@ def build_itinerary(
     is_base = out["partisan_share"] >= base_partisan_min
     is_target = ~is_base & (out["dissonance"] >= target_dissonance_min)
     out["category"] = "hard"
+    # A county that already voted past half your way is won ground, however
+    # ordinary that was for its partisanship. Calling it hard would tell a
+    # volunteer to skip a place they had already carried. Base and target,
+    # assigned next, take precedence.
+    out.loc[out["progressive_share"] > 0.5, "category"] = "majority"
     out.loc[is_base, "category"] = "base"
     out.loc[is_target, "category"] = "target"
 
     # An itinerary is ordered: targets first (best persuasion leverage at the top
-    # of the weekend), ranked by dissonance; base and hard follow. _CATEGORY_RANK
+    # of the weekend), ranked by dissonance; majority, base and hard follow. _CATEGORY_RANK
     # orders the buckets, dissonance breaks ties within.
     out["_rank"] = out["category"].map(_CATEGORY_RANK)
     return out.sort_values(
@@ -192,7 +199,7 @@ def build_playbook(
 
     # Price the county in votes, because a budget is spent in votes, not
     # shares: what one point of movement buys, the predicted margin, the
-    # votes the record says already lean this way beyond partisanship, and
+    # votes by which the record puts it above or below the STATE average, and
     # the supporters who skip midterms (a penalty below zero means this
     # side's crowd grows in midterms - nothing at risk).
     votes = expected_votes.reindex(record.index)

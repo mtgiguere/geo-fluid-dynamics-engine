@@ -114,3 +114,24 @@ def build_measure_overlay(
             "dissonance": None if pd.isna(row["dissonance"]) else row["dissonance"],
         }
     return overlay
+
+
+def repeat_leaders(
+    first_gap: "pd.Series[float]",
+    second_gap: "pd.Series[float]",
+) -> tuple[int, int]:
+    """Of the counties furthest ahead of their party once, how many led again?
+
+    Both inputs are fips-indexed gaps from two votes on the SAME issue, each
+    measured against counties with the same partisanship (issue_resistance).
+    Leaders are the top quarter of the first vote; a leader repeats if it is
+    ahead of its peers (gap above zero) on the second. Returns
+    (leaders, repeated).
+
+    Why count rather than correlate: "25 of 27 did it again" is a claim a
+    reader can check county by county. If the first gap had been noise, about
+    half would land above zero the second time.
+    """
+    leaders = first_gap[first_gap >= first_gap.quantile(0.75)]
+    repeated = second_gap.reindex(leaders.index) > 0
+    return len(leaders), int(repeated.sum())

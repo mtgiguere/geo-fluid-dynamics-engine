@@ -87,9 +87,9 @@ export const METRIC_DEFS: MetricDef[] = [
     // region. Computed per election by geofluid.spatial.moran.
     kind: "categories",
     key: "swing_lisa_quadrant",
-    label: "The wave — change spreading together",
+    label: "Neighbors moving together",
     caption:
-      "Clusters of change vs the previous election — not partisan lean. Gray: no significant cluster.",
+      "Neighboring counties that shifted the same way since the last election — not partisan lean. Gray: no significant cluster.",
     categories: [
       { value: "high-high", label: "Swung D together", color: "#2166ac" },
       { value: "low-low", label: "Swung R together", color: "#b2182b" },
@@ -221,7 +221,7 @@ export function storyline(key: string, year: number, data: Record<string, Metric
     }
     const repCores = counties.filter((c) => c.swing_lisa_quadrant === "low-low").length;
     const demCores = counties.filter((c) => c.swing_lisa_quadrant === "high-high").length;
-    return `${year}: the wave — ${repCores.toLocaleString()} counties moved toward Republicans TOGETHER with their neighbors, ${demCores.toLocaleString()} toward Democrats.`;
+    return `${year}: ${repCores.toLocaleString()} counties moved toward Republicans together with their neighbors, ${demCores.toLocaleString()} toward Democrats.`;
   }
   const def = METRIC_DEFS.find((d) => d.key === key);
   const vintage = counties[0]?.acs_vintage ?? 2023;

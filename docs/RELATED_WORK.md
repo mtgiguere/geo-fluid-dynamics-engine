@@ -20,8 +20,8 @@ abstract are marked *(abstract)*.
 > established. What we add is one design (a discrete-time hazard with state
 > clocks and a future-neighbour placebo) run the same way across laws,
 > technology, names and political giving. With it we tell influence from
-> look-alikes, and broadcasts from waves. We also add a county trait that
-> crosses issues, forecast at county level, sealed in public before the vote
+> look-alikes, and broadcasts from waves. We also add a county record
+> that repeats on the same issue, forecast at county level, sealed in public before the vote
 > and graded after.
 
 ---
