@@ -258,3 +258,42 @@ test("the Blueprint button opens the public deep-dive page", async ({ page }) =>
   await expect(page.locator("a.backlink").first()).toHaveAttribute("href", "./");
   expect(errors).toEqual([]);
 });
+
+test("the Mexico button opens the portability page", async ({ page }) => {
+  // Integration only: the link resolves at the base path and the page draws
+  // its map. What the map says is pages.spec.ts's and the library's business.
+  await page.goto("./");
+  const link = page.locator("#mexico-link");
+  await expect(link).toHaveText(/Mexico/);
+  await expect(link).toHaveAttribute("href", /(^|\/)mexico\.html$/);
+  await link.click();
+
+  await expect(page).toHaveURL(/\/geo-fluid-dynamics-engine\/mexico\.html$/);
+  await expect(page.locator("path.place").first()).toBeAttached();
+  await expect(page.locator("a.backlink").first()).toHaveAttribute("href", "./");
+});
+
+test("the Receipt button says the vote has been graded", async ({ page }) => {
+  // The result is in, so the way in must not still read as a forecast.
+  await page.goto("./");
+  await expect(page.locator("#forecast-link")).toHaveAttribute("title", /7 of 7 winners/);
+});
+
+for (const [device, width] of [
+  ["phone", 390],
+  ["laptop", 1280],
+] as const) {
+  test(`every way in fits on a ${device} screen`, async ({ page }) => {
+    // A button past the edge is a page nobody finds. Derivation: in one row the
+    // controls are wider than 1280 px, so they must wrap to fit either screen;
+    // each link's right edge must then be inside the window.
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("./");
+    const links = page.locator("#controls a");
+    await expect(links).toHaveCount(4);
+    const edges = await links.evaluateAll((all) =>
+      all.map((a) => a.getBoundingClientRect().right),
+    );
+    expect(Math.max(...edges)).toBeLessThanOrEqual(width);
+  });
+}

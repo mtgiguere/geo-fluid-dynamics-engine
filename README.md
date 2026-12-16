@@ -63,12 +63,13 @@ in the order the argument built, including the ideas that failed their tests:
 
 **What's live.** The interactive map (results, swing, wave anchors, six
 demographic layers, ballot-measure dissonance for Kansas, Kentucky, Ohio;
-scoped focus; a play-the-decades time-lapse). Three public pages built from
+scoped focus; a play-the-decades time-lapse). Public pages built from
 data by scripts: the blueprint (the whole arc with the notebooks' own
 figures), the November receipt (the registered predictions explained for
 volunteers and decision-makers, with a plan priced in votes and a budget
-calculator), and the art of the possible (one volunteer's weekend itinerary
-from real Kansas data).
+calculator), the art of the possible (one volunteer's weekend itinerary
+from real Kansas data), and Mexico (the same gap measure, unchanged, on 2,475
+municipalities).
 
 **Modules, by status.** Wave Predictor: measuring tools built, the "wave"
 reframed as a flock. Gravity Engine: influence hubs falsified; issue
@@ -83,10 +84,11 @@ order parameter registered. The original spec is
 | If you want to… | Read |
 |---|---|
 | understand what was learned | [`docs/FINDINGS.md`](docs/FINDINGS.md) |
-| see the November predictions and how they'll be graded | [`data/predictions/README.md`](data/predictions/README.md), the receipt page |
+| see the November predictions and how they were graded | [`data/predictions/README.md`](data/predictions/README.md), the receipt page |
 | run election night and the December scorecard | [`docs/RUNBOOK_2026.md`](docs/RUNBOOK_2026.md) |
 | bring your own state or issue (no programming) | [`docs/BRING_YOUR_OWN_STATE.md`](docs/BRING_YOUR_OWN_STATE.md) |
 | write the loader for a new state (programming) | [`docs/ADD_A_STATE.md`](docs/ADD_A_STATE.md) |
+| bring your own country | [`docs/BRING_YOUR_OWN_COUNTRY.md`](docs/BRING_YOUR_OWN_COUNTRY.md) |
 | know where every raw file comes from | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) |
 | understand the research design and the 2026 protocol | [`docs/MEASUREMENT_DESIGN.md`](docs/MEASUREMENT_DESIGN.md) |
 | give a five-minute demo | [`docs/DEMO.md`](docs/DEMO.md) |

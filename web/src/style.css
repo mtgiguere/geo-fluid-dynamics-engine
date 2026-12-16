@@ -45,7 +45,8 @@ body {
    stand apart from the blue Play control and to match the demo's identity. */
 #demo-link,
 #forecast-link,
-#blueprint-link {
+#blueprint-link,
+#mexico-link {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -59,7 +60,8 @@ body {
 
 #demo-link:hover,
 #forecast-link:hover,
-#blueprint-link:hover {
+#blueprint-link:hover,
+#mexico-link:hover {
   background: #d8932c;
 }
 
@@ -78,6 +80,7 @@ body {
 }
 
 #controls {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 10px;
