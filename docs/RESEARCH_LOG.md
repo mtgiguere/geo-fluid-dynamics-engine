@@ -12,6 +12,44 @@ says so.
 
 ---
 
+## 2026-12-16: The solar notebook: which roads, and can a four-year camera see it?
+
+The plan for `notebooks/solar_wave.py`, written down **before** any road or
+snapshot result was seen. The November runs (fourth and fifth looks) are
+re-run first, so the published numbers come from a notebook.
+
+**Settings, carried over from November, not tuned:** take-off at 10% of a
+county's own final count; counties with at least 25 household installs; each
+state's own clock; "just before" and "just after" windows of 4 and 8 quarters;
+95% intervals from resampling whole states 1,000 times.
+
+**Which roads?** A county's road partners are its 6 strongest ties (6 is about
+the number of counties a county touches):
+- commuting: workers going either way, Census 2016-2020
+- moving: households going either way, IRS 2022-2023
+
+Commuting and moving partners are mostly counties that also touch, so the three
+roads overlap and comparing them one at a time cannot separate them. The
+deciding test splits a county's partners into three groups and fits them
+together: counties that touch AND trade commuters, counties that only touch,
+and commuting partners that do not touch. Same again for moving.
+- If only touching matters, ideas cross by sight and proximity.
+- If non-touching partners matter too, ideas ride the daily or moving routes.
+
+**The clock test.** Photograph the same wave every four years (October of
+2004, 2008 ... 2024, the presidential calendar): a county's take-off is dated to
+the first photograph that shows it. Then run the identical model. If learning
+(before / after) disappears, the four-year camera hides a wave we know is
+there. If it survives, our "elections are too far apart" explanation is
+weaker than we thought, and we say so.
+
+**Known limits going in.** Connecticut sits out the roads test (both flow files
+use its new planning regions; the solar panel uses its old counties). The moving
+data is one recent year, standing in for twenty-five. Missouri is not in the
+solar file.
+
+---
+
 ## 2026-12-15: When does an idea travel, and does seeded ground burn hotter?
 
 Hypotheses from a conversation about what the engine can offer a

@@ -80,14 +80,16 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   2000–2024), `historical_returns` (Algara–Sharif, 1868+), `county_demographics` (ACS),
   `county_geometry` (cb_2021), `referendum` (per-state ballot-measure loaders incl.
   `parse_mo_canvass`, `parse_mo_enr_results`; loaders stay politics-agnostic), `solar`
-  (LBNL installs → county-quarter panel) + `zcta_county`, `spid` (policy adoption
+  (LBNL installs → county-quarter panel) + `zcta_county`, `county_flows` (commuting
+  and household moves), `spid` (policy adoption
   years), `names` (SSA baby names by state), `fec` (individual contributions by ZIP/day),
   `mexico` (2022 recall and 2018 presidential → municipality panels)
 - `src/geofluid/panel/`: `master` (returns + demographics + swing), `spine` (1868–2024),
   `measures` (tidy `fips × measure_id` with orientation-corrected `progressive_share`)
-- `src/geofluid/spatial/`: `weights` (queen adjacency, W, `attribute_knn_adjacency`),
+- `src/geofluid/spatial/`: `weights` (queen adjacency, W, `attribute_knn_adjacency`,
+  `flow_adjacency`),
   `moran` (global I, LISA), `lag` (SAR, `durbin=True`), `timing` (take-off, at-risk table,
-  neighbour hazard), `distance`, `influence` + `leadlag` (tested, falsified on real data)
+  neighbour hazard, `photograph_takeoffs`), `distance`, `influence` + `leadlag` (tested, falsified on real data)
 - `src/geofluid/catalog`: the 271-measure ballot catalog (`data/catalog/`)
 - `src/geofluid/dissonance`: issue-vs-party gap, `issue_resistance`
 - `src/geofluid/targeting`: `build_itinerary`, `history_buckets`, `build_playbook`,

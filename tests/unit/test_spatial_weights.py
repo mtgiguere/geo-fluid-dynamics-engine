@@ -18,6 +18,7 @@ from hypothesis import strategies as st
 from geofluid.spatial.weights import (
     attribute_knn_adjacency,
     county_adjacency,
+    flow_adjacency,
     spatial_weights,
 )
 
@@ -233,3 +234,37 @@ def test_attribute_knn_adjacency_ignores_a_constant_feature() -> None:
     )
 
     assert attribute_knn_adjacency(df, k=2) == attribute_knn_adjacency(df[["x"]], k=2)
+
+
+def test_flow_adjacency_links_each_county_to_its_strongest_ties_counted_both_ways() -> None:
+    """A road made of people instead of borders. Each county's neighbours are
+    the k counties it trades the most people with, counting both directions:
+    an idea can come home with a commuter or arrive with one.
+
+    Flows: A to B 10, B to A 5, A to C 12, C to D 1.
+      tie A-B = 10 + 5 = 15
+      tie A-C = 12
+      tie C-D = 1
+    With k = 1:
+      A: B (15) beats C (12), though C is the larger one-way flow
+      B: A, its only tie
+      C: A (12) beats D (1)
+      D: C, its only tie
+    The map is not forced to be symmetric: C counts A, A does not count C. A
+    suburb looks to its city more than the city looks to any one suburb."""
+    flows = pd.DataFrame(
+        {
+            "from_fips": ["A", "B", "A", "C"],
+            "to_fips": ["B", "A", "C", "D"],
+            "flow": [10, 5, 12, 1],
+        }
+    )
+
+    adjacency = flow_adjacency(flows, k=1)
+
+    assert adjacency == {
+        "A": frozenset({"B"}),
+        "B": frozenset({"A"}),
+        "C": frozenset({"A"}),
+        "D": frozenset({"C"}),
+    }

@@ -92,12 +92,16 @@ person, recorded install by install with a date and a ZIP code.
 | File | `data/raw/us_census_commuting2020_20261110/table1.xlsx` |
 |---|---|
 | Source | US Census Bureau, ACS 2016–2020 county-to-county commuting flows (www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/). |
-| Consumed by | Not yet: the "which road does the wave travel" comparison. |
+| Consumed by | `geofluid.ingest.county_flows.load_commuting_flows`: workers by home and work county; home-county jobs, jobs abroad, Puerto Rico and footnotes left out. |
+| Acceptance | 116,017 county pairs. Every worker living in the 50 states and DC is accounted for: 153,665,654 = 41,763,833 crossing a county line + 111,815,586 in their home county + 24,760 in Puerto Rico, Canada or Mexico + 61,475 elsewhere abroad. |
+| Known gaps | Connecticut is in its new planning regions, which do not match the old counties on our map. |
 
 | File | `data/raw/us_irs_migration2223_20261110/countyinflow2223.csv`, `countyoutflow2223.csv` |
 |---|---|
 | Source | IRS Statistics of Income, county-to-county migration, tax years 2022–2023 (www.irs.gov/pub/irs-soi/). Earlier years follow the same naming. |
-| Consumed by | Not yet: the "which road" comparison. |
+| Consumed by | `geofluid.ingest.county_flows.load_migration_flows` (the inflow file): tax returns, close to households, by county left and county moved to; totals and lumped "other flows" left out. |
+| Acceptance | 53,614 county pairs, each equal to the same pair in the separate outflow file. For all 2,766 receiving counties, named pairs plus the IRS's "other flows" equal its own US total exactly. |
+| Known gaps | Pairs under 20 returns are lumped into "other". Connecticut is in planning regions. |
 
 ## Waves over time: state policy adoptions (SPID)
 
