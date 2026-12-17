@@ -69,12 +69,12 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   is method selection, not proof. New library code is test-first. Trigger:
   certified 2026 results; the 2024 origin can start now.
 
-- **Solar wave, the remaining steps** (ingest and timing model done). (3) The
-  roads: borders vs Census commuting vs IRS migration vs TV media markets (no
-  Facebook data). (4) The clock test: sample solar every four years, as
-  elections do; if the wave disappears, that explains "no first domino".
-  (5) Back to politics: the same detector on GDELT daily county coverage and
-  dated local-option adoptions. Trigger: now (Dec 6 in the to-do).
+- **Solar wave, the remaining steps** (roads and clock test done 2026-12-16,
+  `notebooks/solar_wave.py`). TV media markets as a road (no Facebook data). The
+  rival explanations listed in the research log (utilities, installers, new
+  housing). Back to politics: two-year records first (midterms, ballot
+  measures), since the two-year camera kept the wave; then the same detector on GDELT daily county coverage and
+  dated local-option adoptions. Trigger: the Jan 17 frozen list of campaigns.
 
 - **Module 5: measure the order parameter before claiming a detector.**
   From data we hold: (1) issue-party coupling over time (registered for
