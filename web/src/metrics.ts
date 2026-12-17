@@ -202,12 +202,22 @@ export function fillColor(def: MetricDef): unknown[] {
 // retiree, a student, a barista — not a statistician. The sentence carries
 // the entire interpretation so the colors never have to.
 // ---------------------------------------------------------------------------
-export function storyline(key: string, year: number, data: Record<string, Metrics>): string {
+export function countyInvitation(view: { phone: boolean; nation: boolean }): string {
+  if (!view.phone) return "Click any county for details.";
+  return view.nation ? "Pick your state, then tap your county." : "Tap any county for details.";
+}
+
+export function storyline(
+  key: string,
+  year: number,
+  data: Record<string, Metrics>,
+  invitation = countyInvitation({ phone: false, nation: true }),
+): string {
   const counties = Object.values(data);
   if (key === "dem_share_2p") {
     const rep = counties.filter((c) => c.dem_share_2p < 0.5).length;
     const dem = counties.filter((c) => c.dem_share_2p > 0.5).length;
-    return `${year}: Republicans got more votes in ${rep.toLocaleString()} counties, Democrats in ${dem.toLocaleString()}. Click any county for details.`;
+    return `${year}: Republicans got more votes in ${rep.toLocaleString()} counties, Democrats in ${dem.toLocaleString()}. ${invitation}`;
   }
   if (key === "swing_dem_2p" || key === "swing_lisa_quadrant") {
     const swings = counties.map((c) => c.swing_dem_2p).filter((s): s is number => s != null);

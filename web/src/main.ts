@@ -1,7 +1,7 @@
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import "./style.css";
-import { METRIC_DEFS, fillColor, legendModel, storyline } from "./metrics";
+import { METRIC_DEFS, countyInvitation, fillColor, legendModel, storyline } from "./metrics";
 import type { MetricDef, Metrics } from "./metrics";
 import { boundsForScope } from "./scope";
 import type { CountyFeature, Scope } from "./scope";
@@ -42,12 +42,24 @@ function clearOfPanel(margin: number): mapboxgl.PaddingOptions {
   return { top, bottom: margin, left: margin, right: margin };
 }
 
+// The same breakpoint as the phone layout in style.css.
+const phoneLayout = window.matchMedia("(max-width: 600px), (max-height: 500px)");
+
 for (const def of METRIC_DEFS) {
   const option = document.createElement("option");
   option.value = def.key;
   option.textContent = def.label;
   metricSelect.appendChild(option);
 }
+
+// On a phone the links to the other pages wait behind one button. Wired up
+// before the map loads, so they work even if the map never does.
+const exploreButton = document.getElementById("explore") as HTMLButtonElement;
+exploreButton.addEventListener("click", () => {
+  const open = document.getElementById("links")!.classList.toggle("open");
+  exploreButton.setAttribute("aria-expanded", String(open));
+  exploreButton.textContent = open ? "Close" : "Explore";
+});
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -73,6 +85,9 @@ let measures: Measure[] = [];
 const measureCache = new Map<string, MeasureOverlay>();
 let activeMeasure: Measure | null = null;
 let activeOverlay: MeasureOverlay | null = null;
+
+// The open county answer, if any.
+let countyPopup: mapboxgl.Popup | null = null;
 
 function currentMetricDef(): MetricDef {
   return METRIC_DEFS.find((d) => d.key === metricSelect.value) ?? METRIC_DEFS[0]!;
@@ -193,7 +208,11 @@ function renderStoryline(): void {
     return;
   }
   const year = YEARS[Number(slider.value)]!;
-  storyEl.textContent = storyline(currentMetricDef().key, year, scopedMetrics());
+  const invitation = countyInvitation({
+    phone: phoneLayout.matches,
+    nation: (currentScope()?.kind ?? "nation") === "nation",
+  });
+  storyEl.textContent = storyline(currentMetricDef().key, year, scopedMetrics(), invitation);
 }
 
 // Apply the active scope: show only its counties (Mapbox layer filter), point
@@ -201,6 +220,7 @@ function renderStoryline(): void {
 // it filters and zooms, never recomputes the statistics (border counties keep
 // their cross-state neighbors in the national math).
 function applyScope(): void {
+  countyPopup?.remove(); // it answered for a county in the previous view
   const scope = currentScope();
   if (!scope || scope.kind === "nation") {
     map.setFilter("county-fills", null);
@@ -413,7 +433,13 @@ map.on("load", async () => {
     const fips = (feature.properties as { fips: string }).fips;
     const name = (feature.properties as { NAME: string }).NAME;
     const m = currentMetrics[fips];
-    new mapboxgl.Popup({ maxWidth: "320px" })
+    // On a phone the answer is a card over the map's lower part, so bring the
+    // tapped county up to the middle of what stays visible.
+    if (phoneLayout.matches) {
+      const lift = map.getContainer().clientHeight / 4;
+      map.panTo(e.lngLat, { offset: [0, -lift] });
+    }
+    countyPopup = new mapboxgl.Popup({ maxWidth: "320px" })
       .setLngLat(e.lngLat)
       .setHTML(
         m

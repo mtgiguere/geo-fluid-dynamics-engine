@@ -5,7 +5,7 @@
 // E2E golden paths verify integration; THESE verify the logic.
 
 import { describe, expect, it } from "vitest";
-import { METRIC_DEFS, fillColor, legendModel, storyline } from "./metrics";
+import { METRIC_DEFS, countyInvitation, fillColor, legendModel, storyline } from "./metrics";
 import type { Metrics } from "./metrics";
 
 const result = METRIC_DEFS.find((d) => d.key === "dem_share_2p")!;
@@ -93,6 +93,12 @@ describe("storyline — the plain-language sentence for campaign volunteers", ()
     );
   });
 
+  it("result view ends with whichever invitation fits the reader's screen", () => {
+    expect(storyline("dem_share_2p", 2024, data, "Tap any county for details.")).toBe(
+      "2024: Republicans got more votes in 2 counties, Democrats in 2. Tap any county for details.",
+    );
+  });
+
   it("swing view counts movement vs the previous election", () => {
     expect(storyline("swing_dem_2p", 2024, data)).toBe(
       "2024: since the last election, 2 counties moved toward Republicans and 1 toward Democrats.",
@@ -116,6 +122,16 @@ describe("storyline — the plain-language sentence for campaign volunteers", ()
     expect(storyline("median_age", 2024, data)).toBe(
       "Counties colored by median age (Census ACS 2023). This does not change with the election year.",
     );
+  });
+});
+
+describe("countyInvitation", () => {
+  it("sends a phone to a state first, because nationally a county is too small to tap", () => {
+    expect(countyInvitation({ phone: true, nation: true })).toBe(
+      "Pick your state, then tap your county.",
+    );
+    expect(countyInvitation({ phone: true, nation: false })).toBe("Tap any county for details.");
+    expect(countyInvitation({ phone: false, nation: true })).toBe("Click any county for details.");
   });
 });
 
