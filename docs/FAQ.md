@@ -28,7 +28,7 @@ and each one leaves a different fingerprint:
 |---|---|---|
 | **Is luck** | the same number of hand-offs if you shuffled the dates around the state | Solar: more hand-offs than chance (New York: 80 against 49) |
 | **Hits everyone at once** (national news, a tax credit, a debate, a holiday) | every county moving in the same week | The model takes out each state's week-by-week rhythm first; the neighbour effect is what is left over |
-| **Is that neighbours are alike** (income, politics, sunshine) | the counties that go *after* you predicting your timing as well as those that went *before* | Before beats after: solar 2.4-3x, laws ~1.6x, baby names ~10x, a new candidate's donors ~1.3x |
+| **Is that neighbours are alike** (income, politics, sunshine) | the counties that go *after* you predicting your timing as well as those that went *before* | Before beats after: solar 2.6-3.1x, laws ~1.6x, baby names ~10x, a new candidate's donors ~1.3x |
 | **Is local TV covering several counties** | the pattern stopping at the edge of a media market | It crosses metro lines (1.3x) |
 | **Travels county by county, in order** (a salesman, a field office opening one town at a time) | exactly what we see | **Cannot be told apart with this data.** See below |
 

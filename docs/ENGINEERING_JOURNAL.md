@@ -222,6 +222,26 @@ nothing told us which pages repeated it.
   27 did it again".
 - A new rule in `TDD_CONTRACT.md`: a public sentence is a claim.
 
+### 12. How slow is too slow? (December 16)
+
+**We believed** elections, two or four years apart, come too rarely to catch a
+wave.
+
+**We tried** photographing solar at four speeds and comparing each picture with
+scrambled maps.
+
+**What surprised us:** we were half right. On the four-year presidential
+calendar the real map does no better than scrambled ones. Every two years, the
+wave is plain. Our usual before-and-after comparison also misbehaves with slow
+pictures (it looked strongest exactly where the wave was gone), so the
+scrambled maps became the judge.
+
+**What we changed:** "every two or four years is too rare" became "four years is
+too rare". Midterms and ballot measures move up the list as the place to look for
+a political wave.
+
+**Evidence:** `notebooks/solar_wave.py`.
+
 ---
 
 ## What this taught us about the process

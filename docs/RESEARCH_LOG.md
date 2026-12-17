@@ -48,6 +48,42 @@ use its new planning regions; the solar panel uses its old counties). The moving
 data is one recent year, standing in for twenty-five. Missouri is not in the
 solar file.
 
+### Results, same day (`notebooks/solar_wave.py`)
+
+- **Baseline reproduced.** Before / after 2.57 [1.08, 5.94] at one year and 3.14
+  [1.40, 6.92] at two (November's scratch runs: 2.4 and 3.0). 724 counties, 24
+  states and DC.
+- **Roads, one at a time:** no difference (2.6-2.9 at one year, 3.1-3.8 at two).
+  72% of commuting partners and 65% of moving partners also touch.
+- **Roads, the deciding split (before / after):**
+
+| Partners | Commuting, 1 yr | Commuting, 2 yr | Moving, 1 yr | Moving, 2 yr |
+|---|---|---|---|---|
+| Touch and tied | 2.55 [0.89, 6.62] | 1.98 [0.54, 6.31] | 2.68 [1.18, 5.60] | 2.90 [1.23, 5.95] |
+| Touch only | 0.98 [0.45, 1.92] | 1.45 [0.77, 2.44] | 1.53 [0.97, 2.75] | 1.55 [1.03, 2.49] |
+| Tied only | 1.89 [1.11, 3.28] | 1.58 [0.78, 2.67] | 1.32 [0.65, 2.50] | 1.22 [0.51, 2.33] |
+
+  Clearest where counties touch and trade movers. A lead on commuting across a
+  gap. No single winner.
+- **The clock test needed a better yardstick than planned.** At four years the
+  planned ratio (before / after) rises to 4.9 [0.7, 53] while "before" itself is
+  0.74: the ratio is large only because "after" collapses to 0.15. Neighbours land
+  in the same picture, so few are left to go after. A within-state shuffle was
+  added, after seeing this, as the judge of "before":
+
+| Camera | First picture | Before | Scrambled maps, 95% | Scrambled maps as high |
+|---|---|---|---|---|
+| Quarterly | | 9.7 | 0.6-2.1 | 0 of 200 |
+| Yearly | 2004 | 10.4 | 0.4-2.6 | 0 of 500 |
+| Two-year | 2004 | 10.5 | 0.4-3.1 | 0 of 500 |
+| Two-year | 2003 | 4.8 | 0.4-3.2 | 1% |
+| **Four-year, presidential** | **2004** | **0.74** | **0.2-7.4** | **71%** |
+| Four-year | 2003, 2005, 2006 | 1.7, 2.9, 4.3 | | 32%, 16%, 9% |
+
+- **What it settles:** presidential results could not have shown a wave at solar's
+  speed. **What it does not:** whether a political wave is there.
+- **Next question it raises:** the same test on two-year political records.
+
 ---
 
 ## 2026-12-15: When does an idea travel, and does seeded ground burn hotter?

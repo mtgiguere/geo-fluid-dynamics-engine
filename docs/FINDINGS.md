@@ -347,8 +347,8 @@ weaker throughout, as they should be); counties are aggregates — persistence o
 
 ## 9. Ideas travel neighbour to neighbour, when they burn slowly
 
-Elections photograph a wave every two or four years, which is too rarely to see
-it move (finding 1's "everyone co-moves"). So we went to things with a date on
+Presidential elections photograph a wave once every four years, which is too
+rarely to see it move (finding 1's "everyone co-moves"; tested below). So we went to things with a date on
 every adoption, proved the method on waves everyone agrees exist, then pointed
 it at politics. The test, in every case: does a county adopt sooner after its
 **neighbours** did, once everything that hits the whole state in the same week
@@ -357,7 +357,7 @@ more than the ones who go *after*) or just **look-alike neighbours**?
 
 | Idea | Data | Learning ratio (before ÷ after) |
 |---|---|---|
-| Rooftop solar | 3.6M installs, county by quarter, 2000-2025 | 2.4-3x |
+| Rooftop solar | 3.6M installs, county by quarter, 2000-2025 | 2.6-3.1x |
 | State laws | 563 laws x 50 states, 1691-2017 | ~1.6x (2.0 before 1960, 1.4 since) |
 | Baby names | ~1,000 names x 51 states, 1910-2025 | ~10x |
 | A new candidate's donors (2019 primary) | 18.1M ActBlue gifts by ZIP and day | ~1.3x [1.06, 1.52]; Buttigieg 1.6x, Biden and Yang ~1 |
@@ -369,6 +369,18 @@ more than the ones who go *after*) or just **look-alike neighbours**?
   after Dobbs or on Biden's launch lands everywhere at once. Waves belong to
   slow ideas: a product people see, a name people hear, a law states copy, a
   candidate people discover.
+- **A four-year camera loses a wave we know is there.** Photograph solar on the
+  presidential calendar and the pull of neighbours who went first is no better
+  than on scrambled maps (71% of them score as high; 9-32% from the other three
+  starting years). 68% of touching pairs look simultaneous. Photograph it every
+  two years and the wave is plain (none of 500 scrambled maps match it). So
+  presidential results could not have shown us a wave like this one, and
+  midterms and ballot measures are the better record. It does not prove a
+  political wave is there, and a faster idea would need a faster camera.
+- **Solar follows places that touch, most of all where people also move between
+  them** (before ÷ after 2.7-2.9x). Commuting partners that do not touch show a
+  lead (1.9x [1.1, 3.3] at one year; the interval includes 1 at two years).
+  Moving partners that do not touch show nothing.
 - **Each idea has its own roads.** Which state goes first barely carries from
   one kind of idea to another (laws vs names ~0.3, against ~0.8-1.0 within a
   kind). Setting it up for a given idea is specialist work.
@@ -384,9 +396,10 @@ more than the ones who go *after*) or just **look-alike neighbours**?
   hand-offs against 49 by chance). The political wave is real but too faint to
   see by eye; it has to be measured.
 
-*Caveats:* these are scratch analyses on the tested `geofluid.spatial.timing`
-model, with error bars from resampling states or waves; they are not yet in a
-notebook (the Dec 6 solar notebook is first). The FEC bulk file omits donors
+*Caveats:* solar is in a notebook (`solar_wave`). Laws, names and donors are still
+scratch analyses on the tested `geofluid.spatial.timing` model, with error bars
+from resampling states or waves. Solar's intervals are wide (2.6x is [1.1, 5.9]):
+there are only 24 states and DC to resample. The FEC bulk file omits donors
 under $200, so the political runs use ActBlue's raw filings, which are
 Democratic-side only. A metro area is a stand-in for a TV market. *(Research
 log: fourth to ninth looks; wave player: `web/public/waves.html`.)*
@@ -422,6 +435,8 @@ The engine is a poor oracle and an excellent instrument. Its value is:
   be won or lost. *(Notebook: `mo_issue_space`.)*
 - **Migration as the network:** people moving *is* the geospatial signal;
   county-to-county migration flows are a better-motivated diffusion network than
-  borders or demographic similarity. Untested.
+  borders or demographic similarity. First test, on solar (2026-12-16): moving ties
+  matter where the counties also touch, and add nothing measurable where they do
+  not. Untested on politics.
 - **Module 5:** detect the realignment *event* — when the label rips loose from
   the disposition and reattaches. The deepest unsolved question here.
