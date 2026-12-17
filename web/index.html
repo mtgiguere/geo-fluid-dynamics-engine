@@ -12,19 +12,28 @@
     <header id="bar">
       <div id="pitch">
         <h1>Geo-Fluid Dynamics Engine</h1>
+        <button id="explore" type="button" aria-expanded="false" aria-controls="links">Explore</button>
         <p>See where voters break from their party, county by county. <b>We called 7 of 7 ballot questions before the vote.</b></p>
       </div>
+      <!-- The three groups are invisible on a desktop, where everything flows in
+           one panel. On a phone each goes to its own place (style.css). -->
       <div id="controls">
-        <select id="scope" aria-label="Area to focus on"></select>
-        <select id="metric" aria-label="Map metric"></select>
-        <button id="play" aria-label="Play the elections like a movie" title="Watch the years play">▶ Play</button>
-        <span id="year-label">2024</span>
-        <input id="year" type="range" min="0" max="6" step="1" value="6" />
-        <a id="demo-link" href="demo.html" title="One volunteer, one weekend: the map turned into a plan, with the reason for every stop">🧭 The art of the possible</a>
-        <a id="forecast-link" href="forecast.html" title="The November receipt: predictions written down before the vote, then graded on the certified count. 7 of 7 winners called correctly.">🧾 The November receipt</a>
-        <a id="blueprint-link" href="blueprint.html" title="The blueprint: the hunch, the two times the data said no, the question that cracked it, and the graded forecast">📐 The blueprint</a>
-        <a id="waves-link" href="waves.html" title="Press play and watch rooftop solar move from county to county">🌊 Watch an idea travel</a>
-        <a id="mexico-link" href="mexico.html" title="The same engine in another country: 2,475 Mexican municipalities, two national votes">🌎 Mexico</a>
+        <div id="choose">
+          <select id="scope" aria-label="Area to focus on"></select>
+          <select id="metric" aria-label="Map metric"></select>
+        </div>
+        <div id="time">
+          <button id="play" aria-label="Play the elections like a movie" title="Watch the years play">▶ Play</button>
+          <span id="year-label">2024</span>
+          <input id="year" type="range" min="0" max="6" step="1" value="6" />
+        </div>
+        <nav id="links" aria-label="More pages">
+          <a id="demo-link" href="demo.html" title="One volunteer, one weekend: the map turned into a plan, with the reason for every stop">🧭 The art of the possible</a>
+          <a id="forecast-link" href="forecast.html" title="The November receipt: predictions written down before the vote, then graded on the certified count. 7 of 7 winners called correctly.">🧾 The November receipt</a>
+          <a id="blueprint-link" href="blueprint.html" title="The blueprint: the hunch, the two times the data said no, the question that cracked it, and the graded forecast">📐 The blueprint</a>
+          <a id="waves-link" href="waves.html" title="Press play and watch rooftop solar move from county to county">🌊 Watch an idea travel</a>
+          <a id="mexico-link" href="mexico.html" title="The same engine in another country: 2,475 Mexican municipalities, two national votes">🌎 Mexico</a>
+        </nav>
       </div>
       <div id="legend"></div>
       <span id="status">loading…</span>

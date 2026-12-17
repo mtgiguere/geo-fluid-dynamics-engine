@@ -294,21 +294,15 @@ test("the Receipt button says the vote has been graded", async ({ page }) => {
   await expect(page.locator("#forecast-link")).toHaveAttribute("title", /7 of 7 winners/);
 });
 
-for (const [device, width] of [
-  ["phone", 390],
-  ["laptop", 1280],
-] as const) {
-  test(`every way in fits on a ${device} screen`, async ({ page }) => {
-    // A button past the edge is a page nobody finds. Derivation: in one row the
-    // controls are wider than 1280 px, so they must wrap to fit either screen;
-    // each link's right edge must then be inside the window.
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("./");
-    const links = page.locator("#controls a");
-    await expect(links).toHaveCount(5);
-    const edges = await links.evaluateAll((all) =>
-      all.map((a) => a.getBoundingClientRect().right),
-    );
-    expect(Math.max(...edges)).toBeLessThanOrEqual(width);
-  });
-}
+test("every way in fits on a laptop screen", async ({ page }) => {
+  // A button past the edge is a page nobody finds. Derivation: in one row the
+  // controls are wider than 1280 px, so they must wrap to fit; each link's
+  // right edge must then be inside the window. On a phone the links moved
+  // behind the Explore button (2026-12-17), which phone.spec.ts checks.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+  const links = page.locator("#controls a");
+  await expect(links).toHaveCount(5);
+  const edges = await links.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().right));
+  expect(Math.max(...edges)).toBeLessThanOrEqual(1280);
+});
