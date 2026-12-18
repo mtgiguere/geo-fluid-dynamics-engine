@@ -54,6 +54,12 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   Trigger: now, alongside the bake-off; Missouri 2026 is the first case study.
 
 - **Engine method bake-off: analogs vs averages vs trendlines** (2026-11-04).
+  Part 1 DONE 2026-12-18 (`notebooks/method_comparison.py`, FINDINGS 10):
+  the same-subject analog wins, averages and trendlines do not, and the
+  party-line slope is most of the miss. Part 2's rule is frozen in the
+  research log. Still open below: the demographic fallback (5), bracket
+  width growing with analog distance and the "vote No" offset (6), and
+  forecasting the slope itself.
   Choose the next registration's method by honest backtest, never by tuning on
   the answer key. Candidates, fit on the ~21 certified MO measures 2018-2026
   (`county_receipts_mo`): (1) single best analog, the 2026 method, as control;

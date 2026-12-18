@@ -12,6 +12,98 @@ says so.
 
 ---
 
+## 2026-12-18: Which forecasting method? Part 1, forecasting 2024 from 2022
+
+The plan for `notebooks/method_comparison.py`, written down **before** any
+method was run at this origin. Part 2 (Jan 17) repeats it from 2024 to 2026.
+
+**The question.** Four ways to forecast a county's vote on a new measure.
+Which one misses the typical county by least, and whose ranges hold? This is
+method selection on a small sample, not proof.
+
+**The data.** Every Missouri statewide measure through 2022, by county (116
+places): 12 in November (5 in 2018, 2 in 2020, 5 in 2022 counting the
+convention question) and 2 in August primaries (2018, 2020; August 2022 had
+none). 14 in all. The 2022 county canvass is new: the 2026
+forecast never had it. Its five measures reproduce the certified statewide
+totals to the vote. Partisanship is the 2020 presidential vote, the last one
+known before November 2024.
+
+**The targets.** The 8 measures of 2024: 6 in November, 2 in the August
+primary.
+
+**What is graded: the county pattern.** Every forecast is shifted to the
+real statewide result before it is scored (`scoring.relevel`), as in the
+2026 scorecard, so the grade is about where, not how much. Error is
+root-mean-square, in points, over the 116 places.
+
+**Orientation.** Each measure is turned so that its share rises with the
+Democratic vote. A rule, not a judgement, so no side is picked by hand.
+
+**The methods.** Each is a weighted mix of past measures: the mix's
+partisan slope, plus half (k = 0.5, the 2026 registered value, not re-tuned)
+of the mix's county surprises (how far a county ran ahead of its partisan
+peers).
+1. Partisanship only: every past measure weighted equally, no surprises
+   added. The baseline.
+2. Single analog: all the weight on the most similar past measure.
+3. Flat average: every past measure weighted equally.
+4. Similarity-weighted: weight 1 + 2 if the topic matches + 1 if the
+   electorate matches (presidential, midterm, primary).
+5. Damped trendline: each county's surprise as a straight line over time,
+   carried forward to 2024 at half its slope. The pure trendline (full
+   slope) is reported beside it. The plan said electorates apart; through
+   2022 only 2020 had a presidential electorate, one year, so there is no
+   line to fit. All past measures are used, and this is a limit of the
+   origin.
+
+Similarity: the most similar measure has the highest score; ties go to the
+most recent. Topics, by subject: governance, cannabis, gambling, labor, tax,
+healthcare, policing, abortion. They are fixed in the notebook before any
+run.
+
+**Ranges from past misses.** Each method forecasts every past measure from
+the others. Its typical miss there sets a 90% county range (1.645 times that
+miss, on the logit scale). The grade is the share of 2024 counties inside it.
+
+**Honest about what was already seen.** The 2026 notebook backtested
+2024 measures with hand-picked analogs, so the size of those errors is
+known. The rules above are mechanical so that knowledge cannot steer them.
+
+### Results, same day (`notebooks/method_comparison.py`)
+
+Run as planned, nothing changed after the first run except two sentences
+of prose that overstated the result (corrected before commit).
+
+- Typical county miss over the 8 targets: partisanship only 6.84, single
+  analog 6.35 (better on 6 of 8), flat average 6.83, similarity-weighted
+  6.77, trendline damped 6.92, pure 7.08.
+- The single analog won 6 of the 7 times its analog shared the subject
+  label. Both losses were 2020 term limits: for abortion, which had no
+  same-subject vote, and for the ranked-choice ban, labelled "governance"
+  like term limits.
+- After the grade, labelled so: the party-line slope is most of the miss.
+  Abortion 0.80 against a past average of 0.35; with its own slope, party
+  alone misses 2.84 instead of 10.02.
+- 90% ranges held 87-89% of counties for every method; 65% on abortion.
+- Finding 6's 3.69 for party alone fitted each measure's own slope; here,
+  with the slope guessed, party alone misses 6.84.
+
+### Frozen for part 2 (Jan 17, 2024 → 2026), written before it is run
+
+1. **Same-subject analog, else party:** the single analog when it shares
+   the subject; partisanship only when none does. Ties to the most recent.
+2. **Finer subjects** where "governance" lumped different questions:
+   elections and voting rules (ranked choice, redistricting, Clean
+   Missouri), the legislature's own powers (term limits, initiative rules),
+   government structure (National Guard, convention). Fixed now, never
+   moved after a run.
+3. The five methods above, unchanged, as controls.
+4. Open question, not yet a method: forecasting the party-line slope itself
+   (salience, `BACKLOG.md`).
+
+---
+
 ## 2026-12-16: The solar notebook: which roads, and can a four-year camera see it?
 
 The plan for `notebooks/solar_wave.py`, written down **before** any road or

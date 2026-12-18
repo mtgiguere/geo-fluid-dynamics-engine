@@ -244,6 +244,29 @@ a political wave.
 
 ---
 
+### 13. The slope was the forecast (December 18)
+
+**We believed** partisanship alone misses the typical county by about 3.7
+points, and that the method choice was about which past votes to learn from.
+
+**We tried** forecasting Missouri's 2024 measures from votes through 2022 five
+ways, with every setting written down before the run. We also fetched the 2022
+county canvass, which the 2026 forecast never had.
+
+**What surprised us:** the 3.7 had quietly assumed we knew how party-line each
+new measure would be. Guessing that, as a real forecast must, party alone
+misses by 6.8, and most of the miss is that guess: abortion split far harder
+along party lines than anything before it. The same-subject past vote still
+won 6 of the 7 times it existed. Mixing many votes, or drawing trendlines, did not.
+
+**What we changed:** "how party-line will this be?" becomes its own forecast,
+and the rule for part 2 (same-subject analog, else party) was frozen before
+2026 is run.
+
+**Evidence:** `notebooks/method_comparison.py`.
+
+---
+
 ## What this taught us about the process
 
 1. **Check the instrument before you believe the "no".** Point it at something

@@ -11,11 +11,15 @@ say the yardstick was chosen after seeing the answer.
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from geofluid.scoring import (
     bracket_odds,
     classify_coupling,
     coupling_slope,
+    pattern_logit_rmse,
+    pattern_rmse,
+    range_coverage,
     relevel,
     score_counties,
     score_level,
@@ -182,3 +186,53 @@ def test_bracket_odds_uses_the_upper_tail_when_the_central_call_is_below_fifty()
 
     assert abs(sd - 0.054711) < 1e-6
     assert abs(now - 0.0053) < 3e-4
+
+
+def test_pattern_rmse_grades_where_not_how_much() -> None:
+    """Derivation: the forecast says 50 in both counties; the vote was 60
+    and 40, with equal turnout, so the statewide result was 50 and the
+    forecast already sits at that level (relevelling moves nothing). Each
+    county is missed by 10 points, so the root-mean-square miss is 10."""
+    pred = pd.Series([0.5, 0.5], index=["A", "B"])
+    actual = pd.Series([0.6, 0.4], index=["A", "B"])
+    turnout = pd.Series([1.0, 1.0], index=["A", "B"])
+
+    assert pattern_rmse(pred, actual, turnout) == pytest.approx(10.0)
+
+
+def test_pattern_rmse_ignores_a_forecast_that_was_only_off_on_level() -> None:
+    """Derivation: the forecast is the real vote moved 0.7 on the logit scale
+    in every county: the right map at the wrong level. Relevelling undoes a
+    uniform logit shift exactly, so the pattern miss is 0."""
+    actual = pd.Series([0.30, 0.55, 0.80], index=["A", "B", "C"])
+    pred = pd.Series(1 / (1 + np.exp(-(np.log(actual / (1 - actual)) + 0.7))), index=actual.index)
+    turnout = pd.Series([1.0, 2.0, 3.0], index=["A", "B", "C"])
+
+    assert pattern_rmse(pred, actual, turnout) == pytest.approx(0.0, abs=1e-6)
+
+
+def test_range_coverage_counts_counties_inside_their_logit_range() -> None:
+    """Derivation: the forecast is 50 everywhere and the real statewide
+    result is 50 too (60 and 40 with equal turnout, as above, plus a third
+    county at 50), so relevelling moves nothing: every county's range is
+    logit 0 plus or minus 0.5, which is 37.8 to 62.2 points. 60 and 50 are
+    inside; 40 is inside too (symmetric). With a half-width of 0.3
+    (42.6 to 57.4) only the county at 50 is inside: 1 of 3."""
+    pred = pd.Series([0.5, 0.5, 0.5], index=["A", "B", "C"])
+    actual = pd.Series([0.6, 0.4, 0.5], index=["A", "B", "C"])
+    turnout = pd.Series([1.0, 1.0, 1.0], index=["A", "B", "C"])
+
+    assert range_coverage(pred, actual, turnout, half_width=0.5) == pytest.approx(1.0)
+    assert range_coverage(pred, actual, turnout, half_width=0.3) == pytest.approx(1 / 3)
+
+
+def test_pattern_logit_rmse_is_the_typical_miss_that_sizes_a_range() -> None:
+    """Derivation: the real votes sit at logit +0.4 and -0.4 (59.9 and 40.1
+    points), equal turnout, so the statewide result is exactly 50 and the
+    forecast of 50 is not moved. Both counties are missed by 0.4 on the
+    logit scale, so the root-mean-square miss is 0.4."""
+    pred = pd.Series([0.5, 0.5], index=["A", "B"])
+    actual = pd.Series(1 / (1 + np.exp(-np.array([0.4, -0.4]))), index=["A", "B"])
+    turnout = pd.Series([1.0, 1.0], index=["A", "B"])
+
+    assert pattern_logit_rmse(pred, actual, turnout) == pytest.approx(0.4)

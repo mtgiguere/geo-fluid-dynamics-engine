@@ -192,6 +192,11 @@ same record yields mirror-image plans for the two sides of a measure
 turnout budget, the side behind on the map has nothing to spend on but
 persuasion.
 
+*Read with finding 10:* in this backtest each measure's party-line slope was
+fitted on the measure itself, so the 3.69 assumes the slope is known. A real
+forecast must guess it; finding 10 does, a full election ahead, and the gap
+between party alone and the same-subject past vote grows.
+
 *Limits:* one state; the level brackets are judgement, stated in advance and
 scored as such; turnout composition is assumed (2018 county shares), not
 modelled. The whole construction is registered before Nov 3 2026 and graded
@@ -405,6 +410,48 @@ Democratic-side only. A metro area is a stand-in for a TV market. *(Research
 log: fourth to ninth looks; wave player: `web/public/waves.html`.)*
 
 ---
+
+## 10. Which forecasting method? A full election ahead, the same-subject vote wins
+
+Finding 6 graded methods with each measure's party-line slope taken from the
+measure itself. Here nothing from the target is used: Missouri's eight 2024
+measures are forecast from the 14 statewide measures of 2018-2022 (the 2022
+county canvass is new) and the 2020 presidential vote, then graded on the
+real county results (statewide level given, so the grade is about where).
+The plan and every setting were written down first (research log,
+2026-12-18).
+
+| Method | Typical county miss, 2024 (points) | Beat party alone |
+|---|---|---|
+| Partisanship only | 6.84 | |
+| Single analog (most similar past measure) | 6.35 (7% better) | 6 of 8 |
+| Flat average of all past measures | 6.83 | 6 of 8, by hairs |
+| Similarity-weighted | 6.77 | 4 of 8 |
+| County trendline, damped / pure | 6.92 / 7.08 | 4 of 8 |
+
+- **The same-subject past vote is the edge.** All six wins came from an
+  analog on the same subject: minimum wage 3.22 against 6.09, court fees
+  3.76 against 8.00, the Kansas City police vote 8.36 against 10.73. Both
+  losses came from 2020 term limits: for abortion (no same-subject vote,
+  16.22 against 10.02) and the ranked-choice ban (same "governance" label,
+  a different question to voters; 5.96 against 2.72).
+- **Averaging or trending adds nothing.** A county's surprises belong to a
+  subject; mixed across subjects they cancel, and three election years of
+  drift are mostly noise.
+- **The biggest miss is how party-line a new measure will be.** Abortion's
+  slope was 0.80 against an average of 0.35 for the earlier measures. Given
+  its own slope, party alone would have missed it by 2.84 points, not 10.02
+  (an after-the-fact check, labelled so in the notebook).
+- **Ranges sized from past misses hold on average and fail on the
+  surprise.** Every method's 90% range held 87-89% of 2024 counties, but
+  65% on abortion with party alone (28% with the wrong analog). The 2026
+  registration's ranges held 65%.
+
+*What it changes:* use the same-subject past vote whenever one exists;
+otherwise partisanship, with "how party-line will this be?" as its own
+forecast. Part 2 (Jan 17) tests that rule, written down now, from 2024 to
+2026. *Limits:* one state, eight targets, one origin: method selection, not
+proof. *(Notebook: `method_comparison`.)*
 
 ## What it means for the product
 
