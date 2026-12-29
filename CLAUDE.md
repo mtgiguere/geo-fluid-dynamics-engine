@@ -103,7 +103,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/scoring`: the scorecard (county error, skill vs party-only baseline,
   coverage, `relevel`, `score_level`, coupling, `pattern_rmse`, `range_coverage`)
 - `src/geofluid/turnout`: `turnout_surprise` (turnout above what state and year predict)
-- `src/geofluid/pendulum`: `mood_slope`, `forecast_left_out` (national mood vs measures)
+- `src/geofluid/pendulum`: `mood_slope`, `repeat_slope`, `forecast_left_out` (national mood vs measures)
 - `src/geofluid/seal`: seal-then-reveal manifests for the 2026 playbooks
 - `src/geofluid/realignment`, `src/geofluid/scope`
 - `src/geofluid/map/`: `layers` (GeoJSON + per-year metrics), `svg` (`project_rings`,

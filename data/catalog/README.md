@@ -25,6 +25,8 @@ identification for the ideal-point/severity model.
 - `hot_stakes_2026_sheet.csv`, `hot_stakes_2026_ratings.csv`: the same scoring for
   the five November 2026 measures, among 15 already scored, locked before any 2026
   state turnout file was opened. Never edited after scoring.
+- `repeat_votes.csv`: the same question put to the same state more than once
+  (62 votes, 28 series), used by `notebooks/pendulum.py`.
 - `DESIGN_MATRIX.md` — auto-generated overlap summary: cross-topic
   same-ballot pairs (severity identifiers) and repeat geographies
   (drift anchors). This is the county-ingest priority list.

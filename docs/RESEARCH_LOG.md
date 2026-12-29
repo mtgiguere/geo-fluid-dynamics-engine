@@ -40,6 +40,21 @@ loss in a bad year followed by a try in a better one can look like a pendulum. T
 bias would *favour* the pendulum, so a miss here is informative. The dollar amount,
 the drafting and the campaign change between tries.
 
+**Results, same day (`notebooks/pendulum.py`): no gauge passes here either.**
+
+| Mood | Points per point of mood | p | Bar | First test |
+|---|---|---|---|---|
+| Polls | +0.19 | 0.157 | 0.025 | +0.19 |
+| Special elections | +0.28 | 0.052 | 0.025 | +0.28 |
+| Actual House vote (yardstick) | +0.15 | 0.223 | 0.05 | +0.19 |
+
+The numbers barely moved from the first test. That is not independent support: these 62
+votes are among the 192. The test was a little sharper (luck reaches +/-0.36 rather
+than +/-0.45), not much, because 13 moods remain 13 moods. Special elections came
+closest both times; with the known bias in favour of a pendulum, that is not
+enough. It is the one gauge worth reading again for 2024 and 2026, once the index
+is extended.
+
 ## 2026-12-29: The pendulum: can the national mood be read before a measure is voted on?
 
 **The question (Matt).** 2026 was a wave. Does a wave carry ballot measures with
