@@ -101,6 +101,18 @@ beforehand, and says nothing of money or candidates. Sources: MIT Election Lab
 (Senate, 1976-2024) and Wikipedia's lists of governor's races under 10 points,
 checked against the Algara-Sharif governor returns.
 
+**Result: it survives.** With the big races taken out, +1.87 points (placebo 95%
+range -1.38 to +1.41), p = 0.004, 26 elections. Cutoff at 5 points: +1.97,
+p = 0.003. Without Hawaii 1998: +1.48, p = 0.02. Senate races under 10 points:
+23% of hot elections, 16% of ordinary ones; governor's races under 10: 23% and
+30%. The big races were not concentrated on hot ballots.
+
+**The caution.** The median fell from +1.28 to +0.55. The average rests on a few
+large jumps (Hawaii 1998, Michigan 2022, South Dakota 2006, Alaska 1998, each
+above 7), and 10 of 26 are below zero. "Hot measures can bring people out" holds;
+"a hot measure adds two points" does not describe the typical one. Next question:
+what do the big jumps share?
+
 ---
 
 ## 2026-12-29: Driver or passenger? A hot-topic score
