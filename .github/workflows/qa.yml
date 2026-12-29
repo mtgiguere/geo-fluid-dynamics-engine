@@ -28,6 +28,9 @@ jobs:
       run-format-check: true
       run-mypy: true
       test-args: '--cov-branch'
+      # Pillow ImageMath crash, no fixed release yet; nothing here uses ImageMath.
+      # Remove when Pillow ships a release after 13.0.0 (BACKLOG.md).
+      audit-args: '--ignore-vuln CVE-2026-137940'
 
   web:
     uses: mtgiguere/qa_pipeline/.github/workflows/node-qa.yml@main

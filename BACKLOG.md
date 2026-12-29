@@ -193,6 +193,13 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
 
 ## Engineering
 
+- **Drop the Pillow audit exception.** `qa.yml` ignores CVE-2026-137940 (a
+  crash in Pillow's `ImageMath`; every release through 13.0.0 is affected).
+  Nothing here uses `ImageMath`; Pillow comes in through matplotlib and
+  pdfplumber. Trigger: a Pillow release after 13.0.0. Then
+  `uv lock --upgrade-package pillow`, delete `audit-args`, and check that
+  `pip-audit` passes without it.
+
 - **E2E covers only the Kansas measure.** Ohio's YES orientation is
   unit-tested but not checked on the built app. Trigger: the next measure on
   the map, or before relying on the Ohio overlay for outreach.
