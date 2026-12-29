@@ -53,6 +53,28 @@ sometimes to raise turnout, so this is association. Other hot measures outside
 our catalog sit among the comparison states, which pulls any effect toward
 zero. A big Senate or governor's race the same day is not controlled for.
 
+### Results, same day (`notebooks/hot_turnout.py`)
+
+1. **November midterms, the main test: passes.** 26 hot elections, average
+   surprise **+1.85 points** (placebo 95% range -1.54 to +1.55), p = 0.010; 16 of
+   26 above expected.
+2. Presidential years: +0.66 points, p = 0.09, 26 elections. Smaller, as
+   expected.
+3. Primaries (not blind): +8.7 points over five. Kansas 2022 +24.2, Oklahoma
+   2018 +12.5, Missouri 2018 +8.1, Alaska 2010 +0.8, Missouri 2010 -2.0.
+
+After the test, labelled so: without Hawaii 1998 (+13.1) the midterm average is
++1.40, p = 0.04; without Tennessee 2006, 0.03; without Michigan 2022, 0.02.
+
+**So:** hot measures go with higher turnout, most where nothing else draws a
+crowd. One to two points in a midterm is a fair reading. Next: control for a
+Senate or governor's race on the same ballot.
+
+*A bug worth remembering:* the first run matched no hot November election and
+still printed p = 0.0001. The cause was a rounding cutoff in the fit that
+only bites at real table sizes. The function now has a test for it, and the
+notebook stops when no hot election has a surprise.
+
 ---
 
 ## 2026-12-29: Driver or passenger? A hot-topic score

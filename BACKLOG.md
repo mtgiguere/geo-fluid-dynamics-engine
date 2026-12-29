@@ -57,10 +57,9 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   graded the same day (`notebooks/hot_topics.py`): hot measures are more
   party-line and draw more answers, but the score did not beat the past average
   in both forecast years. It holds against ballot order (16 of 22 pairs).
-  Next for heat: **does a
-  hot measure raise turnout?** (Matt, 2026-12-29: test on primary and special
-  elections in many states, against each state's own usual turnout; Missouri's
-  one August without a hot measure, 2024, drew the fewest votes of four); add "does it
+  Turnout graded too (`notebooks/hot_turnout.py`): hot measures go with +1.9
+  points in midterms, +0.7 in presidential years, more in primaries. Next for
+  heat: control turnout for a Senate or governor's race the same day; add "does it
   split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
   the vote (generic ballot, special-election swings) to size the statewide
   shift; (b) exposure from the FCC political files (TV and radio ad orders by
