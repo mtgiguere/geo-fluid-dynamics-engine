@@ -81,6 +81,29 @@ it) and that Kansas City police and court fees were not. So a pass is a
 reason to register the score for future measures, not proof. The frozen
 method rule for January 17 does not change.
 
+### Results, same day (`notebooks/hot_topics.py`)
+
+Run as frozen. The raters agree closely (rank r 0.98, average gap 0.4 of 10).
+
+1. **Heat goes with party-line voting: yes.** Rank r = 0.51, shuffle p = 0.003,
+   n = 31. Of the signs alone, "draw" is strongest (0.62), "simple" weakest
+   (0.11); looked at afterward, so not a reason to re-weight.
+2. **It helps a forecast: no.** 2024: average slope miss 0.135 against 0.219
+   for the past average, a clear win. 2026: 0.212 against 0.195, a loss. The
+   rule was both, so it fails.
+3. **Drivers get answered more: 35 of 41 same-ballot pairs.** Ballot order may
+   be part of it.
+
+**What the failure teaches** (after the fact). Hot is not the same as divided:
+the income tax phase-out scored 7.5 and had almost no party line (0.04),
+because both parties' voters rejected it. Next version to test: does the
+question split *voters* or only leaders? That needs a gauge from before the
+vote, such as a poll by party. Amendments 6 and 8 were more party-line than
+their low scores suggested.
+
+**So:** the score sets no forecast. The driver / passenger idea is the part to
+keep. Next: control for ballot order, then the pendulum gauge.
+
 **Where ads could be seen** (asked by Matt, 2026-12-29):
 - *Billboards:* no free public database found. Commercial trackers
   (Vivvix) sell it. Campaign filings show some by vendor: $15,000 "billboards"

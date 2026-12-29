@@ -14,6 +14,11 @@ identification for the ideal-point/severity model.
   orientation convention shared with `geofluid.ingest.referendum`);
   `severity_note` is a researcher's characterization of extremity, a
   *prior* — estimated cutpoints replace it once the model exists.
+- `mo_measure_money.csv`: committee money per Missouri measure (John Reed,
+  CC BY 4.0; see `docs/DATA_SOURCES.md`).
+- `mo_hot_topic_sheet.csv`, `mo_hot_topic_ratings.csv`: the 31 Missouri
+  questions as the raters saw them, and both raters' scores (rules in
+  `docs/RESEARCH_LOG.md`, 2026-12-29). Never edited after scoring.
 - `DESIGN_MATRIX.md` — auto-generated overlap summary: cross-topic
   same-ballot pairs (severity identifiers) and repeat geographies
   (drift anchors). This is the county-ingest priority list.
