@@ -164,6 +164,47 @@ such gap (+0.8 against +0.6). Five elections, found by looking: a hunch. It can 
 tested on the November 2026 midterm once state turnout is published, if the
 list and the scores are fixed before anyone opens that file.
 
+### Fixed in advance: the hunch meets November 2026
+
+Written before the 2026 measures were scored and before any state-by-state 2026
+turnout file was opened. The measures' results were already known.
+
+**The hot measures.** Five in four states: Idaho Proposition One, Missouri
+Amendment 3, Nevada Question 6, Virginia Question 1 (all abortion) and Virginia
+Question 2 (marriage).
+
+**Scoring.** Two fresh raters, the same 0 to 2 rule as before, from
+`data/catalog/hot_stakes_2026_sheet.csv`: the five, shuffled among 15 measures
+that already have scores. The 15 show whether these raters use the scale the
+same way: if their average differs from the old one by more than 0.25 on those
+15, that is reported and the 2026 scores stand as given.
+
+**The hunch, made exact.** An election counts as a *high-stakes first vote* when
+one of its measures averages 1.5 or more and is the state's first statewide vote
+on that topic in our catalog. Among the five, only Idaho and Virginia Question 1
+are first votes, so at most two states can qualify. If none does, there is no
+test.
+
+**The test.** Same yardstick as the big-race check: midterms 1998-2026, state
+habit, year mood, a Senate race, a close Senate race, a close governor's race
+(10 points), hot elections kept out of the fit. Average surprise of the
+qualifying states against 10,000 random draws of as many 2026 states without a
+hot measure. One-sided, 0.05.
+
+**Data.** The first UF Election Lab release with 2026 rates, same definition as
+now (total ballots counted over eligible voters). A state without that number
+is missing; nothing is put in its place.
+
+**What it can and cannot say.** One or two states against normal swings of 4
+points. Even if the real effect were the +6.4 seen before, one state would
+pass only about half the time. A pass is encouraging, not proof; a miss is weak
+evidence against.
+
+**Already seen, so not deciding.** Missouri's 2026 turnout by county lean, and
+Nevada's total vote on Question 6. Neither can qualify. Both are reported beside
+the test. Idaho also had an advisory question on guns the same day, another hot
+subject: a jump there could not be credited to abortion alone.
+
 ---
 
 ## 2026-12-29: Driver or passenger? A hot-topic score
