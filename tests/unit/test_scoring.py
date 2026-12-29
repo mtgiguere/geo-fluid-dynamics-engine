@@ -21,6 +21,7 @@ from geofluid.scoring import (
     pattern_rmse,
     range_coverage,
     relevel,
+    same_ballot_agreement,
     score_counties,
     score_level,
     score_summary,
@@ -236,3 +237,27 @@ def test_pattern_logit_rmse_is_the_typical_miss_that_sizes_a_range() -> None:
     turnout = pd.Series([1.0, 1.0], index=["A", "B"])
 
     assert pattern_logit_rmse(pred, actual, turnout) == pytest.approx(0.4)
+
+
+def test_same_ballot_agreement_counts_pairs_ordered_the_same_way() -> None:
+    """Does money order measures the way voters do? Ballot X has three
+    measures: money 9, 5, 1 and votes 90, 40, 60. Pairs: 9-5 agrees (90 > 40),
+    9-1 agrees (90 > 60), 5-1 disagrees (40 < 60). Ballot Y has two: money
+    1, 2 and votes 500, 700, which agrees. Pairs across ballots are never
+    formed (Y's 500 votes come from a different electorate). So 3 of 4."""
+    a = pd.Series([9.0, 5.0, 1.0, 1.0, 2.0], index=list("pqrst"))
+    b = pd.Series([90.0, 40.0, 60.0, 500.0, 700.0], index=list("pqrst"))
+    ballot = pd.Series(["X", "X", "X", "Y", "Y"], index=list("pqrst"))
+
+    assert same_ballot_agreement(a, b, ballot) == (3, 4)
+
+
+def test_same_ballot_agreement_leaves_out_ties_and_missing_values() -> None:
+    """Two measures with no campaign both spent 0: money cannot say which is
+    hotter, so that pair is neither right nor wrong. A measure whose money is
+    unknown (NaN) can be paired with nothing. Money 0, 0, 5, NaN and votes
+    10, 20, 30, 40 leave two usable pairs (0-5 twice), both agreeing."""
+    a = pd.Series([0.0, 0.0, 5.0, np.nan])
+    b = pd.Series([10.0, 20.0, 30.0, 40.0])
+
+    assert same_ballot_agreement(a, b, pd.Series(["X"] * 4)) == (2, 2)

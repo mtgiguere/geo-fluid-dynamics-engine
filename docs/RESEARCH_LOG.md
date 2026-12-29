@@ -12,6 +12,69 @@ says so.
 
 ---
 
+## 2026-12-29: Dollars to donuts: does campaign money rank measures the way voters do?
+
+The plan, written **before** any comparison was computed. First piece of the
+information-environment study (`BACKLOG.md`).
+
+**The question.** Is campaign spending a usable gauge of how "hot" a measure
+is, one that can be read before the vote?
+
+**The data.** Spending per committee and side from John Reed's compilation of
+Missouri Ethics Commission reports (final reports, data as of 2026-12-06).
+Usable for nine measures: marijuana and Kansas City police 2022; abortion and
+Kansas City police (August) 2024; Amendments 4 and 5 of August 2026; and
+Amendments 3 and 6 and Prop A of November 2026. Amendments 7 and 8 of 2026
+had no organized committee on either side (KOMU), entered as zero with that
+source. Not loaded there yet, so **missing, not zero**: five measures of
+November 2024 and the 2022 convention question.
+
+**Heat** is how many voters answered the question: votes cast on the measure,
+compared only with other measures on the **same ballot**, since every voter
+that day saw them all.
+
+**The test.** Take every pair of measures on the same ballot with spending
+for both (12 pairs: ten in November 2026, one in November 2022, one in August
+2026). Count the pairs where the measure with more money also drew more votes.
+Coin-flipping gives half. The pairs overlap, so there is no p-value from the
+count; for November 2026 alone, the exact chance of its ordering or better
+over all 120 orderings of five is reported beside it.
+
+**Money shared between measures.** One committee (Protect Freedom and
+Democracy, $1.2 million) worked on three November measures and does not split
+its spending. It is left out of each measure's total and shown beside it; the
+ordering is checked both ways.
+
+**Already seen before writing this.** The dollar totals, and that roll-off in
+November 2026 ordered the measures like our level misses, with Amendment 8
+and Prop A the quiet ones. Prop A drew about $16 million, so a perfect match
+is already unlikely.
+
+**Fixed before the run.** Amendments 7 and 8 are tied at zero, so that pair
+cannot be ranked and is left out: 11 pairs, not 12.
+
+### Results, same day (`notebooks/measure_money.py`)
+
+- **8 of 11 pairs** ordered the same way, with or without the shared money.
+  November 2026 alone: 6 of 9, and 38 of the 120 orderings do as well or
+  better. A lead at most; luck explains it fine.
+- The hottest measure fits: Amendment 3 had the most money ($36.7 million) and
+  the most votes. **Prop A does not:** $15.8 million, second most, and the
+  fewest votes of the five, below two measures with no campaign.
+- The August pair is nearly a tie (593 votes in 1.4 million).
+- After the test, labelled so: the side that spent more won 6 of 7. The
+  exception is Amendment 5 (August 2026), which lost with 17%. Not causal.
+- The page counts one committee's $468,588 under both August measures without
+  saying so; the loader now catches that.
+
+**So:** spending alone is not the heat gauge. Next: news coverage (GDELT) and
+ballot wording, then the five missing 2024 measures, which would add ten or
+more pairs.
+Open: how much of each budget reached voters (ads, mail) rather than
+signature drives and lawyers.
+
+---
+
 ## 2026-12-18: Which forecasting method? Part 1, forecasting 2024 from 2022
 
 The plan for `notebooks/method_comparison.py`, written down **before** any

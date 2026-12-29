@@ -162,6 +162,15 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 | Source | `https://api.gdeltproject.org/api/v2/tv/tv?query="<name>" market:"National"&mode=timelinevol&datanorm=raw&timelinesmooth=0&format=csv`. Free; the API asks for at most one request every 5 seconds. Underlying captions: Internet Archive TV News Archive. |
 | Quirks | Nine national networks (CNN, MSNBC, Fox News, Bloomberg, CNBC, Fox Business, C-SPAN 1-3). Local stations in 2019 cover only San Francisco and DC. Surnames alone are ambiguous (Sarah Sanders, Fidel Castro, Harris County), so query full names. Podcasts are not covered. |
 
+## Campaign money for Missouri measures
+
+| File | `data/raw/us_mo_mec_money_20261229/follow_the_money.html` (`SHA256SUMS`). Committee totals committed as `data/catalog/mo_measure_money.csv`. |
+|---|---|
+| Source | John Reed, "Follow the Money", `https://politics.johnreed3.com/20261103-follow-the-money?r[]=<race>&r[]=...` (CC BY 4.0: credit him wherever the numbers appear), compiled from Missouri Ethics Commission reports; MEC data as of 2026-12-06. Use that hostname: the copies on other hostnames ask robots to stay out. The Commission's own site (mec.mo.gov) blocks scripts, so checking a figure there takes a browser. |
+| Consumed by | `geofluid.ingest.mec_money` (`parse_committee_money`, `spending_by_side`). |
+| Acceptance | 41 committee rows; all 15 side totals equal the page's own exact figures. Stop the Ban $27.3M and Her Health, Her Future $7.2M match the post-election news report (KQ2, 2026-12-04). |
+| Quirks | $0 with the note "no data downloaded" means **unknown**, not zero. Five November 2024 measures have no committees loaded yet. A committee working on several measures is printed in full under each, sometimes without a note. The raw page lists donors by name: keep it out of git. |
+
 ## Catalogs (committed, not raw)
 
 - `data/catalog/ballot_measures.csv` — 271 statewide measures, 1996–2025,
