@@ -113,6 +113,38 @@ above 7), and 10 of 26 are below zero. "Hot measures can bring people out" holds
 "a hot measure adds two points" does not describe the typical one. Next question:
 what do the big jumps share?
 
+### Follow-up: what do the big jumps share?
+
+**Not blind.** We already know which elections jumped. This looks for an idea to
+test later; it cannot confirm one. Written before any fact below was lined up
+with turnout.
+
+**Question 0, first: are they jumps at all?** Ordinary midterms vary too. Compare
+the share of hot and of ordinary elections more than 7 points above expected
+(big races taken out). If ordinary ones do it as often, the "big jumps" are
+normal noise and the rest is decoration.
+
+**Three facts per election** (with two hot measures on a ballot, the one with the
+higher value of that fact):
+
+1. *Divided:* how close the measure's own vote was, |yes - 50|, smaller = closer.
+2. *First time:* no earlier statewide vote on that topic in that state in our
+   catalog, which starts in 1996. Older votes are missed.
+3. *Stakes:* 0 to 2, how directly the result would change what people may legally
+   do. Scored by two fresh raters from `data/catalog/hot_stakes_sheet.csv`, which
+   shows no vote and no turnout; they are not told what the score is for.
+   Average of the two. The author expects this one to matter, so the author
+   does not score it.
+
+**Test.** Rank correlation of each fact with the turnout surprise over the 26 hot
+midterms, 10,000 shuffles, two-sided, and three facts means the bar is
+0.05 / 3 = 0.017. Whatever leads is then checked once on the 26 hot elections in
+presidential years: same direction, one-sided 0.05. Those surprises have been
+printed before, but never set beside these facts.
+
+**Limits.** 26 elections; several states appear more than once (Colorado four
+times). Raters know history, even when the sheet does not mention it.
+
 ---
 
 ## 2026-12-29: Driver or passenger? A hot-topic score
