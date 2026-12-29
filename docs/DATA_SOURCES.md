@@ -201,6 +201,20 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 | Consumed by | `geofluid.ingest.major_races.parse_close_governors` |
 | Acceptance | 1998-2018 against Algara-Sharif governor returns: every difference is an independent candidate or Alaska, which that file does not cover. 2022 has no second source here. |
 
+## National mood before an election
+
+| File | `data/raw/us_538_polls_20261229/raw_polls.csv` (`SHA256SUMS`) |
+|---|---|
+| Source | FiveThirtyEight, `github.com/fivethirtyeight/data`, `pollster-ratings/raw_polls.csv`. CC BY 4.0. |
+| Consumed by | `geofluid.ingest.mood.generic_ballot` (`House-G-US` rows: 883 polls, 1998-2022) |
+| Quirks | Polls reach back 60 days at most. Party-paid polls are marked in `partisan`. No 2024 polls. |
+
+| File | `data/raw/us_special_elections_20261229/special_election_index.csv` |
+|---|---|
+| Source | Daniel Donner, *Special Elections Index*, Daily Kos Elections, public Google sheet, last updated 2023-08-07. No stated licence: cite, do not republish the sheet. |
+| Consumed by | `geofluid.ingest.mood.special_election_index` |
+| Quirks | Two tables side by side (two-year and one-year). Specials held after an even-year November count toward the next cycle, so the two-year value is known before the vote. |
+
 ## Catalogs (committed, not raw)
 
 - `data/catalog/ballot_measures.csv` — 271 statewide measures, 1996–2025,

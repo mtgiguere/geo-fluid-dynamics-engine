@@ -1,0 +1,54 @@
+"""Tests for `geofluid.pendulum`: does the national mood move ballot measures?"""
+
+import pandas as pd
+import pytest
+
+from geofluid.pendulum import forecast_left_out, mood_slope
+
+MOOD = pd.Series({2006: 10.0, 2010: -6.0, 2014: -2.0, 2018: 8.0})
+
+
+def _measures(per_mood_point: float) -> pd.DataFrame:
+    """Measures that obey the rule exactly: labor starts at 55 and cannabis at
+    45 in 2010; labor gains 0.5 a year and cannabis 1.0; each point of state
+    lean adds 0.3; a progressive "yes" adds 2; each point of mood adds
+    `per_mood_point`."""
+    rows = []
+    for year, mood in MOOD.items():
+        for topic, start, trend in (("labor", 55.0, 0.5), ("cannabis", 45.0, 1.0)):
+            for lean, yes in ((-10.0, 1.0), (4.0, 0.0), (12.0, 1.0)):
+                share = start + trend * (int(str(year)) - 2010) + 0.3 * lean + 2.0 * yes
+                rows.append((year, topic, lean, yes, share + per_mood_point * mood))
+    return pd.DataFrame(rows, columns=["year", "topic", "lean", "yes_side", "share"])
+
+
+def test_mood_slope_finds_the_points_per_point_of_mood() -> None:
+    """Everything else in the made-up measures is explained exactly, so the
+    fit must return the 0.4 points per point of mood that was put in."""
+    assert mood_slope(_measures(0.4), MOOD) == pytest.approx(0.4)
+
+
+def test_each_election_is_forecast_from_the_others_only() -> None:
+    """Measures that obey the rule exactly are forecast exactly, mood
+    included. Then 2018 is spoiled by adding 9 points to its results: a
+    forecast made without looking at 2018 cannot notice, so its forecasts
+    stay where they were."""
+    clean = _measures(0.4)
+    spoiled = clean.copy()
+    spoiled["share"] += 9.0 * (spoiled["year"] == 2018)
+
+    before = forecast_left_out(clean, MOOD)
+    after = forecast_left_out(spoiled, MOOD)
+
+    assert before.tolist() == pytest.approx(clean["share"].tolist())
+    in_2018 = clean["year"] == 2018
+    assert after[in_2018].tolist() == pytest.approx(before[in_2018].tolist())
+
+
+def test_without_a_mood_the_forecast_ignores_it() -> None:
+    """The same forecast with no mood, for comparison. When mood truly has no
+    effect it is exact; when it has, it must miss."""
+    calm, moved = _measures(0.0), _measures(0.4)
+
+    assert forecast_left_out(calm).tolist() == pytest.approx(calm["share"].tolist())
+    assert (forecast_left_out(moved) - moved["share"]).abs().mean() > 1.0

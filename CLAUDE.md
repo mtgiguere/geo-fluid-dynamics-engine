@@ -86,6 +86,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   `mec_money` (campaign spending per Missouri measure and side),
   `turnout_rates` (November and midterm-primary turnout, state × year),
   `major_races` (Senate margins, close governor's races),
+  `mood` (generic-ballot polls, special-election index),
   `mexico` (2022 recall and 2018 presidential → municipality panels)
 - `src/geofluid/panel/`: `master` (returns + demographics + swing), `spine` (1868–2024),
   `measures` (tidy `fips × measure_id` with orientation-corrected `progressive_share`)
@@ -102,6 +103,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/scoring`: the scorecard (county error, skill vs party-only baseline,
   coverage, `relevel`, `score_level`, coupling, `pattern_rmse`, `range_coverage`)
 - `src/geofluid/turnout`: `turnout_surprise` (turnout above what state and year predict)
+- `src/geofluid/pendulum`: `mood_slope`, `forecast_left_out` (national mood vs measures)
 - `src/geofluid/seal`: seal-then-reveal manifests for the 2026 playbooks
 - `src/geofluid/realignment`, `src/geofluid/scope`
 - `src/geofluid/map/`: `layers` (GeoJSON + per-year metrics), `svg` (`project_rings`,

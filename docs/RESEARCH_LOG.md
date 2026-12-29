@@ -57,6 +57,26 @@ large effect. States pick what goes on the ballot, and may do so with the mood i
 mind. 2024 and 2026 are not in either file and stay out: they are the next
 check, once the same gauges can be read for them.
 
+**Results, same day (`notebooks/pendulum.py`): no gauge passes.** 192 measures; three
+Alaska ones dropped (no 1996 county file for Alaska).
+
+| Mood | Points per point of mood | p | Bar | Average miss |
+|---|---|---|---|---|
+| none | | | | 8.80 |
+| Polls | +0.19 | 0.22 | 0.025 | 8.86 |
+| Special elections | +0.28 | 0.09 | 0.025 | 8.87 |
+| Actual House vote (yardstick) | +0.19 | 0.21 | 0.05 | 8.87 |
+
+The yardstick fails too, so the gauges are not the problem: polls track the House
+vote at r = 0.90, special elections at 0.67. All three signs are the expected one.
+Luck alone reaches about +/-0.45, so an effect smaller than 4 points per 10 points
+of mood cannot be seen with 13 elections.
+
+**So:** the statewide level of a forecast should not be moved by the national mood.
+Not shown: that the mood does nothing. A sharper test compares the same question in
+the same state in different years, which removes most of the noise between
+measures.
+
 ## 2026-12-29: Does a hot measure bring people out?
 
 Matt's question. The plan, committed **before** any surprise was computed.
