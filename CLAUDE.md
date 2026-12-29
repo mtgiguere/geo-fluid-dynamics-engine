@@ -94,8 +94,10 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/dissonance`: issue-vs-party gap, `issue_resistance`
 - `src/geofluid/targeting`: `build_itinerary`, `history_buckets`, `build_playbook`,
   `playbook_budget_split`
+- `src/geofluid/forecast`: the method comparison (`partisan_fit`, `blend_pattern`,
+  `similarity_weights`, `single_analog_weights`, `surprise_trend`)
 - `src/geofluid/scoring`: the scorecard (county error, skill vs party-only baseline,
-  coverage, `relevel`, `score_level`, coupling)
+  coverage, `relevel`, `score_level`, coupling, `pattern_rmse`, `range_coverage`)
 - `src/geofluid/seal`: seal-then-reveal manifests for the 2026 playbooks
 - `src/geofluid/realignment`, `src/geofluid/scope`
 - `src/geofluid/map/`: `layers` (GeoJSON + per-year metrics), `svg` (`project_rings`,

@@ -15,6 +15,7 @@ that is.
 """
 
 import math
+from typing import cast
 
 import numpy as np
 import pandas as pd
@@ -134,3 +135,58 @@ def bracket_odds(
         return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
     return phi((central - 0.5) / sd), phi((central + shift - 0.5) / sd), sd
+
+
+def pattern_rmse(
+    pred: "pd.Series[float]", actual: "pd.Series[float]", turnout: "pd.Series[float]"
+) -> float:
+    """How well a forecast called WHERE a measure ran strong and weak.
+
+    The forecast is first shifted (`relevel`) so its turnout-weighted
+    statewide share equals the real one, which takes the level call out of
+    the grade. What is left is the root-mean-square county miss, in points
+    out of 100.
+    """
+    shifted = _at_actual_level(pred, actual, turnout)
+    return float(np.sqrt(((shifted - actual) ** 2).mean()) * 100)
+
+
+def pattern_logit_rmse(
+    pred: "pd.Series[float]", actual: "pd.Series[float]", turnout: "pd.Series[float]"
+) -> float:
+    """The same pattern miss as `pattern_rmse`, on the logit scale: the
+    typical miss used to size a county range (a 90% range is 1.645 times it
+    either side)."""
+    shifted = _at_actual_level(pred, actual, turnout)
+    return float(np.sqrt(((_logit(shifted) - _logit(actual)) ** 2).mean()))
+
+
+def _at_actual_level(
+    pred: "pd.Series[float]", actual: "pd.Series[float]", turnout: "pd.Series[float]"
+) -> "pd.Series[float]":
+    w = turnout.reindex(actual.index)
+    target = float((actual * w).sum() / w.sum())
+    return relevel(pred.reindex(actual.index), target=target, weights=w / w.sum())
+
+
+def range_coverage(
+    pred: "pd.Series[float]",
+    actual: "pd.Series[float]",
+    turnout: "pd.Series[float]",
+    *,
+    half_width: float,
+) -> float:
+    """The share of counties whose real vote fell inside their range.
+
+    Each county's range is its forecast, at the real statewide level, plus or
+    minus `half_width` on the logit scale (so a range is narrower in points
+    near 0 or 100 than near 50, as real votes are). A 90% range should hold
+    about 0.9 of counties.
+    """
+    centre = _logit(_at_actual_level(pred, actual, turnout))
+    inside = (_logit(actual) - centre).abs() <= half_width
+    return float(inside.mean())
+
+
+def _logit(p: "pd.Series[float]") -> "pd.Series[float]":
+    return cast("pd.Series[float]", np.log(p / (1 - p)))
