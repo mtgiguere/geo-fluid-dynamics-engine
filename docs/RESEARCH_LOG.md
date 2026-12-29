@@ -12,6 +12,71 @@ says so.
 
 ---
 
+## 2026-12-29: The pendulum: can the national mood be read before a measure is voted on?
+
+**The question (Matt).** 2026 was a wave. Does a wave carry ballot measures with
+it, and could we have read its size beforehand, to set the statewide level of a
+forecast?
+
+*Plan, written before any mood reading was set beside a ballot measure.* Seen
+already: both gauges' values by year, and how the polls compared with the House
+vote.
+
+**The gauges.** Both known before election day, both positive toward Democrats.
+
+1. *Polls.* "Which party would you vote for in Congress?" National polls from
+   FiveThirtyEight's file, dated 1 to 21 days before the election, polls paid for by
+   a party left out. Average within each pollster, then across pollsters.
+2. *Special elections.* Daniel Donner's biennial index: how districts that voted
+   early, in special elections, moved from their last vote. It stops before
+   each even-year November.
+
+*Yardstick, not a gauge:* the actual House vote that day. If even the real wave
+does not move measures, no gauge of it can.
+
+**The measures.** Every November measure of an even year, 1998 to 2022, in our
+catalog with a known result: 195, on five topics. 13 elections.
+
+**The fit.** Progressive share of the vote, explained by: topic; a straight-line
+trend over time for each topic (marriage and cannabis moved for their own
+reasons); the state's lean in the *previous* presidential election, relative to the
+country; whether the progressive side was "yes" (people unsure tend to vote no);
+and the mood. The number we want: points of measure vote per point of mood.
+
+**The test.** 195 measures, but only 13 moods, so the years are what counts.
+Shuffle the 13 moods among the years, refit, 10,000 times. One-sided (a mood
+toward Democrats helps the progressive side). Two gauges, so the bar is 0.025
+each. The yardstick is reported at 0.05.
+
+**Does it help a forecast?** Leave one election out at a time, fit on the other 12,
+forecast its measures with and without the mood. Average miss in points. A gauge
+is *useful* only if it passes the test and lowers this miss.
+
+**Limits.** Measures differ far more than years do; 13 years can only show a
+large effect. States pick what goes on the ballot, and may do so with the mood in
+mind. 2024 and 2026 are not in either file and stay out: they are the next
+check, once the same gauges can be read for them.
+
+**Results, same day (`notebooks/pendulum.py`): no gauge passes.** 192 measures; three
+Alaska ones dropped (no 1996 county file for Alaska).
+
+| Mood | Points per point of mood | p | Bar | Average miss |
+|---|---|---|---|---|
+| none | | | | 8.80 |
+| Polls | +0.19 | 0.22 | 0.025 | 8.86 |
+| Special elections | +0.28 | 0.09 | 0.025 | 8.87 |
+| Actual House vote (yardstick) | +0.19 | 0.21 | 0.05 | 8.87 |
+
+The yardstick fails too, so the gauges are not the problem: polls track the House
+vote at r = 0.90, special elections at 0.67. All three signs are the expected one.
+Luck alone reaches about +/-0.45, so an effect smaller than 4 points per 10 points
+of mood cannot be seen with 13 elections.
+
+**So:** the statewide level of a forecast should not be moved by the national mood.
+Not shown: that the mood does nothing. A sharper test compares the same question in
+the same state in different years, which removes most of the noise between
+measures.
+
 ## 2026-12-29: Does a hot measure bring people out?
 
 Matt's question. The plan, committed **before** any surprise was computed.

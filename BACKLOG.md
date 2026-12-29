@@ -64,9 +64,10 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   share: nothing passed (closeness, first vote, stakes). Hunch for later:
   high-stakes first votes. Trigger: 2026 state turnout published by the
   UF Election Lab. Scores and rule are locked (RESEARCH_LOG, "the hunch meets
-  November 2026"): one test, Idaho. Do not open the file before rereading the rule. Next for heat: add "does it split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
-  the vote (generic ballot, special-election swings) to size the statewide
-  shift; (b) exposure from the FCC political files (TV and radio ad orders by
+  November 2026"): one test, Idaho. Do not open the file before rereading the rule. Next for heat: add "does it split voters, not only leaders?" from pre-vote polls by party. Then: (a) the
+  pendulum: DONE 2026-12-29 (`notebooks/pendulum.py`), no gauge passes and neither does
+  the real House vote; do not shift a forecast by the mood. Sharper retry: same
+  question, same state, different years; and 2024 and 2026 as a fresh check; (b) exposure from the FCC political files (TV and radio ad orders by
   station) plus GDELT; billboards only as far as campaign filings show them.
   Trigger: (a) now; (b) with the GDELT pilot.
 
