@@ -42,7 +42,7 @@ from geofluid.ingest.county_returns import load_county_returns
 from geofluid.ingest.historical_returns import load_historical_returns
 from geofluid.ingest.mood import generic_ballot, special_election_index
 from geofluid.panel.spine import build_returns_spine
-from geofluid.pendulum import forecast_left_out, mood_slope
+from geofluid.pendulum import forecast_left_out, mood_slope, repeat_slope
 
 ROOT = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "pyproject.toml").exists())
 RAW = ROOT / "data/raw"
@@ -145,10 +145,45 @@ by_year = (measures["share"] - forecast_left_out(measures)).groupby(measures["ye
 print(gauges.join(by_year.agg(["size", "mean"]).round(1)).round(1).to_string())
 
 # %% [markdown]
+# ## Sharper: the same question asked twice
+#
+# 34 repeats of a question in the same state, listed in
+# `data/catalog/repeat_votes.csv` with the plan, before the run.
+
+# %%
+repeats = pd.read_csv(ROOT / "data/catalog/repeat_votes.csv").merge(
+    catalog, on="measure_id", validate="1:1"
+)
+repeats["share"] = repeats["yes_pct"].where(
+    repeats["progressive_side"] == "yes", 100 - repeats["yes_pct"]
+)
+print(len(repeats), "votes in", repeats["series"].nunique(), "series")
+rng = np.random.default_rng(SEED)
+for name, bar in (("polls", 0.025), ("special elections", 0.025), ("actual House vote", 0.05)):
+    mood = gauges[name]
+    slope = repeat_slope(repeats, mood)
+    luck = np.array(
+        [
+            repeat_slope(repeats, pd.Series(rng.permutation(mood.to_numpy()), index=mood.index))
+            for _ in range(DRAWS)
+        ]
+    )
+    p = (1 + (luck >= slope).sum()) / (1 + DRAWS)
+    print(
+        f"{name}: {slope:+.2f} points per point of mood, p = {p:.3f} (bar {bar}); "
+        f"luck's middle 95%: {np.quantile(luck, 0.025):+.2f} to {np.quantile(luck, 0.975):+.2f}"
+    )
+
+# %% [markdown]
 # **How to read it.** The last line of the test is the telling one. Even the *real*
 # wave, measured on the day, does not clearly move measures. So the gauges are not
 # at fault: the polls follow the House vote closely (r = 0.90). Measures mostly go
 # their own way.
+#
+# **The same question asked twice says the same.** Comparing each question only with
+# itself (34 repeats) gives nearly the same small numbers, and still none passes.
+# Special elections come closest (+2.8 points per 10, 5 in 100 by luck, against a
+# bar of 2.5 in 100). It is the reading to watch in 2024 and 2026.
 #
 # **For the field: what this means for you.** Do not relax because it is a good
 # year, and do not give up because it is a bad one. Measures have passed and failed

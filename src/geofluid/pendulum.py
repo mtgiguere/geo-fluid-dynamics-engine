@@ -39,3 +39,16 @@ def forecast_left_out(measures: pd.DataFrame, mood: pd.Series | None = None) -> 
         effects, *_ = np.linalg.lstsq(design[~out], share[~out], rcond=None)
         forecast[out] = design[out] @ effects
     return pd.Series(forecast, index=measures.index)
+
+
+def repeat_slope(measures: pd.DataFrame, mood: pd.Series) -> float:
+    """The same, comparing each question only with itself in other years.
+
+    `series` names a state and question; its own normal level takes the place
+    of the state's lean and the yes/no side, which hardly change within it.
+    """
+    series = pd.get_dummies(measures["series"], dtype=float)
+    trend = pd.get_dummies(measures["topic"], dtype=float).mul(measures["year"] - 2010, axis=0)
+    design = np.column_stack([measures["year"].map(mood), series, trend])
+    effects, *_ = np.linalg.lstsq(design, measures["share"].to_numpy(), rcond=None)
+    return float(effects[0])

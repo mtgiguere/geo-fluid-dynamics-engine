@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from geofluid.pendulum import forecast_left_out, mood_slope
+from geofluid.pendulum import forecast_left_out, mood_slope, repeat_slope
 
 MOOD = pd.Series({2006: 10.0, 2010: -6.0, 2014: -2.0, 2018: 8.0})
 
@@ -52,3 +52,22 @@ def test_without_a_mood_the_forecast_ignores_it() -> None:
 
     assert forecast_left_out(calm).tolist() == pytest.approx(calm["share"].tolist())
     assert (forecast_left_out(moved) - moved["share"]).abs().mean() > 1.0
+
+
+def test_repeat_slope_compares_each_question_only_with_itself() -> None:
+    """Two questions, each asked in three years. Labor in Ohio: 60 + 0.5 a
+    year + 0.4 per point of mood. Cannabis in Utah: 30 + 1.0 a year + 0.4 per
+    point. Their levels are 30 points apart, and a third question asked only
+    once, at 99, has nothing to be compared with. The answer is 0.4."""
+    rows = [
+        (series, topic, year, level + trend * (year - 2010) + 0.4 * MOOD[year])
+        for series, topic, level, trend in (
+            ("oh_wage", "labor", 60.0, 0.5),
+            ("ut_cannabis", "cannabis", 30.0, 1.0),
+        )
+        for year in (2006, 2010, 2018)
+    ]
+    rows.append(("wy_wage", "labor", 2014, 99.0))
+    measures = pd.DataFrame(rows, columns=["series", "topic", "year", "share"])
+
+    assert repeat_slope(measures, MOOD) == pytest.approx(0.4)
