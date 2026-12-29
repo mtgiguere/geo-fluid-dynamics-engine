@@ -28,6 +28,9 @@ jobs:
       run-format-check: true
       run-mypy: true
       test-args: '--cov-branch'
+      # Pillow ImageMath crash, no fixed release yet; nothing here uses ImageMath.
+      # Recheck every two weeks; the list of ignored CVEs is in BACKLOG.md.
+      audit-args: '--ignore-vuln CVE-2026-137940'
 
   web:
     uses: mtgiguere/qa_pipeline/.github/workflows/node-qa.yml@main
