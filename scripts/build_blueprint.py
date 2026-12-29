@@ -435,11 +435,14 @@ _TEMPLATE = r"""<!doctype html>
       <div>
         <div class="num">FINDING 7</div>
         <h3>Party gets you close. The county's own record gets you closer.</h3>
-        <p>Before predicting anything we pretended each past measure hadn't happened and
-        predicted it from the others. We raced two ideas against party alone. The winner adds what
-        the county did last time on the same kind of question. Where there was a last time, party
-        alone missed the typical county by 3.76 points. Ours missed by 3.39. That's the one
-        we took to November.</p>
+        <p>Before November we raced two ideas against party alone on Missouri's past measures.
+        The winner adds what the county did last time on the same kind of question, and that's
+        the one we took to the vote.</p>
+        <p>Then we gave the idea a harder test. We hid Missouri's eight 2024 measures and
+        forecast them using only votes through 2022. With a past vote on the same subject to
+        learn from, it beat party alone 6 times out of 7. On the minimum wage it missed the
+        typical county by 3.2 points, against 6.1 for party alone. On court fees, learned from
+        the 2022 police funding vote, 3.8 against 8.0.</p>
       </div>
       <figure><img src="{panels}"
         alt="Five Missouri measures: predicted share against partisanship, model versus baseline">

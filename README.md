@@ -60,9 +60,12 @@ in the order the argument built, including the ideas that failed their tests:
 - Geography beats demographic similarity as the organizer of change
   (Moran's I 0.62 vs 0.28); education is the secondary edge.
 - Realignments flicker (the education cleavage lit in 2016–2020, faded 2024).
-- For predicting a new measure, partisanship alone is a strong baseline
-  (3.69 pp county error); the pooled ideal point lost to it (3.80). Where a past
-  measure on the same issue exists, adding it won: 3.39 against party's 3.76.
+- For predicting a new measure, learn from the last vote on the same subject.
+  Forecasting Missouri's eight 2024 measures from votes through 2022, it beat
+  partisanship alone 6 of the 7 times one existed (minimum wage: 3.2 points of
+  county error against 6.1; court fees, from the 2022 police funding vote: 3.8
+  against 8.0). Over all eight, 6.35 against 6.84. With no same-subject vote,
+  party is the better guide: on abortion, 10.0 against 16.2.
 - Deep time: the 1892 Populist vote predicted the 1932 New Deal break forty
   years later (r = +0.38), the same dormant-then-activated structure seen in
   modern European persistence studies.

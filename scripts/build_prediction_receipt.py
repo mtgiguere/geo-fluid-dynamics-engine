@@ -637,9 +637,9 @@ _TEMPLATE = r"""<!doctype html>
 <summary>Read the original forecast: every call, the county map, and the full plan</summary>
 <section class="wrap">
   <p class="thesis">This is the forecast as we published it before the vote.</p>
-  <p>New since then: the result line on each card, one corrected column label (marked below), and
-  the budget calculator, which moved to the top of the page. One more thing has changed: we went
-  on to catch ideas moving from neighbor to neighbor.
+  <p>New since then: the result line on each card, one corrected column label and one added
+  test result (both marked below), and the budget calculator, which moved to the top of the page.
+  One more thing has changed: we went on to catch ideas moving from neighbor to neighbor.
   <a href="waves.html">Watch one travel &rarr;</a></p>
 </section>
 
@@ -662,6 +662,10 @@ _TEMPLATE = r"""<!doctype html>
     <div>
       <p class="thesis">Partisanship alone misses the typical county by {bt[partisan]} points.
       Our method misses it by {bt[analog]}. Everything on this page rests on that gap.</p>
+      <p><b>Added December 2026: a harder test.</b> We hid Missouri's eight 2024 measures and
+      forecast them using only votes through 2022. With a past vote on the same subject to learn
+      from, the county's record beat party alone 6 times out of 7. On the minimum wage it missed
+      the typical county by 3.2 points, against 6.1 for party alone.</p>
       <details><summary>For the technically minded</summary>
         <p>Leave-one-out backtest on 13 general-election measures, statewide level given, scored
         as county RMSE in percentage points. Partisanship only (logit-linear on the era's
