@@ -62,8 +62,9 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   The midterm result survives taking out Senate and close governor's races, but
   rests on a few big jumps (median +0.6). What the big jumps
   share: nothing passed (closeness, first vote, stakes). Hunch for later:
-  high-stakes first votes. Trigger: 2026 state turnout published; score the 2026
-  measures BEFORE opening it. Next for heat: add "does it split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
+  high-stakes first votes. Trigger: 2026 state turnout published by the
+  UF Election Lab. Scores and rule are locked (RESEARCH_LOG, "the hunch meets
+  November 2026"): one test, Idaho. Do not open the file before rereading the rule. Next for heat: add "does it split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
   the vote (generic ballot, special-election swings) to size the statewide
   shift; (b) exposure from the FCC political files (TV and radio ad orders by
   station) plus GDELT; billboards only as far as campaign filings show them.

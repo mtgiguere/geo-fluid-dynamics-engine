@@ -22,6 +22,9 @@ identification for the ideal-point/severity model.
 - `hot_stakes_sheet.csv`, `hot_stakes_ratings.csv`: 60 abortion and marriage
   measures (November, 1996-2022) and two raters' scores, 0 to 2, for how directly
   the result would change what people may do. Never edited after scoring.
+- `hot_stakes_2026_sheet.csv`, `hot_stakes_2026_ratings.csv`: the same scoring for
+  the five November 2026 measures, among 15 already scored, locked before any 2026
+  state turnout file was opened. Never edited after scoring.
 - `DESIGN_MATRIX.md` — auto-generated overlap summary: cross-topic
   same-ballot pairs (severity identifiers) and repeat geographies
   (drift anchors). This is the county-ingest priority list.
