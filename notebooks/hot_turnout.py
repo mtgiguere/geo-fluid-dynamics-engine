@@ -31,6 +31,10 @@
 # "Extra" means above what that state and that year usually see. The effect
 # varies widely: Kansas 2022 was +24, and 10 of the 26 midterms came in below
 # expectation.
+#
+# **It is not the big race above it.** With Senate and close governor's races
+# taken out, the midterm effect is still +1.9 points (chance of luck: 4 in
+# 1,000).
 
 # %%
 from pathlib import Path
@@ -38,6 +42,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from geofluid.ingest.major_races import parse_close_governors, senate_margins
 from geofluid.ingest.turnout_rates import load_november_turnout, parse_primary_turnout
 from geofluid.turnout import turnout_surprise
 
@@ -69,9 +74,14 @@ HOT_PRIMARIES = [("AK", 2010), ("MO", 2010), ("MO", 2018), ("OK", 2018), ("KS", 
 
 
 # %%
-def hot_versus_placebo(name: str, turnout: pd.DataFrame, hot: list[tuple[str, int]]) -> pd.Series:
+def hot_versus_placebo(
+    name: str,
+    turnout: pd.DataFrame,
+    hot: list[tuple[str, int]],
+    controls: tuple[pd.DataFrame, ...] = (),
+) -> pd.Series:
     in_table = [h for h in hot if h[1] in turnout.columns]
-    surprise = turnout_surprise(turnout, in_table).stack().dropna()
+    surprise = turnout_surprise(turnout, in_table, controls).stack().dropna()
     is_hot = surprise.index.isin(in_table)
     treated, ordinary = surprise[is_hot], surprise[~is_hot]
     if treated.empty:
@@ -120,10 +130,59 @@ for topic in ("abortion", "marriage"):
     print(topic, "midterms:", round(main[main.index.isin(only)].mean(), 2), "points")
 
 # %% [markdown]
-# **How to read it.** No single state makes the midterm result, but Hawaii 1998
-# is a big part of it: without it the average is +1.4 points and luck becomes
-# a 4-in-100 explanation. A real effect, probably between one and two points,
-# not a settled number.
+# ## Follow-up: is it the measure, or the big race above it?
+#
+# The same test, with the big races taken out first: a Senate race on the
+# ballot, a Senate race decided by under 10 points, a governor's race decided
+# by under 10. Planned in `docs/RESEARCH_LOG.md` before any race was linked to
+# turnout.
+
+# %%
+senate_raw = pd.read_csv(
+    RAW / "us_medsl_senate_20261229/1976-2024-senate-state.tab", sep="\t", dtype={"special": str}
+)
+senate = senate_margins(senate_raw).reindex(index=midterm.index, columns=midterm.columns)
+governor = pd.DataFrame(
+    {
+        year: parse_close_governors(
+            (RAW / f"us_wikipedia_governors_20261229/{year}.html").read_text("utf-8")
+        )
+        .rename(index=postal)
+        .reindex(midterm.index)
+        for year in midterm.columns
+    }
+)
+
+
+def big_races(cutoff: float) -> tuple[pd.DataFrame, ...]:
+    # A blank is "no race" or "not close", and both count as 0.
+    return tuple(x.astype(float) for x in (senate.notna(), senate < cutoff, governor < cutoff))
+
+
+names = ("Senate race", "Senate race under 10", "governor's race under 10")
+hot_cells = midterm.stack().dropna().index.isin(hot_november)
+for label, table in zip(names, big_races(10), strict=True):
+    flag = table.stack()[midterm.stack().dropna().index]
+    print(
+        f"{label}: {flag[hot_cells].mean():.0%} of hot, {flag[~hot_cells].mean():.0%} of ordinary"
+    )
+
+controlled = hot_versus_placebo("Big races taken out", midterm, hot_november, big_races(10))
+hot_versus_placebo("  cutoff 5 points", midterm, hot_november, big_races(5))
+masked = midterm.copy()
+masked.loc["HI", 1998] = np.nan
+no_hawaii = [h for h in hot_november if h != ("HI", 1998)]
+hot_versus_placebo("  without HI 1998", masked, no_hawaii, big_races(10))
+print({f"{s} {y}": v for (s, y), v in controlled.items()})
+
+# %% [markdown]
+# **How to read it.** The measure keeps its credit: +1.9 points with the big
+# races taken out, the same as before. They were not hiding behind it: hot and
+# ordinary elections had close races about equally often. No single state makes
+# the result either, though Hawaii 1998 is a big part: without it, +1.5.
+#
+# But it is a few big jumps, not a steady lift. The middle hot election is only
+# +0.6 above expected, and 10 of 26 are below it.
 #
 # **For the field: what this means for you.** A hot question can bring out
 # people who would have stayed home, above all in a summer primary. In a
@@ -136,11 +195,13 @@ for topic in ("abortion", "marriage"):
 #   same topic moved turnout far more in primaries than in presidential years.
 # * Extra voters are not all yours. This counts who came, not how they
 #   voted.
-# * Plan on a point or two in a midterm, not on a Kansas.
+# * Do not budget on a turnout jump. Most hot midterms got little or none; a
+#   few got five points or more. We cannot yet say beforehand which.
 #
 # **Limits.** States choose when to put a measure on the ballot, so this is
-# association, not proof of cause. Big Senate and governor's races are not
-# controlled for (Tennessee 2006 and Michigan 2022 had both a hot measure and a
-# major race). The primaries were picked from our catalog of five topics, and
-# their table was read before the plan was written. Turnout data: Michael
-# McDonald, UF Election Lab (CC BY 4.0), and NCSL.
+# association, not proof of cause. The final margin stands in for how close a
+# race looked beforehand; money and candidates are not measured.
+# The primaries were picked from our catalog of five topics, and their table
+# was read before the plan was written. Turnout data: Michael
+# McDonald, UF Election Lab (CC BY 4.0), and NCSL. Races: MIT Election Lab
+# and Wikipedia (CC BY-SA 4.0).

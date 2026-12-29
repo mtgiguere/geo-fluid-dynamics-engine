@@ -125,3 +125,34 @@ def test_a_hot_election_that_is_not_in_the_table_stops_the_run() -> None:
     skipped, and the analysis would describe fewer elections than it names."""
     with pytest.raises(ValueError, match="ZZ"):
         turnout_surprise(_additive(), hot=[("ZZ", 2014)])
+
+
+def test_a_known_cause_is_taken_out_before_the_surprise_is_read() -> None:
+    """A close Senate race adds exactly 4 points wherever there is one: A in
+    2010, C in 2014 and B in 2018. B's 2018 election is also hot, and the hot
+    measure adds 3 more. Without telling the fit about the races, B would look
+    like a surprise of about 7. Told, it learns the 4 from the two ordinary
+    races and leaves exactly 3 for the measure; every other election is 0."""
+    race = pd.DataFrame(
+        {2010: [1.0, 0.0, 0.0], 2014: [0.0, 0.0, 1.0], 2018: [0.0, 1.0, 0.0]}, index=list("ABC")
+    )
+    measure = pd.DataFrame(0.0, index=race.index, columns=race.columns)
+    measure.loc["B", 2018] = 3.0
+    turnout = _additive() + 4.0 * race + measure
+
+    out = turnout_surprise(turnout, hot=[("B", 2018)], controls=[race])
+
+    expected = pd.DataFrame(0.0, index=turnout.index, columns=turnout.columns)
+    expected.loc["B", 2018] = 3.0
+    pd.testing.assert_frame_equal(out, expected, atol=1e-9)
+
+
+def test_a_control_with_a_gap_stops_the_run_and_names_it() -> None:
+    """If we do not know whether B had a Senate race in 2014, the fit cannot
+    use that election honestly. A blank would turn the whole answer into NaN
+    or, worse, be read as "no race". The error names the election."""
+    race = pd.DataFrame(0.0, index=list("ABC"), columns=[2010, 2014, 2018])
+    race.loc["B", 2014] = float("nan")
+
+    with pytest.raises(ValueError, match=r"B.*2014"):
+        turnout_surprise(_additive(), hot=[], controls=[race])

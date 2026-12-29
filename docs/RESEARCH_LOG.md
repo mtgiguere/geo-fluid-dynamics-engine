@@ -75,6 +75,44 @@ still printed p = 0.0001. The cause was a rounding cutoff in the fit that
 only bites at real table sizes. The function now has a test for it, and the
 notebook stops when no hot election has a surprise.
 
+### Follow-up: is it the measure, or the big race above it?
+
+Written before any race was linked to turnout. Some hot midterms also had a
+major contest: Hawaii 1998 elected its governor by 1.3 points. If close races
+bring people out and hot measures happen to share a ballot with them, the
+measure would get credit that belongs to the race.
+
+**What varies.** Whether a state elects a governor in a midterm hardly
+changes: the governor file shows the same 35 states in every midterm from
+1998 to 2018. The state's own habit already absorbs that. What changes is
+whether a Senate seat is up, and how close the races are.
+
+**The check.** The midterm test again, same elections, same placebo draws,
+with three yes/no facts added to state and year: a Senate race on the ballot;
+a Senate race decided by under 10 points; a governor's race decided by under
+10 points. Their effects are learned from the ordinary elections only.
+
+**The rule.** The hot-measure effect *survives* if its one-sided p stays under
+0.05. Reported beside it, not deciding: the same with 5 points as the cutoff,
+and without Hawaii 1998.
+
+**Limits.** The final margin stands in for how close a race *looked*
+beforehand, and says nothing of money or candidates. Sources: MIT Election Lab
+(Senate, 1976-2024) and Wikipedia's lists of governor's races under 10 points,
+checked against the Algara-Sharif governor returns.
+
+**Result: it survives.** With the big races taken out, +1.87 points (placebo 95%
+range -1.38 to +1.41), p = 0.004, 26 elections. Cutoff at 5 points: +1.97,
+p = 0.003. Without Hawaii 1998: +1.48, p = 0.02. Senate races under 10 points:
+23% of hot elections, 16% of ordinary ones; governor's races under 10: 23% and
+30%. The big races were not concentrated on hot ballots.
+
+**The caution.** The median fell from +1.28 to +0.55. The average rests on a few
+large jumps (Hawaii 1998, Michigan 2022, South Dakota 2006, Alaska 1998, each
+above 7), and 10 of 26 are below zero. "Hot measures can bring people out" holds;
+"a hot measure adds two points" does not describe the typical one. Next question:
+what do the big jumps share?
+
 ---
 
 ## 2026-12-29: Driver or passenger? A hot-topic score

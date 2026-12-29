@@ -58,9 +58,10 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   party-line and draw more answers, but the score did not beat the past average
   in both forecast years. It holds against ballot order (16 of 22 pairs).
   Turnout graded too (`notebooks/hot_turnout.py`): hot measures go with +1.9
-  points in midterms, +0.7 in presidential years, more in primaries. Next for
-  heat: control turnout for a Senate or governor's race the same day; add "does it
-  split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
+  points in midterms, +0.7 in presidential years, more in primaries.
+  The midterm result survives taking out Senate and close governor's races, but
+  rests on a few big jumps (median +0.6). Next for heat: what the big jumps
+  share; add "does it split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
   the vote (generic ballot, special-election swings) to size the statewide
   shift; (b) exposure from the FCC political files (TV and radio ad orders by
   station) plus GDELT; billboards only as far as campaign filings show them.

@@ -186,6 +186,21 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 | Consumed by | `geofluid.ingest.turnout_rates.parse_primary_turnout` (first table only) |
 | Acceptance | 50 states x 4 years; only Louisiana, which has no such primary, is missing. Rounded to 0.1 by NCSL. |
 
+## Senate and governor's races (how close was the top of the ballot?)
+
+| File | `data/raw/us_medsl_senate_20261229/1976-2024-senate-state.tab` (tab-separated, `SHA256SUMS`) |
+|---|---|
+| Source | MIT Election Data and Science Lab, *U.S. Senate 1976-2024* v8, Harvard Dataverse `doi:10.7910/DVN/PEJ5QU` |
+| Consumed by | `geofluid.ingest.major_races.senate_margins` |
+| Acceptance | Midterms 1998-2022: 180 of 200 margins within 0.5 points of Algara-Sharif. Four differences cross the 10-point line; in each the loader is on the correct side (independents, same-party races, Louisiana runoffs). |
+| Quirks | A candidate appears once per party line; blank ballots are listed like a candidate; Georgia 2022 has the runoff as its own stage, while Louisiana 2002 and 2014 have it mixed into November. |
+
+| File | `data/raw/us_wikipedia_governors_20261229/{1998,...,2022}.html` (one page per midterm) |
+|---|---|
+| Source | Wikipedia, *20XX United States gubernatorial elections*, "Closest races" section. CC BY-SA 4.0. |
+| Consumed by | `geofluid.ingest.major_races.parse_close_governors` |
+| Acceptance | 1998-2018 against Algara-Sharif governor returns: every difference is an independent candidate or Alaska, which that file does not cover. 2022 has no second source here. |
+
 ## Catalogs (committed, not raw)
 
 - `data/catalog/ballot_measures.csv` — 271 statewide measures, 1996–2025,
