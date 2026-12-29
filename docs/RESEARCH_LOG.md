@@ -12,6 +12,49 @@ says so.
 
 ---
 
+## 2026-12-29: Does a hot measure bring people out?
+
+Matt's question. The plan, committed **before** any surprise was computed.
+
+**The idea.** A driver should raise turnout itself, not only get answered by
+people already voting. It should show most when nothing else draws a crowd.
+
+**Turnout** is ballots cast out of everyone eligible to vote. November
+elections: UF Election Lab, 1980-2022, every state (used from 1996, where our
+catalog starts; older state-years with no ballot count are missing, not
+filled in). Midterm primaries of 2010, 2014, 2018 and 2022: NCSL.
+
+**The yardstick: turnout surprise.** Each state has its own habit and each
+year its own mood. We fit both (state + year) on the elections *without* a hot
+measure, then ask how far each hot-measure election lands above or below what
+its state and year predict. Midterms, presidential years and primaries are
+fitted apart.
+
+**Hot elections, fixed now.**
+- *November:* state-years with an abortion or marriage measure in the catalog,
+  the two topics that score highest on identity.
+- *Primaries:* the five catalog measures on a midterm primary ballot: Alaska
+  2010 (abortion), Missouri 2010 (health insurance), Missouri 2018
+  (right-to-work), Oklahoma 2018 (medical marijuana), Kansas 2022 (abortion).
+
+**The tests.** Average surprise of the hot elections against 10,000 placebo
+sets: the same number of states drawn at random in each of the same years from
+those without a hot measure. One-sided, alpha 0.05.
+
+1. **November midterms: the main test.** Nobody has looked at it.
+2. *Presidential years:* the comparison. The president draws the crowd, so a
+   smaller effect is expected.
+3. *Primaries:* **not blind.** The NCSL table was read before this was
+   written, and Kansas 2022, Missouri 2018 and Oklahoma 2018 stand out in it.
+   Reported as description, whatever its p-value.
+
+**Known weaknesses.** States choose when to put a hot measure on the ballot,
+sometimes to raise turnout, so this is association. Other hot measures outside
+our catalog sit among the comparison states, which pulls any effect toward
+zero. A big Senate or governor's race the same day is not controlled for.
+
+---
+
 ## 2026-12-29: Driver or passenger? A hot-topic score
 
 Direction set with Matt on 2026-12-29, building on Matt's idea of 2026-12-07.
