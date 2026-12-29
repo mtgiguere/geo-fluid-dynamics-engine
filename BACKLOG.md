@@ -56,7 +56,8 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
 - **Three forces: heat, pendulum, exposure** (Matt, 2026-12-29). Heat score
   graded the same day (`notebooks/hot_topics.py`): hot measures are more
   party-line and draw more answers, but the score did not beat the past average
-  in both forecast years. Next for heat: control for ballot order; **does a
+  in both forecast years. It holds against ballot order (16 of 22 pairs).
+  Next for heat: **does a
   hot measure raise turnout?** (Matt, 2026-12-29: test on primary and special
   elections in many states, against each state's own usual turnout; Missouri's
   one August without a hot measure, 2024, drew the fewest votes of four); add "does it

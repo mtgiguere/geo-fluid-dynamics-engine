@@ -121,6 +121,12 @@ comparison: how often does the earlier question win, whatever it asks?
 convention question, then propositions by letter. We take it to be the ballot's
 order; printed ballots were not checked.
 
+**Result, same day: it is the topic, and place matters too.** Against the
+order the driver won 16 of 22 pairs; with the order, 19 of 19. The earlier
+question won 33 of 53 pairs overall, and 8 of 12 where the draw was equal.
+Three of the six exceptions are Prop A, the 2026 congressional map: listed
+last, answered least, rated top draw by both raters. The idea survives.
+
 **Where ads could be seen** (asked by Matt, 2026-12-29):
 - *Billboards:* no free public database found. Commercial trackers
   (Vivvix) sell it. Campaign filings show some by vendor: $15,000 "billboards"
