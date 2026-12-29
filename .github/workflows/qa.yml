@@ -29,7 +29,7 @@ jobs:
       run-mypy: true
       test-args: '--cov-branch'
       # Pillow ImageMath crash, no fixed release yet; nothing here uses ImageMath.
-      # Remove when Pillow ships a release after 13.0.0 (BACKLOG.md).
+      # Recheck every two weeks; the list of ignored CVEs is in BACKLOG.md.
       audit-args: '--ignore-vuln CVE-2026-137940'
 
   web:
