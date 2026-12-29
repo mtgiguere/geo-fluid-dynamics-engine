@@ -12,6 +12,34 @@ says so.
 
 ---
 
+## 2026-12-29: The pendulum again, with the same question asked twice
+
+The first pendulum test compared very different measures. Here each question is
+compared only with itself: the same state voting on the same thing in another
+year.
+
+*Plan, written before any of these votes was set beside a mood.* The results of
+many of these measures are well known, to the author too.
+
+**The list** (`data/catalog/repeat_votes.csv`): 62 November votes, 1998 to 2022, in 28
+state-and-question series, so 34 repeats. A series needs the same state and the same
+question: legal marijuana for adults; medical marijuana; raising the minimum wage;
+banning same-sex marriage; telling a minor's parents before an abortion; fetal
+personhood; a near-total abortion ban; a tobacco tax for health. Medical and
+recreational marijuana are different questions. The list was made from the texts.
+
+**The fit.** Progressive share explained by the series (its own normal level), a
+straight-line trend per topic, and the mood. State lean and the yes/no side drop out:
+they hardly change within a series.
+
+**The test.** As before: the same two gauges at 0.025 each, the actual House vote as
+yardstick at 0.05, one-sided, 10,000 shuffles of the 13 moods among the years.
+
+**Limits.** Repeats are not random: questions that narrowly lost come back, and a
+loss in a bad year followed by a try in a better one can look like a pendulum. That
+bias would *favour* the pendulum, so a miss here is informative. The dollar amount,
+the drafting and the campaign change between tries.
+
 ## 2026-12-29: The pendulum: can the national mood be read before a measure is voted on?
 
 **The question (Matt).** 2026 was a wave. Does a wave carry ballot measures with
