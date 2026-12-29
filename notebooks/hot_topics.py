@@ -26,6 +26,7 @@
 #    measures; a shuffle does as well about 3 times in 1,000).
 # 2. **Measures people go to the polls for also got more answers:** in 35 of
 #    41 same-ballot pairs, the one with the higher "draw" had more votes cast.
+#    It holds even when that question sits lower on the ballot (16 of 22).
 # 3. **As a forecast it won one year and lost the next.** It beat the simple
 #    average for 2024 and fell short for 2026. The rule was to win both, so it
 #    **does not pass**.
@@ -236,8 +237,8 @@ print(f"draw: {agree} of {pairs} same-ballot pairs ordered the same way (chance:
 
 # %% [markdown]
 # **How to read it.** The pairs overlap (one measure appears in several), so
-# 35 of 41 is a strong pattern, not a formal test. Ballot order may be part of
-# it: questions further down get fewer answers whatever they ask.
+# 35 of 41 is a strong pattern, not a formal test. Section 6 checks
+# whether ballot order explains it.
 
 # %% [markdown]
 # **For the field: what this means for you.** Some questions bring people to
@@ -259,3 +260,63 @@ print(f"draw: {agree} of {pairs} same-ballot pairs ordered the same way (chance:
 # language models: they agree closely (0.98), but they may share the same blind
 # spots and may remember how some votes went. The signs were chosen by people
 # who already knew abortion was party-line.
+
+# %% [markdown]
+# ## 6. Follow-up: is it the topic, or the place on the ballot?
+#
+# Planned in the research log before it was run. The strict half is the pairs
+# where the higher-draw question sits **lower** on the ballot: place works
+# against it there.
+
+# %%
+# Position in the state canvass: amendments by number, then the convention
+# question, then propositions.
+ORDER = {
+    "2018-11-06": ["cleanmo_2018", "cannabis_med_2018", "bingo_2018", "minwage_2018"]
+    + ["gastax_2018"],
+    "2020-11-03": ["termlimits_2020", "cleanmo_repeal_2020"],
+    "2022-11-08": ["treasurer_invest_2022", "marijuana_2022", "kcpolice_funding_2022"]
+    + ["national_guard_2022", "convention_2022"],
+    "2024-08-06": ["childcare_tax_2024p", "kcpolice_2024p"],
+    "2024-11-05": ["sportsbet_2024", "abortion_2024", "casino_2024", "courtfees_2024"]
+    + ["rcvban_2024", "minwage_2024"],
+    "2026-08-04": ["parks_tax_2026p", "jackson_assessor_2026p", "init_restrict_2026p"]
+    + ["income_tax_phaseout_2026p"],
+    "2026-11-03": ["amendment_3_2026", "amendment_6_2026", "amendment_7_2026"]
+    + ["amendment_8_2026", "map_referendum_2026"],
+}
+rows = []
+for date, order in ORDER.items():
+    if set(order) != set(sheet.index[sheet["vote_date"] == date]):
+        raise ValueError(f"ballot order for {date} does not match the sheet")
+    for i, first in enumerate(order):
+        for later in order[i + 1 :]:
+            gap = signs.loc[first, "draw"] - signs.loc[later, "draw"]
+            rows.append(
+                {
+                    "date": date,
+                    "first": first,
+                    "later": later,
+                    "higher draw": "first" if gap > 0 else "later" if gap < 0 else "tie",
+                    "first has more votes": bool(cast[first] > cast[later]),
+                }
+            )
+pairs_table = pd.DataFrame(rows)
+wins = pairs_table.groupby("higher draw")["first has more votes"].agg(["sum", "count"])
+print(f"earlier question has more votes: {wins['sum'].sum()} of {wins['count'].sum()} pairs")
+print(f"with the order:    driver wins {wins.loc['first', 'sum']} of {wins.loc['first', 'count']}")
+against = wins.loc["later"]
+print(f"against the order: driver wins {against['count'] - against['sum']} of {against['count']}")
+print(f"equal draw:        earlier wins {wins.loc['tie', 'sum']} of {wins.loc['tie', 'count']}")
+print(pairs_table[pairs_table["higher draw"] == "later"].to_string(index=False))
+
+# %% [markdown]
+# **It is the topic, and place matters too.** Going against the order, the
+# driver still had more votes in 16 of 22 pairs; going with it, in all 19.
+# Three of the six exceptions are one measure: Prop A, the 2026 congressional
+# map, listed last and answered least, though both raters gave it the top draw.
+#
+# **For the field:** if your question is near the bottom, tell people it is
+# there. **For the decision-maker:** a hot topic mostly overcomes a low place on
+# the ballot, but the map shows it is not guaranteed. The pairs overlap, so
+# read this as a strong pattern, not a formal test.

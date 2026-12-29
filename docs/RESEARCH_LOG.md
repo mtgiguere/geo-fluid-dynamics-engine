@@ -104,6 +104,29 @@ their low scores suggested.
 **So:** the score sets no forecast. The driver / passenger idea is the part to
 keep. Next: control for ballot order, then the pendulum gauge.
 
+### Follow-up: is it the topic or the place on the ballot?
+
+Written before it was run. Questions further down a ballot tend to get fewer
+answers whatever they ask. If drivers usually sit near the top, test 3 above
+would pass for that reason alone.
+
+**The check.** Split the same pairs in two. *With the order:* the
+higher-draw question comes first, so topic and place push the same way.
+*Against the order:* the higher-draw question comes later, so place pushes
+against it. The idea survives only if the higher-draw question also has more
+votes cast in **more than half of the against-the-order pairs**. For
+comparison: how often does the earlier question win, whatever it asks?
+
+**The order** is the state canvass's: amendments by number, then the
+convention question, then propositions by letter. We take it to be the ballot's
+order; printed ballots were not checked.
+
+**Result, same day: it is the topic, and place matters too.** Against the
+order the driver won 16 of 22 pairs; with the order, 19 of 19. The earlier
+question won 33 of 53 pairs overall, and 8 of 12 where the draw was equal.
+Three of the six exceptions are Prop A, the 2026 congressional map: listed
+last, answered least, rated top draw by both raters. The idea survives.
+
 **Where ads could be seen** (asked by Matt, 2026-12-29):
 - *Billboards:* no free public database found. Commercial trackers
   (Vivvix) sell it. Campaign filings show some by vendor: $15,000 "billboards"
