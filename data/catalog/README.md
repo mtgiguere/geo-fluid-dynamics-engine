@@ -19,6 +19,9 @@ identification for the ideal-point/severity model.
 - `mo_hot_topic_sheet.csv`, `mo_hot_topic_ratings.csv`: the 31 Missouri
   questions as the raters saw them, and both raters' scores (rules in
   `docs/RESEARCH_LOG.md`, 2026-12-29). Never edited after scoring.
+- `hot_stakes_sheet.csv`, `hot_stakes_ratings.csv`: 60 abortion and marriage
+  measures (November, 1996-2022) and two raters' scores, 0 to 2, for how directly
+  the result would change what people may do. Never edited after scoring.
 - `DESIGN_MATRIX.md` — auto-generated overlap summary: cross-topic
   same-ballot pairs (severity identifiers) and repeat geographies
   (drift anchors). This is the county-ingest priority list.
