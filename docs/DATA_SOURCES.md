@@ -171,6 +171,21 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 | Acceptance | 41 committee rows; all 15 side totals equal the page's own exact figures. Stop the Ban $27.3M and Her Health, Her Future $7.2M match the post-election news report (KQ2, 2026-12-04). |
 | Quirks | $0 with the note "no data downloaded" means **unknown**, not zero. Five November 2024 measures have no committees loaded yet. A committee working on several measures is printed in full under each, sometimes without a note. The raw page lists donors by name: keep it out of git. |
 
+## Turnout rates by state
+
+| File | `data/raw/us_ufl_turnout_20261229/Turnout_1980_2022_v1.2.csv` (with its documentation, `SHA256SUMS`) |
+|---|---|
+| Source | Michael McDonald, UF Election Lab, *1980-2022 General Election Turnout Rates* v1.2, election.lab.ufl.edu. CC BY 4.0: credit him. |
+| Consumed by | `geofluid.ingest.turnout_rates.load_november_turnout` |
+| Acceptance | 922 state-years with a rate; every one recomputes from ballots counted over eligible voters to within rounding. The 2022 states sum to the national 112,030,874 exactly. |
+| Quirks | Blank where a state did not report ballots counted (200 state-years, all before 2010): missing, not zero. In 2022 the highest-office column holds web links, so use the rate column. |
+
+| File | `data/raw/us_ncsl_primary_turnout_20261229/primary_turnout.html` |
+|---|---|
+| Source | NCSL, *Primary Election Turnout in Midterms Since 2010* (2010, 2014, 2018, 2022). |
+| Consumed by | `geofluid.ingest.turnout_rates.parse_primary_turnout` (first table only) |
+| Acceptance | 50 states x 4 years; only Louisiana, which has no such primary, is missing. Rounded to 0.1 by NCSL. |
+
 ## Catalogs (committed, not raw)
 
 - `data/catalog/ballot_measures.csv` — 271 statewide measures, 1996–2025,
