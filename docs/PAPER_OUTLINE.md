@@ -1,4 +1,7 @@
-# Paper outline, first draft (MPSA, April 2027)
+# Paper outline, first draft
+
+> **Parked 2026-12-29:** we are not presenting at MPSA. Kept because its table of what
+> holds and what needed correcting is a good fact-check for the pitch.
 
 Draft of 2026-12-29, for Matt to mark up before January 10. Every number is from
 `docs/FINDINGS.md` or `docs/RESEARCH_LOG.md`; the section is named beside it. Citations are
