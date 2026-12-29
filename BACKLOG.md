@@ -53,6 +53,16 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
     worth more than persuading.
   Trigger: now, alongside the bake-off; Missouri 2026 is the first case study.
 
+- **Three forces: heat, pendulum, exposure** (Matt, 2026-12-29). Heat score
+  graded the same day (`notebooks/hot_topics.py`): hot measures are more
+  party-line and draw more answers, but the score did not beat the past average
+  in both forecast years. Next for heat: control for ballot order; add "does it
+  split voters, not only leaders?" from pre-vote polls by party. Then: (a) a pendulum gauge readable before
+  the vote (generic ballot, special-election swings) to size the statewide
+  shift; (b) exposure from the FCC political files (TV and radio ad orders by
+  station) plus GDELT; billboards only as far as campaign filings show them.
+  Trigger: (a) now; (b) with the GDELT pilot.
+
 - **Engine method bake-off: analogs vs averages vs trendlines** (2026-11-04).
   Part 1 DONE 2026-12-18 (`notebooks/method_comparison.py`, FINDINGS 10):
   the same-subject analog wins, averages and trendlines do not, and the

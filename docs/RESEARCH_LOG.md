@@ -12,6 +12,111 @@ says so.
 
 ---
 
+## 2026-12-29: Driver or passenger? A hot-topic score
+
+Direction set with Matt on 2026-12-29, building on Matt's idea of 2026-12-07.
+The plan below was committed **before** any measure was scored.
+
+**The idea.** People get up and go to the polls *for* some questions
+(abortion, guns). Others are answered because the voter is already there. A
+**driver** brings its own crowd; a **passenger** gets whoever came for
+something else. Three forces, three jobs:
+
+1. **How hot the topic is:** should tell us how party-line the vote will be,
+   which decides *where* a measure runs strong. Not knowing it was most of our
+   2024 abortion miss (FINDINGS 10).
+2. **The pendulum** (the national mood): should move the *whole state*. 2026
+   was a Democratic wave: about 14 points in the national House vote, with
+   Texas electing a Democratic senator and governor. In Missouri, votes cast on
+   Amendment 3 were 63% of the 2024 presidential vote in counties under 20%
+   Democratic and 78% in those over 45%. That shift between counties makes
+   the electorate about 1.6 points bluer than 2024; who turned out *within* a
+   county cannot be seen in county totals. Needs a gauge readable before the
+   vote (generic ballot, special elections). Not tested here.
+3. **Exposure** (ads and news): whether voters know enough to answer. Money
+   alone is a weak gauge of it (entry below).
+
+**Amendment 6 is not evidence of a "when in doubt, vote No" habit.** It landed
+at 60.0 against a call of 62, inside its range, on a question Missouri had not
+voted on in our record (2018 on). The habit stays an open question.
+
+**The score.** Five signs, each 0, 1 or 2, so 0 to 10. Judged from the
+question and its date alone, as things stood before the vote:
+
+| Sign | 0 | 1 | 2 |
+|---|---|---|---|
+| Draw: do people go to the polls *for* this? | Nobody | Some groups do | Many ordinary voters do |
+| Identity or morals | None | Touches them | It is about them |
+| Parties: do leaders take opposite sides? | No clear sides | Partly | Openly opposed |
+| Simple: can a voter say it in one sentence? | No | Roughly | Yes |
+| Personal: body, paycheck, children | No | Indirectly | Directly |
+
+Advertising is **kept out of the score** on purpose, so that heat and exposure
+can be told apart later.
+
+**Who scores.** Two separate AI raters, given only the sheet
+(`data/catalog/mo_hot_topic_sheet.csv`) and the table above, with no access to
+results or to each other. The score is their average.
+
+**The measures.** All 31 Missouri statewide measures with county results on
+file, 2018 to 2026.
+
+**The tests.** *Party slope* is how closely counties followed their
+presidential vote (`forecast.partisan_fit`, each measure turned so that it
+rises with the Democratic vote, as in FINDINGS 10).
+
+1. *Does heat go with party-line voting?* Rank correlation of score and slope
+   over the 31, with a one-sided shuffle test (alpha 0.05).
+2. *Does it help a forecast?* The one that matters. Predict each slope from a
+   straight line on the score, fitted only on earlier years: 2024 from
+   2018-2022, then 2026 from 2018-2024. Compare the average miss with simply
+   using the average past slope. It counts as help only if it wins **both**.
+3. *Do drivers get answered more?* Same-ballot pairs: does the higher "Draw"
+   sign also have more votes cast? Ties left out.
+
+**Known weaknesses, stated first.** The raters are language models and may
+remember how these votes went. The signs were chosen by people who know that
+abortion was very party-line (slope 0.80, against an average of 0.35 before
+it) and that Kansas City police and court fees were not. So a pass is a
+reason to register the score for future measures, not proof. The frozen
+method rule for January 17 does not change.
+
+### Results, same day (`notebooks/hot_topics.py`)
+
+Run as frozen. The raters agree closely (rank r 0.98, average gap 0.4 of 10).
+
+1. **Heat goes with party-line voting: yes.** Rank r = 0.51, shuffle p = 0.003,
+   n = 31. Of the signs alone, "draw" is strongest (0.62), "simple" weakest
+   (0.11); looked at afterward, so not a reason to re-weight.
+2. **It helps a forecast: no.** 2024: average slope miss 0.135 against 0.219
+   for the past average, a clear win. 2026: 0.212 against 0.195, a loss. The
+   rule was both, so it fails.
+3. **Drivers get answered more: 35 of 41 same-ballot pairs.** Ballot order may
+   be part of it.
+
+**What the failure teaches** (after the fact). Hot is not the same as divided:
+the income tax phase-out scored 7.5 and had almost no party line (0.04),
+because both parties' voters rejected it. Next version to test: does the
+question split *voters* or only leaders? That needs a gauge from before the
+vote, such as a poll by party. Amendments 6 and 8 were more party-line than
+their low scores suggested.
+
+**So:** the score sets no forecast. The driver / passenger idea is the part to
+keep. Next: control for ballot order, then the pendulum gauge.
+
+**Where ads could be seen** (asked by Matt, 2026-12-29):
+- *Billboards:* no free public database found. Commercial trackers
+  (Vivvix) sell it. Campaign filings show some by vendor: $15,000 "billboards"
+  and $13,504 to an outdoor-ad company in the 2024 abortion campaigns. A
+  minimum, since large "media buy" lines do not say what was bought.
+- *TV, radio, cable:* stations must post political ad orders in the FCC's
+  public files. The best lead for *where* ads ran. Not yet tried.
+- *Google and YouTube:* a public dataset with spending by state; whether it
+  labels ballot measures is not confirmed.
+- *News:* GDELT, as planned.
+
+---
+
 ## 2026-12-29: Dollars to donuts: does campaign money rank measures the way voters do?
 
 The plan, written **before** any comparison was computed. First piece of the
