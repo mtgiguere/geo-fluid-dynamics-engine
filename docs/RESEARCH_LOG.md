@@ -202,8 +202,21 @@ evidence against.
 
 **Already seen, so not deciding.** Missouri's 2026 turnout by county lean, and
 Nevada's total vote on Question 6. Neither can qualify. Both are reported beside
-the test. Idaho also had an advisory question on guns the same day, another hot
-subject: a jump there could not be credited to abortion alone.
+the test. Idaho also asked voters that day to pick an official state gun, an
+advisory and ceremonial question. (Corrected before scoring: the first version of
+this paragraph took it for a gun-policy question.)
+
+**Scores, locked the same day** (`data/catalog/hot_stakes_2026_ratings.csv`): Idaho 2,
+Missouri 2, Virginia Question 1 1, Virginia Question 2 0, Nevada 0. The raters gave
+the same score on all 20 measures. Both are AI raters of the same kind, so that shows
+the rule is clear, not that two independent minds agree. On the 15 known measures
+they averaged 0.73 against 0.80 before, inside the 0.25 allowed.
+
+**So the test is one state: Idaho.** The hunch predicts that Idaho's 2026 turnout
+stands out above what its history, the year and its big races predict. With about 46
+ordinary states to draw from, it has to rank first or second among them to
+pass. Missouri has the stakes but voted on abortion in 2024, so the hunch says nothing
+about it; Virginia and Nevada are expected to look ordinary.
 
 ---
 
