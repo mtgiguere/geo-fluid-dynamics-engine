@@ -176,13 +176,118 @@ hot_versus_placebo("  without HI 1998", masked, no_hawaii, big_races(10))
 print({f"{s} {y}": v for (s, y), v in controlled.items()})
 
 # %% [markdown]
+# ## Follow-up: what do the big jumps share?
+#
+# Not blind: we already knew which elections jumped. First question: are they
+# jumps at all, or do ordinary elections move this much too?
+
+# %%
+surprise = turnout_surprise(
+    midterm, [h for h in hot_november if h[1] in midterm.columns], big_races(10)
+)
+every = surprise.stack().dropna()
+hot_mask = every.index.isin(hot_november)
+for label, group in (("hot", every[hot_mask]), ("ordinary", every[~hot_mask])):
+    print(
+        f"{label}: {len(group)} elections, spread (std) {group.std():.1f}, "
+        f"above +7: {(group > 7).sum()} ({(group > 7).mean():.1%}), "
+        f"below -7: {(group < -7).sum()} ({(group < -7).mean():.1%}), "
+        f"quartiles {group.quantile([0.25, 0.5, 0.75]).round(1).tolist()}"
+    )
+print({f"{s} {y}": round(v, 1) for (s, y), v in every[~hot_mask].nlargest(12).items()})
+
+# %%
+# How often would 26 elections drawn at random hold four or more such jumps?
+rng = np.random.default_rng(SEED)
+big = (every > 7).to_numpy()
+random_sets = rng.random((DRAWS, len(big))).argsort(axis=1)[:, : hot_mask.sum()]
+p_big = (1 + (big[random_sets].sum(axis=1) >= big[hot_mask].sum()).sum()) / (1 + DRAWS)
+print(f"four or more by luck: p = {p_big:.3f}")
+
+# %% [markdown]
+# Three facts about each hot election, against its turnout surprise.
+
+# %%
+ratings = pd.read_csv(ROOT / "data/catalog/hot_stakes_ratings.csv").set_index("measure_id")
+print("raters agree exactly:", f"{(ratings['stakes_a'] == ratings['stakes_b']).mean():.0%}")
+print("raters' correlation:", round(ratings["stakes_a"].corr(ratings["stakes_b"]), 2))
+
+facts = identity[identity["year"] <= 2022].copy()
+facts["divided"] = -(facts["yes_pct"] - 50).abs()
+earlier = catalog[["state", "topic", "election_date"]]
+facts["first_time"] = [
+    float(
+        not (
+            (earlier["state"] == m.state)
+            & (earlier["topic"] == m.topic)
+            & (earlier["election_date"] < m.election_date)
+        ).any()
+    )
+    for m in facts.itertuples()
+]
+facts["stakes"] = facts["measure_id"].map(ratings[["stakes_a", "stakes_b"]].mean(axis=1))
+FACTS = ["divided", "first_time", "stakes"]
+by_election = facts.groupby(["state", "year"])[FACTS].max()
+
+
+def fact_versus_surprise(fact: str, result: pd.Series) -> tuple[float, float, float]:
+    """Rank correlation, with its two-sided and one-sided (positive) luck p."""
+    x = by_election[fact].reindex(result.index).rank().to_numpy()
+    y = result.rank().to_numpy()
+    r = np.corrcoef(x, y)[0, 1]
+    rng = np.random.default_rng(SEED)
+    luck = np.array([np.corrcoef(x, rng.permutation(y))[0, 1] for _ in range(DRAWS)])
+    # Tiny slack so equal orderings count as "as good" despite rounding.
+    two_sided = (1 + (np.abs(luck) >= abs(r) - 1e-12).sum()) / (1 + DRAWS)
+    one_sided = (1 + (luck >= r - 1e-12).sum()) / (1 + DRAWS)
+    return r, two_sided, one_sided
+
+
+hot_midterms = every[hot_mask]
+for fact in FACTS:
+    r, two_sided, _ = fact_versus_surprise(fact, hot_midterms)
+    means = hot_midterms.groupby(by_election[fact].reindex(hot_midterms.index)).agg(
+        ["size", "mean", "median"]
+    )
+    print(f"{fact}: rank r {r:+.2f}, two-sided p = {two_sided:.3f} (bar 0.017)")
+    if fact != "divided":
+        print(means.round(1).to_string(), "\n")
+
+# %%
+hot_presidential = turnout_surprise(
+    presidential, [h for h in hot_november if h[1] in presidential.columns]
+).stack()
+hot_presidential = hot_presidential[hot_presidential.index.isin(hot_november)].dropna()
+for fact in FACTS:
+    r, _, one_sided = fact_versus_surprise(fact, hot_presidential)
+    print(f"presidential years, {fact}: rank r {r:+.2f}, one-sided p = {one_sided:.3f}")
+
+table = by_election.reindex(hot_midterms.index).assign(surprise=hot_midterms)
+print(table.sort_values("surprise", ascending=False).round(1).to_string())
+
+# %% [markdown]
+# After the test, labelled so: the few elections with the highest stakes (1.5
+# or 2) against the rest, in both kinds of year.
+
+# %%
+for label, result in (("midterms", hot_midterms), ("presidential years", hot_presidential)):
+    high = by_election["stakes"].reindex(result.index) >= 1.5
+    print(
+        f"{label}: high stakes {high.sum()} elections, average {result[high].mean():+.1f}; "
+        f"the rest {(~high).sum()}, {result[~high].mean():+.1f}",
+        {f"{s} {y}": round(v, 1) for (s, y), v in result[high].items()},
+    )
+
+# %% [markdown]
 # **How to read it.** The measure keeps its credit: +1.9 points with the big
 # races taken out, the same as before. They were not hiding behind it: hot and
 # ordinary elections had close races about equally often. No single state makes
 # the result either, though Hawaii 1998 is a big part: without it, +1.5.
 #
 # But it is a few big jumps, not a steady lift. The middle hot election is only
-# +0.6 above expected, and 10 of 26 are below it.
+# +0.6 above expected, and 10 of 26 are below it. Ordinary midterms swing just as
+# widely: 16 of 296 jumped more than 7 points with no hot measure. Hot ones did
+# it more often (4 of 26), which luck alone would do about 6 times in 100.
 #
 # **For the field: what this means for you.** A hot question can bring out
 # people who would have stayed home, above all in a summer primary. In a
@@ -197,6 +302,10 @@ print({f"{s} {y}": v for (s, y), v in controlled.items()})
 #   voted.
 # * Do not budget on a turnout jump. Most hot midterms got little or none; a
 #   few got five points or more. We cannot yet say beforehand which.
+# * Three facts were tried as an early sign (a close vote, a first vote on the
+#   topic, high stakes) and none passed. The three largest jumps did all have
+#   high stakes and a first vote: a hunch to test on 2026, not a rule to spend
+#   money on.
 #
 # **Limits.** States choose when to put a measure on the ballot, so this is
 # association, not proof of cause. The final margin stands in for how close a
