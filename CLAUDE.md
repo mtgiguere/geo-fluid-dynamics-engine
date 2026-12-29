@@ -122,7 +122,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `notebooks/`: jupytext py:percent + executed `.ipynb`; each finding is summarized in
   `docs/FINDINGS.md`; `mo_2026_scorecard` grades the registration
 - `web/`: Vite + TS + Mapbox app (`src/`), E2E in `e2e/`; `public/` holds the static
-  pages (`demo.html`, `forecast.html`, `blueprint.html`, `waves.html`, `mexico.html`) and their tested
+  pages (`money.html`: the pitch, doors or ads; `demo.html`, `forecast.html`, `blueprint.html`, `waves.html`, `mexico.html`) and their tested
   logic (`calc.js`, `waves.js`)
 - `tests/unit/`: one test file per module
 - `docs/`: also `RELATED_WORK.md`, `FAQ.md`, `RUNBOOK_2026.md`, `BRING_YOUR_OWN_STATE.md`,
