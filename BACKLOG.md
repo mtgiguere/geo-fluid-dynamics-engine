@@ -232,6 +232,12 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
     Pillow comes in through matplotlib and pdfplumber. Ends with a fixed
     release after 13.0.0: `uv lock --upgrade-package pillow`, delete the
     ignore, and check that `pip-audit` passes without it.
+  - **GHSA-g75f-g53v-794x, bleach** (ignored 2026-12-29). Long text can stall
+    `linkify(parse_email=True)`; the newest release, 6.4.0, is flagged and no
+    fix is listed. Bleach comes in only through nbconvert, a dev tool that
+    calls `bleach.clean` and never `linkify`; the site ships no Python. Ends
+    with a fixed release after 6.4.0: `uv lock --upgrade-package bleach`,
+    delete the ignore, and check that `pip-audit` passes without it.
 - **E2E covers only the Kansas measure.** Ohio's YES orientation is
   unit-tested but not checked on the built app. Trigger: the next measure on
   the map, or before relying on the Ohio overlay for outreach.
