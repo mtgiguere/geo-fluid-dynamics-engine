@@ -13,6 +13,7 @@ Live: https://mtgiguere.github.io/geo-fluid-dynamics-engine/
 - **Research questions asked and answered, dated:** `docs/RESEARCH_LOG.md`.
 - **Research design and the 2026 protocol:** `docs/MEASUREMENT_DESIGN.md`.
 - **Dated plan to MPSA (April 1-4, 2027):** `docs/TODO_2027.md`.
+- **Paper outline (draft):** `docs/PAPER_OUTLINE.md`.
 - **Deferred work, each with its trigger:** `BACKLOG.md`.
 - **Original spec:** `docs/geo-fluid-dynamics-engine.docx`.
 

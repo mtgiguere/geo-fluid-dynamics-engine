@@ -70,6 +70,11 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
   the same state (34 repeats): also no. Fresh check left: 2024 and 2026, special
   elections above all; (b) exposure from the FCC political files (TV and radio ad orders by
   station) plus GDELT; billboards only as far as campaign filings show them.
+  Access checked 2026-12-29. GDELT's article counts work (`mode=timelinevolraw`,
+  "Amendment 3" Missouri) but it blocks fast callers: one request, then a long pause.
+  The FCC finds stations without a key (KSDK St. Louis is 46981) and lists top folders,
+  but answered 403 below that: do not work around it. Look in a browser, or ask
+  the FCC how to read issue-ad folders by script.
   Trigger: (a) now; (b) with the GDELT pilot.
 
 - **Engine method bake-off: analogs vs averages vs trendlines** (2026-11-04).
