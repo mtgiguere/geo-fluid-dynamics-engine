@@ -83,6 +83,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   (LBNL installs → county-quarter panel) + `zcta_county`, `county_flows` (commuting
   and household moves), `spid` (policy adoption
   years), `names` (SSA baby names by state), `fec` (individual contributions by ZIP/day),
+  `mec_money` (campaign spending per Missouri measure and side),
   `mexico` (2022 recall and 2018 presidential → municipality panels)
 - `src/geofluid/panel/`: `master` (returns + demographics + swing), `spine` (1868–2024),
   `measures` (tidy `fips × measure_id` with orientation-corrected `progressive_share`)

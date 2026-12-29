@@ -15,6 +15,7 @@ that is.
 """
 
 import math
+from itertools import combinations
 from typing import cast
 
 import numpy as np
@@ -186,6 +187,22 @@ def range_coverage(
     centre = _logit(_at_actual_level(pred, actual, turnout))
     inside = (_logit(actual) - centre).abs() <= half_width
     return float(inside.mean())
+
+
+def same_ballot_agreement(
+    a: "pd.Series[float]", b: "pd.Series[float]", ballot: "pd.Series[str]"
+) -> tuple[int, int]:
+    """Of the pairs of measures on the same ballot, how many do `a` and `b`
+    order the same way? Returns (agreeing, pairs). Only pairs from one ballot
+    are compared, because everyone who voted that day saw both questions."""
+    agree = pairs = 0
+    for _, group in ballot.groupby(ballot):
+        for i, j in combinations(group.index, 2):
+            product = (a[i] - a[j]) * (b[i] - b[j])
+            # A tie or a missing value gives no ordering to compare.
+            pairs += int(product != 0 and not np.isnan(product))
+            agree += int(product > 0)
+    return agree, pairs
 
 
 def _logit(p: "pd.Series[float]") -> "pd.Series[float]":
