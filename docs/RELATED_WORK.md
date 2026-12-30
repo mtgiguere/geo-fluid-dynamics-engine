@@ -153,6 +153,9 @@ abstract are marked *(abstract)*.
 
 **Targeting**
 - Gerber, A.S. & Green, D.P. (2000). "The Effects of Canvassing, Telephone Calls, and Direct Mail on Voter Turnout." *APSR* 94(3):653-663.
+- Green, D.P., McGrath, M.C. & Aronow, P.M. (2013). "Field Experiments and the Study of Voter Turnout." *Journal of Elections, Public Opinion and Parties* 23(1):27-48. (71 canvassing experiments, average 2.5 points among people reached; read through Bhatti et al. 2019, *BJPolS* 49(1):279-290. The 8.7 points in Gerber & Green 2000 is one study.)
+- Rogers, T. & Middleton, J. (2015). "Are Ballot Initiative Outcomes Influenced by the Campaigns of Independent Groups? A Precinct-Randomized Field Experiment Showing That They Are." *Political Behavior* 37(3):567-593. (Read in the 2012 working paper: 500 precincts mailed, 200 not; margins moved on 10 of 12 measures, turnout did not. All-mail voting state.)
+- Spenkuch, J. & Toniatti, D. (2018). "Political Advertising and Election Results." *QJE* 133(4):1981-2036. (TV moves the margin by changing who turns out, not by changing minds or total turnout.)
 - Kalla, J. & Broockman, D. (2018). "The Minimal Persuasive Effects of Campaign Contact in General Elections." *APSR* 112(1):148-166.
 - Nickerson, D.W. & Rogers, T. (2014). "Political Campaigns and Big Data." *Journal of Economic Perspectives* 28(2):51-74. doi:10.1257/jep.28.2.51.
 - Hersh, E. (2015). *Hacking the Electorate.* Cambridge University Press.
