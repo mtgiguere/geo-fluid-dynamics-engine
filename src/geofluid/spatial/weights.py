@@ -57,10 +57,11 @@ def attribute_knn_adjacency(features: pd.DataFrame, k: int) -> dict[str, frozens
     counties closest in Euclidean distance over the standardized features.
 
     Returns the same `{fips: frozenset(neighbour fips)}` shape as
-    `county_adjacency`, so it drops straight into the Moran's I / spatial-lag
-    machinery — the point being to ask whether political change co-moves along
-    *similarity* rather than geography. Unlike queen adjacency this relation is
-    intentionally ASYMMETRIC (my k nearest peers need not count me among theirs);
+    `county_adjacency`, so it drops straight into Moran's I (the spatial-lag
+    model needs mutual neighbours and refuses it) — the point being
+    to ask whether political change co-moves along *similarity* rather than
+    geography. Unlike queen adjacency this relation is intentionally ASYMMETRIC (my k
+    nearest peers need not count me among theirs);
     Moran's I is well defined for asymmetric weights, so that is fine and
     documented rather than forced into symmetry.
     """

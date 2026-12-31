@@ -36,6 +36,17 @@ def _side(candidate: str) -> str:
     raise ValueError(f"Unexpected referendum candidate label: {candidate!r}")
 
 
+def _require_both_sides(df: pd.DataFrame) -> None:
+    """A referendum has exactly two sides. A county that reports only one (a
+    dropped row, a parse slip) must fail loudly — otherwise the pivot pads the
+    missing side to 0 and emits a fabricated no_share that looks real. Each
+    county must contribute both a "yes_votes" and a "no_votes"."""
+    distinct_sides = df.groupby("name")["side"].nunique()
+    bad = sorted(distinct_sides[distinct_sides != 2].index)
+    if bad:
+        raise ValueError(f"Counties not reporting both a Yes and a No row: {bad}")
+
+
 def _assemble_referendum_panel(df: pd.DataFrame, votes_col: str) -> pd.DataFrame:
     """Pivot a long (fips, side, <votes_col>) frame into the canonical
     referendum panel: yes_votes, no_votes, total_votes, and no_share =
@@ -72,7 +83,8 @@ def load_ks_referendum(raw: pd.DataFrame, county_fips: Mapping[str, str]) -> pd.
     if unknown:
         raise ValueError(f"County names with no FIPS mapping: {unknown}")
     df["fips"] = names.map(dict(county_fips))
-
+    df["name"] = names
+    _require_both_sides(df)
     return _assemble_referendum_panel(df, "Votes")
 
 
@@ -119,16 +131,7 @@ def load_ky_referendum(path: str | Path, county_fips: Mapping[str, str]) -> pd.D
 
     df = pd.DataFrame(rows)
 
-    # A referendum has exactly two sides. A county that reports only one (a
-    # dropped row, a parse slip) must fail loudly — otherwise the pivot below
-    # pads the missing side to 0 and emits a fabricated no_share that looks
-    # real. Each county must contribute both a "yes_votes" and a "no_votes".
-    distinct_sides = df.groupby("fips")["side"].nunique()
-    incomplete = distinct_sides[distinct_sides != 2].index
-    if len(incomplete):
-        bad = sorted(df.loc[df["fips"].isin(incomplete), "name"].unique())
-        raise ValueError(f"Counties not reporting both a Yes and a No row: {bad}")
-
+    _require_both_sides(df)
     return _assemble_referendum_panel(df, "votes")
 
 

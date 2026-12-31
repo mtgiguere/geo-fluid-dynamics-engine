@@ -261,3 +261,46 @@ def test_same_ballot_agreement_leaves_out_ties_and_missing_values() -> None:
     b = pd.Series([10.0, 20.0, 30.0, 40.0])
 
     assert same_ballot_agreement(a, b, pd.Series(["X"] * 4)) == (2, 2)
+
+
+def test_relevel_takes_weights_on_any_scale() -> None:
+    """Weights are "how much each county counts", so vote totals must work as
+    well as fractions. Two counties at 0.4 and 0.6 with 100 votes each already
+    average 0.5: asked for 0.5, nothing moves. Unscaled totals used to push
+    every county to nearly zero without a word."""
+    shares = pd.Series({"A": 0.4, "B": 0.6})
+
+    out = relevel(shares, target=0.5, weights=pd.Series({"A": 100.0, "B": 100.0}))
+
+    assert float((out - shares).abs().max()) < 1e-9
+
+
+@pytest.mark.parametrize("missing", ["share", "weight"])
+def test_relevel_stops_on_a_county_with_a_blank(missing: str) -> None:
+    """A blank county was skipped in the sum while its weight still counted,
+    so every other county was pushed up to fill the hole: a perfect forecast
+    with one county of three missing graded as a 25-point miss."""
+    shares = pd.Series({"A": 0.4, "B": 0.6, "C": 0.5})
+    weights = pd.Series({"A": 1.0, "B": 1.0, "C": 1.0})
+    (shares if missing == "share" else weights)["C"] = float("nan")
+
+    with pytest.raises(ValueError, match="C"):
+        relevel(shares, target=0.5, weights=weights)
+
+
+def test_a_county_with_no_result_stops_the_grade() -> None:
+    """B was predicted but has no certified result. Averages skipped it while
+    the range count called it a miss, so one table held two different grades.
+    Nothing is graded until every county has a result."""
+    predictions = pd.DataFrame(
+        {
+            "fips": ["A", "B"],
+            "pred_progressive_share": [0.5, 0.5],
+            "pred_low_90": [0.4, 0.4],
+            "pred_high_90": [0.6, 0.6],
+            "baseline_partisan_only": [0.5, 0.5],
+        }
+    )
+
+    with pytest.raises(ValueError, match="B"):
+        score_counties(predictions, pd.Series({"A": 0.5}))

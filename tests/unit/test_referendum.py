@@ -687,3 +687,14 @@ def test_mo_enr_missing_statewide_block_fails_loudly() -> None:
 
     with pytest.raises(ValueError, match="YES"):
         parse_mo_enr_results(text, _MO_NAME_TO_FIPS)
+
+
+def test_a_kansas_county_reporting_one_side_stops_the_load() -> None:
+    """Every referendum county has a yes and a no count. If one is missing the
+    pivot fills in zero, and the county reads as a unanimous vote."""
+    raw = pd.DataFrame(
+        {"County": ["Allen"], "Candidate": ['Amendment, Constitutional - "NO"'], "Votes": [900.0]}
+    )
+
+    with pytest.raises(ValueError, match="ALLEN"):
+        load_ks_referendum(raw, {"ALLEN": "20001"})

@@ -1,0 +1,33 @@
+name: Daily security audit
+
+# A security advisory is published on its own schedule, not ours. Until this
+# job existed we met each one as a failed check on an unrelated pull request
+# (seven dates between June and December 2026). This finds it the morning it
+# lands. qa.yml still audits every pull request.
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  # GitHub can skip schedules on quiet repositories, so it can also be started
+  # by hand, and it runs once whenever this file changes.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/audit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      # The ignored advisories are listed once, in qa.yml (reasons in BACKLOG.md).
+      - name: pip-audit, with qa.yml's ignore list
+        run: |
+          args=$(sed -n "s/^ *audit-args: '\(.*\)'$/\1/p" .github/workflows/qa.yml)
+          echo "ignoring: $args"
+          uv run pip-audit $args

@@ -91,6 +91,15 @@ cannot catch a wrong idea of what the file looks like.
 - **Guard loudly before any pivot or groupby** that could receive NaN keys.
   Aggregations silently drop NaN groups; a mapping failure must raise and
   name what failed to map.
+- **No silent drops.** Every row a loader or a join leaves out is on a named
+  list, with the reason. An unknown code stops the build. The published totals
+  must equal the certified ones (`tests/unit/test_map_data.py`). Kansas City
+  was missing from the map for six months because a rule for "rows like that"
+  dropped it, and the test shared the belief.
+- **A test cannot check the belief it was written from.** When a fixture says
+  what a real row *is*, look at the real row (name, state, size) and quote it.
+- **Missing data stops the run, by name.** It never falls into a default. A
+  county with no record once became the first place to spend money.
 - **Absence is explicit.** Zero ballots is not an observation; a missing
   prior election is NaN, not a shorter calendar.
 - **Output-preserving refactors are proven by regeneration.** Rebuild the
@@ -124,6 +133,14 @@ code path instead of a new config value.
   laugh? Fix a weak claim by replacing it with a stronger true one. Say only
   what was measured: "voted ahead of its peers" is measured, "persuadable" is
   not.
+- **Say what a share is out of.** Every public percentage names its whole
+  group in the sentence, and the test's docstring names it too. A test that
+  recomputes a number proves the number, not the sentence around it: someone
+  other than the writer reads both.
+- **One rule, one place.** A calculation shown on two pages lives in one tested
+  function that both use, or on one page that the other links to.
+- **Generated pages are rebuilt by the tests** (`test_published_pages.py`) and
+  must match the committed file. Never edit one by hand.
 - **Notebooks / EDA are TDD-exempt.** They call tested library functions; new
   analytical capability arrives as a tested library function first. A bug
   fixed inside a notebook needs a regression test only if the same hazard
@@ -145,9 +162,13 @@ uv run pytest           # its own step: never piped through tail or any filter
 uv run mypy             # strict; also its own step
 ```
 
+- A `RuntimeWarning` fails the test it appears in: a numerical warning is a
+  number about to go wrong.
+
 - `.githooks/pre-commit` enforces this (`git config core.hooksPath .githooks`
   once per clone). CI repeats it with branch coverage ≥ 90%,
-  pip-audit and CodeQL; Playwright gates every deploy; mutation testing runs
+  pip-audit and CodeQL; Playwright runs on every pull request and gates every
+  deploy; pip-audit also runs daily (`audit.yml`); mutation testing runs
   on every push to main as the watchdog for tests that cannot fail.
 - **A rule violated once gets promoted to a mechanism.** Written rules get
   skipped; CI catches after the push; a hook cannot be skipped silently.

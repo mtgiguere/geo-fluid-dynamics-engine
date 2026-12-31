@@ -38,6 +38,13 @@ def forecast_left_out(measures: pd.DataFrame, mood: pd.Series | None = None) -> 
         out = (measures["year"] == year).to_numpy()
         effects, *_ = np.linalg.lstsq(design[~out], share[~out], rcond=None)
         forecast[out] = design[out] @ effects
+        # A topic seen in no other election has no level or trend to learn. The
+        # solver would invent one: a row the other elections cannot build
+        # (its part outside their span is not zero) gets a blank instead.
+        _, size, directions = np.linalg.svd(design[~out], full_matrices=False)
+        span = directions[size > 1e-10 * size[0]]
+        outside = np.abs(design[out] - design[out] @ span.T @ span).max(axis=1)
+        forecast[out] = np.where(outside > 1e-6, np.nan, forecast[out])
     return pd.Series(forecast, index=measures.index)
 
 

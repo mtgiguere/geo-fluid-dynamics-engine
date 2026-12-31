@@ -114,3 +114,30 @@ def test_surprise_trend_carries_each_county_line_forward_damped() -> None:
 
     assert damped["A"] == pytest.approx(0.3)
     assert damped["B"] == pytest.approx(0.5)
+
+
+def test_blending_stops_on_a_county_missing_a_measure_it_leans_on() -> None:
+    """County B has no surprise on m2, which carries half the weight. The blank
+    was added in as zero, "no surprise", halving what m1 says about B. A
+    measure with no weight may be blank: it teaches nothing."""
+    partisan = pd.Series({"A": 0.5, "B": 0.5})
+    slopes = pd.Series({"m1": 1.0, "m2": 1.0})
+    surprises = pd.DataFrame({"m1": [0.4, 0.4], "m2": [0.0, float("nan")]}, index=["A", "B"])
+
+    with pytest.raises(ValueError, match="B"):
+        blend_pattern(partisan, slopes, surprises, pd.Series({"m1": 1.0, "m2": 1.0}), k=1.0)
+
+    only_m1 = blend_pattern(partisan, slopes, surprises, pd.Series({"m1": 1.0, "m2": 0.0}), k=1.0)
+    assert list(only_m1) == [0.4, 0.4]
+
+
+def test_a_trendline_stops_on_a_county_missing_a_year() -> None:
+    """B's line would be drawn through two years but divided by three years of
+    spread, so its slope would come out too flat."""
+    surprises = pd.DataFrame(
+        {"m1": [0.1, float("nan")], "m2": [0.2, 0.2], "m3": [0.3, 0.3]}, index=["A", "B"]
+    )
+    years = pd.Series({"m1": 2018.0, "m2": 2020.0, "m3": 2022.0})
+
+    with pytest.raises(ValueError, match="B"):
+        surprise_trend(surprises, years, target_year=2024, damping=1.0)
