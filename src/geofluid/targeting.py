@@ -102,6 +102,14 @@ def build_itinerary(
     ).drop(columns="_rank")
 
 
+def _require_values(column: "pd.Series[float]", what: str) -> None:
+    """Missing data stops the plan. A blank fails every threshold test, so it
+    would otherwise fall into whichever bucket is the default, silently."""
+    missing = list(column.index[column.isna()])
+    if missing:
+        raise ValueError(f"no {what} for: {missing}")
+
+
 def history_buckets(
     shares: pd.DataFrame,
     statewide: "pd.Series[float]",
@@ -122,12 +130,14 @@ def history_buckets(
     certified vote; `level` is the one explicit assumption.
     """
     gaps = shares.sub(statewide.reindex(shares.columns), axis=1)
+    _require_values(gaps.mean(axis=1), "past votes")
     out = pd.DataFrame(index=shares.index)
     out["mean_gap"] = gaps.mean(axis=1)
     # Trust in the mean gap: how often the county was on the same side of the
     # state as its average says (1.0 = every time), and how spread out the
     # gaps are. A +0.04 built from +0.10 and -0.02 is not "ahead".
-    same_side = gaps.gt(0).eq(out["mean_gap"].gt(0), axis=0)
+    # A measure the county has no vote on says nothing either way.
+    same_side = gaps.gt(0).eq(out["mean_gap"].gt(0), axis=0).where(gaps.notna())
     out["consistency"] = same_side.mean(axis=1)
     out["gap_sd"] = gaps.std(axis=1, ddof=1)
     out["expected_share"] = level + out["mean_gap"]
@@ -152,6 +162,33 @@ def history_buckets(
     out.loc[out["expected_share"] >= 0.5 + competitive_band, "bucket"] = "turnout"
     out.loc[out["expected_share"] <= 0.5 - competitive_band, "bucket"] = "hard"
     return out
+
+
+def state_likeness(
+    shares: pd.DataFrame, statewide: "pd.Series[float]", *, band: float = 0.08
+) -> pd.DataFrame:
+    """How often each county votes like its state, whatever the question.
+
+    For a measure with no close precedent there is no topic to lean on, but
+    there is a habit: some counties land near the statewide result vote after
+    vote. If the state is tied, that is where the argument is decided.
+
+    `shares` is fips x measure and `statewide` the state's share of each, both
+    for the same side. Returns, per county: votes_on_file, how many of them
+    landed within `band` of the state (close), how many ran above it (ahead),
+    and the mean gap. How many "close" votes make a county close ground is the
+    caller's stated choice.
+    """
+    gaps = shares.sub(statewide.reindex(shares.columns), axis=1)
+    _require_values(gaps.mean(axis=1), "past votes")
+    return pd.DataFrame(
+        {
+            "votes_on_file": gaps.notna().sum(axis=1),
+            "close": gaps.abs().le(band).sum(axis=1),
+            "ahead": gaps.gt(0).sum(axis=1),
+            "mean_gap": gaps.mean(axis=1),
+        }
+    )
 
 
 def record_at_level(
@@ -203,6 +240,8 @@ def build_playbook(
     # the supporters who skip midterms (a penalty below zero means this
     # side's crowd grows in midterms - nothing at risk).
     votes = expected_votes.reindex(record.index)
+    _require_values(out["expected_share"], "expected share")
+    _require_values(votes, "expected votes")
     out["expected_votes"] = votes
     out["votes_per_point"] = votes / 100
     out["margin_votes"] = (out["expected_share"] - 0.5) * votes

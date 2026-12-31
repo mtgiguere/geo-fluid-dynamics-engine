@@ -30,6 +30,9 @@ def score_counties(predictions: pd.DataFrame, actual: "pd.Series[float]") -> pd.
     tracked side; in_interval_90 is the calibration hit."""
     out = predictions.copy()
     out["actual"] = out["fips"].map(actual)
+    ungraded = list(out.loc[out["actual"].isna(), "fips"])
+    if ungraded:
+        raise ValueError(f"no certified result for: {ungraded}")
     out["error"] = out["pred_progressive_share"] - out["actual"]
     out["abs_error"] = out["error"].abs()
     out["baseline_error"] = out["baseline_partisan_only"] - out["actual"]
@@ -68,6 +71,10 @@ def relevel(
     relevelled to the certified statewide share before their county errors
     are compared."""
     w = weights.reindex(shares.index)
+    blank = list(shares.index[shares.isna() | w.isna()])
+    if blank:
+        raise ValueError(f"no share or no weight for: {blank}")
+    w = w / w.sum()
     z = np.log(shares / (1 - shares))
     lo, hi = -10.0, 10.0
     for _ in range(100):
@@ -167,7 +174,7 @@ def _at_actual_level(
 ) -> "pd.Series[float]":
     w = turnout.reindex(actual.index)
     target = float((actual * w).sum() / w.sum())
-    return relevel(pred.reindex(actual.index), target=target, weights=w / w.sum())
+    return relevel(pred.reindex(actual.index), target=target, weights=w)
 
 
 def range_coverage(

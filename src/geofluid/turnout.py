@@ -48,12 +48,13 @@ def turnout_surprise(
     # the fit is exactly zero. The cutoff must treat its rounding crumb as zero.
     inverse = np.linalg.pinv(fitted, rcond=1e-10)
     leverage = np.einsum("ij,ji->i", fitted, inverse)
-    surprise[ordinary] /= 1 - leverage
+    alone = leverage > 1 - 1e-8
+    surprise[ordinary] /= np.where(alone, 1.0, 1 - leverage)
     # A state or year seen only once (or never) among ordinary elections has no
     # habit or mood to compare with. The solver would invent one: say NaN.
     known = inverse @ fitted
     unknowable = np.abs(design @ known - design).max(axis=1) > 1e-8
-    unknowable[ordinary] |= leverage > 1 - 1e-8
+    unknowable[ordinary] |= alone
     surprise[unknowable] = np.nan
     out = pd.Series(surprise, index=cells.index)
     return out.unstack().reindex(index=turnout.index, columns=turnout.columns)

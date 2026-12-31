@@ -98,6 +98,11 @@ def fetch_acs(year: int, api_key: str) -> pd.DataFrame:
 
 def main() -> None:
     key = os.environ["CENSUS_API_KEY"]
+    # Checked before anything is written: a missing workbook used to be skipped,
+    # which quietly took that state's measure off the live map.
+    absent = [m["source"] for m in MEASURES if not Path(m["source"]).exists()]
+    if absent:
+        raise FileNotFoundError(f"ballot-measure sources not present: {absent}")
     OUT.mkdir(parents=True, exist_ok=True)
 
     geojson = county_shapefile_to_geojson("data/raw/cb_2021_5m/cb_2021_us_county_5m.shp")
@@ -121,10 +126,12 @@ def main() -> None:
         county_shapefile_to_geojson("data/raw/cb_2021/cb_2021_us_county_500k.shp")
     )
     # 999 conditional permutations per county-year; quadrant labels survive
-    # only below alpha = 0.05 (standard LISA practice — the map paints no
-    # cluster that chance could explain). The generator is SEEDED so the
-    # published map is exactly reproducible — a documented reproducibility
-    # decision, distinct from the seed-specific test assertions the contract
+    # only below alpha = 0.05 (standard LISA practice: one-sided, and not
+    # corrected for testing 3,100 counties, so pure noise would still colour
+    # about one county in ten; read the clusters as a group, not one by one).
+    # The generator is SEEDED so the published map is exactly reproducible — a
+    # documented reproducibility decision, distinct from the seed-specific test
+    # assertions the contract
     # bans (TDD_CONTRACT.md RED FLAG 3).
     lisa = local_morans_by_year(
         panel,
@@ -156,16 +163,11 @@ def main() -> None:
     print(f"scopes.json: {len(catalog)} scopes")
 
     # Ballot-measure overlays: dissonance = issue vote vs presidential lean.
-    # The source workbooks are gitignored (like the MIT returns CSV), so skip
-    # any measure whose file is absent rather than failing the whole export.
     county_name_to_fips = {
         f["properties"]["NAME"].upper() + "|" + f["id"][:2]: f["id"] for f in geojson["features"]
     }
     published = []
     for measure in MEASURES:
-        if not Path(measure["source"]).exists():
-            print(f"  skip {measure['id']}: {measure['source']} not present")
-            continue
         state = measure["scope"]
         name_to_fips = {
             name.split("|")[0]: fips

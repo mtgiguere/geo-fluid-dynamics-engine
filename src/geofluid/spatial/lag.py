@@ -76,6 +76,9 @@ def fit_spatial_lag(
     honesty check on rho: does outcome transmission survive controlling for
     the neighbors' demographics, or was the "wave" demographic confounding?
     """
+    one_way = [(a, b) for a, near in adjacency.items() for b in near if a not in adjacency[b]]
+    if one_way:
+        raise ValueError(f"neighbours must be mutual for this model; one-way: {one_way[:5]}")
     frame = covariates.copy()
     frame["__y__"] = y
     complete = frame.dropna()
@@ -131,7 +134,7 @@ def fit_spatial_lag(
         x0, x1, x2 = grid[best - 1 : best + 2]
         f0, f1, f2 = values[best - 1 : best + 2]
         denominator = (f0 - 2 * f1 + f2) or 1.0
-        rho_hat = float(x1 + 0.5 * (x0 - x2) * (f0 - f2) / (2 * denominator))
+        rho_hat = float(x1 + 0.5 * (x2 - x0) * (f0 - f2) / (2 * denominator))
         rho_hat = float(np.clip(rho_hat, x0, x2))
     else:
         rho_hat = float(grid[best])

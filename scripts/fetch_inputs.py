@@ -89,7 +89,7 @@ def main() -> int:
         f"\n{len(present) - bad} verified, {bad} mismatched, {len(missing)} missing "
         f"(manifest: {Path(args.manifest).name})"
     )
-    return 1 if bad else 0
+    return 1 if bad or len(missing) else 0
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ correct maximizer must land there, deterministically.
 
 import numpy as np
 import pandas as pd
+import pytest
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
@@ -130,3 +131,45 @@ def test_scaling_y_scales_beta_but_never_rho(rho: float, scale: float) -> None:
 
     assert abs(base.rho - scaled.rho) < 2e-3
     assert abs(scaled.beta["x1"] - scale * base.beta["x1"]) < 1e-2 * max(1.0, abs(scale))
+
+
+def test_rho_is_the_peak_of_the_likelihood_not_the_nearest_grid_point() -> None:
+    """The fit searches rho on a grid about 0.001 apart and then refines. Here
+    the likelihood is written out from its definition,
+
+        ln|I - rho W| - (n / 2) ln(SSE(rho)),
+
+    and scanned at steps of 1e-6 around the answer. With noise in y the peak
+    falls between grid points, so a fit that skips the refinement, or steps
+    the wrong way, misses it by more than the 1e-5 allowed."""
+    matrix, order = spatial_weights(_RING)
+    y = np.array([1.0, 2.5, 0.3, 1.9, 3.1, 2.2, -0.4, 1.1])
+    x = pd.DataFrame({"x1": _X1}, index=order)
+    fit = fit_spatial_lag(pd.Series(y, index=order), x, _RING)
+
+    design = np.column_stack([np.ones(8), _X1])
+    leave_out = np.eye(8) - design @ np.linalg.pinv(design)
+
+    def loglik(rho: float) -> float:
+        step = np.eye(8) - rho * matrix
+        residual = leave_out @ step @ y
+        return float(np.linalg.slogdet(step)[1] - 4 * np.log(residual @ residual))
+
+    scan = fit.rho + np.arange(-2000, 2001) * 1e-6
+    peak = scan[int(np.argmax([loglik(r) for r in scan]))]
+    assert abs(fit.rho - peak) < 1e-5
+
+
+def test_a_one_way_neighbour_map_stops_the_fit() -> None:
+    """The fast eigenvalue step is only true when neighbours are mutual. On a
+    nearest-lookalikes map A can point at B while B points elsewhere, and the
+    fit returned a number that was simply wrong. It stops and names the pair."""
+    one_way = {"A": frozenset({"B"}), "B": frozenset({"C"}), "C": frozenset({"B"})}
+    index = pd.Index(["A", "B", "C"], name="fips")
+
+    with pytest.raises(ValueError, match=r"A.*B"):
+        fit_spatial_lag(
+            pd.Series([1.0, 2.0, 0.5], index=index),
+            pd.DataFrame({"x1": [0.1, 0.7, 0.2]}, index=index),
+            one_way,
+        )

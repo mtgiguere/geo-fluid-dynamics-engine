@@ -97,7 +97,7 @@ def main() -> None:
         **figs,
     )
     HTML_OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {HTML_OUT.relative_to(ROOT)} ({len(html):,} bytes, {len(figs)} figures)")
+    print(f"wrote {HTML_OUT.name} ({len(html):,} bytes, {len(figs)} figures)")
 
 
 _TEMPLATE = r"""<!doctype html>

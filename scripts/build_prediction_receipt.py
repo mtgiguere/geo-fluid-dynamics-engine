@@ -391,9 +391,7 @@ def main() -> None:
         neutral=NEUTRAL,
     )
     HTML_OUT.write_text(html, encoding="utf-8")
-    print(
-        f"wrote {HTML_OUT.relative_to(ROOT)} from {pred_path.name} ({status}), {len(html):,} bytes"
-    )
+    print(f"wrote {HTML_OUT.name} from {pred_path.name} ({status}), {len(html):,} bytes")
 
 
 _TEMPLATE = r"""<!doctype html>

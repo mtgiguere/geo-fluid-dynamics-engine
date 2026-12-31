@@ -35,6 +35,13 @@ def _logit(p: "pd.Series[float]") -> "pd.Series[float]":
     return cast("pd.Series[float]", np.log(p / (1 - p)))
 
 
+def _require_complete(surprises: pd.DataFrame) -> None:
+    """A blank past vote is not a vote with no surprise in it."""
+    blank = list(surprises.index[surprises.isna().any(axis=1)])
+    if blank:
+        raise ValueError(f"a past measure is missing for: {blank}")
+
+
 def partisan_fit(
     share: "pd.Series[float]", partisan: "pd.Series[float]"
 ) -> tuple[float, float, "pd.Series[float]"]:
@@ -68,6 +75,7 @@ def blend_pattern(
     ahead before is expected to run about 3 ahead again.
     """
     w = weights / weights.sum()
+    _require_complete(surprises[w.index[w > 0]])
     slope = float((slopes.reindex(w.index) * w).sum())
     surprise = (surprises[w.index] * w).sum(axis=1)
     return slope * _logit(partisan.reindex(surprises.index)) + k * surprise
@@ -113,6 +121,7 @@ def surprise_trend(
     drifting one way is expected to keep drifting, but less (trends in
     small samples overshoot).
     """
+    _require_complete(surprises)
     t = years.reindex(surprises.columns).astype(float)
     centred = t - t.mean()
     mean = surprises.mean(axis=1)

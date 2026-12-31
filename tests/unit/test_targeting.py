@@ -30,6 +30,7 @@ from geofluid.targeting import (
     history_buckets,
     playbook_budget_split,
     record_at_level,
+    state_likeness,
 )
 
 
@@ -435,3 +436,70 @@ def test_a_stored_record_is_re_read_at_a_stated_level() -> None:
     assert list(record.loc["A"]) == pytest.approx([0.60, 0.10, 0.01])
     assert list(record.loc["B"]) == pytest.approx([0.30, -0.20, 0.02])
     assert list(record.columns) == ["expected_share", "mean_gap", "midterm_penalty"]
+
+
+def test_a_county_with_no_record_stops_the_buckets() -> None:
+    """A county missing from every past measure has no history to read. It used
+    to keep the default bucket, "persuade": the county we know least about
+    became ground to spend on. Z has no votes on file, so the run stops and
+    names it."""
+    shares, statewide = _shares()
+    shares.loc["Z"] = [float("nan"), float("nan")]
+
+    with pytest.raises(ValueError, match="Z"):
+        history_buckets(shares, statewide, level=0.55)
+
+
+@pytest.mark.parametrize("gap", ["expected_share", "expected_votes"])
+def test_a_county_missing_its_share_or_its_votes_stops_the_playbook(gap: str) -> None:
+    """A plan prices every county, so every county needs an expected share and
+    an expected vote. B is missing one of them. It used to come out as
+    "persuade", and with votes on file and no share it could rank first."""
+    record = pd.DataFrame(
+        {"expected_share": [0.50, 0.50], "mean_gap": [0.0, 0.0], "midterm_penalty": [0.0, 0.0]},
+        index=pd.Index(["A", "B"], name="fips"),
+    )
+    votes = pd.Series({"A": 1_000.0, "B": 90_000.0})
+    if gap == "expected_share":
+        record.loc["B", "expected_share"] = float("nan")
+    else:
+        votes = votes.drop("B")
+
+    with pytest.raises(ValueError, match="B"):
+        build_playbook(record, votes, side="progressive")
+
+
+def test_consistency_counts_only_the_votes_on_file() -> None:
+    """County F ran +0.10 on the one measure it has and is missing the other.
+    It was on its own side 1 time out of 1, so consistency is 1.0. Counting
+    the blank as "below the state" would say 0.5."""
+    shares, statewide = _shares()
+    shares.loc["F"] = [0.60, float("nan")]
+
+    out = history_buckets(shares, statewide, level=0.55)
+
+    assert float(out["consistency"].loc["F"]) == 1.0
+
+
+def test_state_likeness_counts_how_often_a_county_lands_near_the_state() -> None:
+    """The "close to the state" rule: on how many past votes did this county
+    land within the band of the statewide result, and on how many did it run
+    ahead?
+
+    Derivation (statewide 0.50, 0.60, 0.40; band 0.08): A is 0.52, 0.57, 0.41,
+    gaps +0.02, -0.03, +0.01: close on 3 of 3, ahead on 2, mean gap 0. B is
+    0.65, 0.70, 0.45, gaps +0.15, +0.10, +0.05: close on 1, ahead on 3, mean
+    gap +0.10. C has only the first vote, 0.45, gap -0.05: close on 1 of 1."""
+    statewide = pd.Series({"m1": 0.50, "m2": 0.60, "m3": 0.40})
+    blank = float("nan")
+    shares = pd.DataFrame(
+        {"m1": [0.52, 0.65, 0.45], "m2": [0.57, 0.70, blank], "m3": [0.41, 0.45, blank]},
+        index=["A", "B", "C"],
+    )
+
+    out = state_likeness(shares, statewide, band=0.08)
+
+    assert list(out["votes_on_file"]) == [3, 3, 1]
+    assert list(out["close"]) == [3, 1, 1]
+    assert list(out["ahead"]) == [2, 3, 0]
+    assert abs(out["mean_gap"] - pd.Series({"A": 0.0, "B": 0.10, "C": -0.05})).max() < 1e-12

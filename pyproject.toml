@@ -67,6 +67,8 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--no-header -q"
+# A numerical warning is a number about to go wrong: it fails the test.
+filterwarnings = ["error::RuntimeWarning"]
 
 [tool.mutmut]
 # Mutation testing: the watchdog for hollow tests (TDD_CONTRACT.md Bug #5 —

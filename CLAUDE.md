@@ -46,7 +46,10 @@ registered. Prescriptive layer: `targeting`.
 13. Never pipe `pytest` through `tail` (or any filter) in a gate chain: the
     pipe's exit code hides a failure. Run pytest as its own step.
 14. A public sentence is a claim: it has a source and is re-read when that
-    source changes (contract Section 7).
+    source changes, and it says what every share is out of (contract Section 7).
+15. No silent drops and no defaults for missing data: stop and name it
+    (contract Section 5).
+16. One rule, one place: two pages never do the same calculation separately.
 
 Notebooks (`notebooks/`) are TDD-exempt EDA but must lean on the tested library.
 
@@ -72,7 +75,7 @@ One-time per clone: `git config core.hooksPath .githooks`.
 
 CI: `qa.yml` delegates to `mtgiguere/qa_pipeline` (ruff, mypy, pytest with branch
 coverage ≥ 90%, pip-audit; Vitest + typecheck/build; CodeQL). `ci.yml`: gitleaks and
-`uv lock --check`. `deploy.yml`: Playwright E2E gates every deploy. `mutation.yml`:
+`uv lock --check`. `deploy.yml`: Playwright E2E on every PR, and it gates every deploy. `audit.yml`: daily pip-audit. `mutation.yml`:
 mutmut on pushes to main (Linux only), report-only survivor diffs.
 
 ## Layout
@@ -97,7 +100,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   neighbour hazard, `photograph_takeoffs`), `distance`, `influence` + `leadlag` (tested, falsified on real data)
 - `src/geofluid/catalog`: the 271-measure ballot catalog (`data/catalog/`)
 - `src/geofluid/dissonance`: issue-vs-party gap, `issue_resistance`
-- `src/geofluid/targeting`: `build_itinerary`, `history_buckets`, `build_playbook`,
+- `src/geofluid/targeting`: `build_itinerary`, `history_buckets`, `state_likeness`, `build_playbook`,
   `playbook_budget_split`
 - `src/geofluid/forecast`: the method comparison (`partisan_fit`, `blend_pattern`,
   `similarity_weights`, `single_analog_weights`, `surprise_trend`)

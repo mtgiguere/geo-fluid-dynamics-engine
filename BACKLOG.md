@@ -244,8 +244,19 @@ build narratives). Dated deadlines to MPSA (April 1-4, 2027) are in
 - **Committed data products can go stale silently.** The deploy serves the
   committed `web/public/data/*.json`; it does not run the export. After
   touching the export or a wired loader, regenerate and commit (byte-diff when
-  output-preserving). Better: a CI check for the products that need no Census
-  key. Trigger: first stale-data incident.
+  output-preserving). Covered since 2026-12-31: `forecast.html` and
+  `blueprint.html` are rebuilt by the tests, and Missouri's votes on the map
+  must equal the certified count. Still open: the products whose sources are
+  not in the repository (the other states' votes, `demo.html`, `mexico.json`,
+  `waves.json`). Trigger: the next change to one of them.
+- **Strict types for `scripts/`.** mypy covers `src` and `tests`; the scripts
+  have 99 strict errors, mostly pandas row types and a missing `py.typed`.
+  Trigger: the next bug a type would have caught there.
+- **Cluster labels on the map are generous.** The test is one-sided at 0.05 and
+  not corrected for testing 3,100 counties, so about one county in ten would be
+  coloured on pure noise. Decide between a two-sided test and a
+  false-discovery cutoff. Trigger: before any claim about a single county's
+  cluster.
 - **Mutation survivors.** Triage the high-value SAR and Moran survivors from
   the diffs; noise-parameter mutants resist killing under the no-seed rule
   (same root as SEM) and may be documented as equivalent. Do not chase 100%.

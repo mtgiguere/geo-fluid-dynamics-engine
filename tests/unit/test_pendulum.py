@@ -71,3 +71,16 @@ def test_repeat_slope_compares_each_question_only_with_itself() -> None:
     measures = pd.DataFrame(rows, columns=["series", "topic", "year", "share"])
 
     assert repeat_slope(measures, MOOD) == pytest.approx(0.4)
+
+
+def test_a_topic_seen_in_no_other_election_has_no_forecast() -> None:
+    """Housing appears only in 2018. With 2018 set aside nothing says what
+    housing's normal level is, and the solver used to make one up. The honest
+    answer is a blank; the other topics keep their forecasts."""
+    measures = _measures(0.0)
+    housing = measures[(measures["year"] == 2018) & (measures["topic"] == "labor")]
+    measures = pd.concat([measures, housing.assign(topic="housing")], ignore_index=True)
+
+    forecast = forecast_left_out(measures)
+
+    assert list(forecast.isna()) == list(measures["topic"] == "housing")

@@ -2,24 +2,31 @@ name: Deploy
 
 # The deployment gate (TDD_CONTRACT.md, Bug #8): the Playwright suite runs
 # against the PRODUCTION build at the REAL Pages base path in a real browser
-# before anything ships. If it fails, nothing deploys.
+# before anything ships. If it fails, nothing deploys. It also runs on every
+# pull request, so a broken page is found before the merge, not after; only a
+# push to main deploys.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Pull requests queue by branch, so they never cancel a deploy.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   e2e-gate:
+    # Dependabot and forks cannot read the map token; they are tested on main.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.actor != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     env:
       # Public Mapbox token (pk.*) — a repository Actions VARIABLE named
@@ -75,11 +82,16 @@ jobs:
           retention-days: 7
 
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: web/dist
 
   deploy:
     needs: e2e-gate
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
