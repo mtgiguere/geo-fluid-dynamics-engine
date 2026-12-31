@@ -267,6 +267,33 @@ and the rule for part 2 (same-subject analog, else party) was frozen before
 
 ---
 
+### 14. Where did Kansas City go? (December 31)
+
+**We believed** the test suite would catch a wrong number on the map.
+
+**We tried** a full review before showing the engine to a client.
+
+**What broke:** the map had Jackson County, Missouri at 47.9% Democratic in 2024.
+The certified count is 59.8%. The national file lists Kansas City apart from its
+county, under a code we took for New York absentee ballots, and we dropped it. The
+wrong belief was written into the test too, so the test agreed with the mistake.
+Our own guide for adding a state warned about dropping Kansas City; the map had
+been doing it since June. The November calls count the city separately and were
+never affected.
+
+The same review found the money page naming a share without saying what it was a
+share of, and two pages splitting one budget two ways.
+
+**What we changed because of it:** Kansas City's votes are in Jackson County, an
+unknown code stops the build, and Missouri on the published map has to add up to
+the certified statewide count. The results of the plan are now on the money page,
+checked against that count. One page does the budget.
+
+**Evidence:** `tests/unit/test_map_data.py`, `tests/unit/test_master_panel.py`,
+`tests/unit/test_money_page.py`.
+
+---
+
 ## What this taught us about the process
 
 1. **Check the instrument before you believe the "no".** Point it at something

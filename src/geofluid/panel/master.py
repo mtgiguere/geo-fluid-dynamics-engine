@@ -15,7 +15,13 @@ import pandas as pd
 #   51515 -> 51019: Bedford City VA, an independent city through 2013, merged
 #                   into Bedford County; its 2000-2012 votes aggregate into
 #                   the county's rows (current-geography harmonization).
-_FIPS_RECODES = {"46113": "46102", "51515": "51019"}
+#   2938000, 36000 -> 29095: Kansas City MO has its own election board, so the
+#                   file reports it apart from Jackson County, under a place
+#                   code through 2020 and a different one in 2024. They are
+#                   Jackson County's voters. (Until 2026-12-31 both codes were
+#                   dropped as "New York absentee votes", which showed the
+#                   wrong winner in Jackson County from 2004 on.)
+_FIPS_RECODES = {"46113": "46102", "51515": "51019", "2938000": "29095", "36000": "29095"}
 
 _VOTE_COLUMNS = ["dem_votes", "rep_votes", "other_votes", "total_votes"]
 
@@ -29,16 +35,14 @@ def build_master_panel(returns: pd.DataFrame, demographics: pd.DataFrame) -> pd.
     """
     ret = returns.assign(fips=returns["fips"].replace(_FIPS_RECODES))
 
-    # Policy exclusions — geographies that can never join, removed silently
-    # and deliberately (any OTHER unmatched county is an error, not policy):
+    # The one policy exclusion — a geography that can never join, removed
+    # silently and deliberately (any OTHER unmatched code is an error, not
+    # policy, and stops the build below):
     #  - Alaska (02xxx): elections are reported by legislative district,
     #    demographics by borough; no county-level crosswalk exists. Alaska
     #    is analyzed statewide, never at "county" level.
-    #  - State buckets (XX000, e.g. New York's 36000 unallocated absentee
-    #    votes in 2024): real votes that belong to no county.
     is_alaska = ret["fips"].str.startswith("02")
-    is_state_bucket = ret["fips"].str.endswith("000")
-    ret = ret[~is_alaska & ~is_state_bucket]
+    ret = ret[~is_alaska]
 
     # Recodes can merge two jurisdictions into one (Bedford City's votes join
     # Bedford County's for 2000-2012). Aggregate to one row per (fips, year),
@@ -50,7 +54,7 @@ def build_master_panel(returns: pd.DataFrame, demographics: pd.DataFrame) -> pd.
     demo = demographics.rename(columns={"year": "acs_vintage"})
     panel = ret.merge(demo, on="fips", how="left")
 
-    # Outside the policy exclusions, a county without demographics is a data
+    # Outside the policy exclusion, a county without demographics is a data
     # defect. A silent left-join NaN would propagate through every downstream
     # mean and model fit — fail here, naming the counties, so the defect is
     # diagnosable from the message alone.

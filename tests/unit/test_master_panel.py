@@ -148,30 +148,34 @@ def test_shannon_county_old_fips_harmonizes_to_oglala_lakota() -> None:
     assert abs(panel.iloc[0]["median_age"] - 26.4) < 1e-9
 
 
-def test_alaska_districts_and_state_buckets_are_excluded() -> None:
-    """Two geographies can never join and are excluded by policy, not error:
+def test_alaska_districts_are_excluded() -> None:
+    """One geography can never join and is excluded by policy, not error:
 
     Alaska (02xxx) reports elections by legislative district while every
     demographic dataset uses boroughs — no county-level crosswalk exists, so
     Alaska is analyzed statewide, never at "county" level.
 
-    State-level buckets (FIPS XX000, e.g. New York's 36000 holding 124,288
-    unallocated 2024 absentee votes) are real votes but map to no county.
-
-    Both exclusions are silent BY DOCUMENTED POLICY — unlike any other
-    unmatched county, which must fail loudly (next test)."""
+    Changed 2026-12-31: this test also demanded that every XX000 code be
+    dropped, naming 36000 as New York absentee votes. The file itself says
+    36000 is Kansas City, Missouri. The test held a false belief about the
+    data, so the belief went, and the next two tests replace it."""
     panel = build_master_panel(
-        _returns(
-            [
-                {"fips": "02010", "year": 2024},
-                {"fips": "36000", "year": 2024},
-                {"fips": "29189", "year": 2024},
-            ]
-        ),
+        _returns([{"fips": "02010", "year": 2024}, {"fips": "29189", "year": 2024}]),
         _demographics([{}]),
     )
 
     assert list(panel["fips"]) == ["29189"]
+
+
+def test_an_unknown_statewide_code_stops_the_build() -> None:
+    """A code ending in 000 is no county, but its votes are real, and somebody
+    has to decide where they belong. Dropping them silently is how Kansas City
+    went missing. 48000 is on no list, so the build stops and names it."""
+    with pytest.raises(ValueError, match="48000"):
+        build_master_panel(
+            _returns([{"fips": "48000", "year": 2024}, {"fips": "29189", "year": 2024}]),
+            _demographics([{}]),
+        )
 
 
 def test_unexplained_missing_demographics_fails_loudly_naming_the_counties() -> None:
@@ -271,3 +275,32 @@ def test_demographics_only_geographies_do_not_appear() -> None:
     )
 
     assert list(panel["fips"]) == ["29189"]
+
+
+def test_kansas_city_votes_belong_to_jackson_county() -> None:
+    """Kansas City runs its own election board, so the returns file reports it
+    apart from Jackson County, the county its board serves. The file codes it
+    2938000 through 2020 and 36000 in 2024. Those are Jackson County's voters:
+    leave them out and the county changes winner.
+
+    Derivation: the county's own row has 40 D and 60 R, the city 80 D and 20 R.
+    Together 120 D of 200 two-party votes = 0.6 in both years, so the swing
+    between them is 0."""
+    county = {"fips": "29095", "dem_votes": 40, "rep_votes": 60, "other_votes": 0}
+    city = {"dem_votes": 80, "rep_votes": 20, "other_votes": 0}
+    panel = build_master_panel(
+        _returns(
+            [
+                {**county, "year": 2020, "total_votes": 100},
+                {**city, "fips": "2938000", "year": 2020, "total_votes": 100},
+                {**county, "year": 2024, "total_votes": 100},
+                {**city, "fips": "36000", "year": 2024, "total_votes": 100},
+            ]
+        ),
+        _demographics([{"fips": "29095"}]),
+    )
+
+    assert list(panel["fips"]) == ["29095", "29095"]
+    assert list(panel["total_votes"]) == [200, 200]
+    assert list(panel["dem_share_2p"]) == [0.6, 0.6]
+    assert panel["swing_dem_2p"].iloc[1] == 0
