@@ -29,8 +29,10 @@ jobs:
       run-mypy: true
       test-args: '--cov-branch'
       # Pillow ImageMath crash, no fixed release yet; nothing here uses ImageMath.
+      # Bleach slow email linking (linkify with parse_email), no fixed release yet;
+      # only nbconvert uses bleach here, and it never calls linkify.
       # Recheck every two weeks; the list of ignored CVEs is in BACKLOG.md.
-      audit-args: '--ignore-vuln CVE-2026-137940'
+      audit-args: '--ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-g75f-g53v-794x'
 
   web:
     uses: mtgiguere/qa_pipeline/.github/workflows/node-qa.yml@main
