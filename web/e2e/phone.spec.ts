@@ -51,7 +51,7 @@ test("the map gets most of the screen", async ({ page }) => {
 
 test("Explore opens the other pages, each one big enough for a thumb", async ({ page }) => {
   // A button past the edge is a page nobody finds, and a hidden one is worse.
-  // Derivation: after one tap all five links must lie inside the 375 x 624
+  // Derivation: after one tap all six links must lie inside the 375 x 624
   // window, each at least 44 pixels tall (Apple's minimum touch target).
   await openMap(page);
   const links = page.locator("#links a");
@@ -59,7 +59,7 @@ test("Explore opens the other pages, each one big enough for a thumb", async ({ 
 
   await page.locator("#explore").tap();
 
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(6);
   for (const link of await links.all()) {
     await expect(link).toBeInViewport({ ratio: 1 });
     expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);

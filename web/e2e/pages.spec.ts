@@ -93,3 +93,30 @@ test("mexico: every municipality is drawn and the layer switch recolours them", 
   await expect(place).not.toHaveAttribute("fill", before ?? "");
   expect(errors).toEqual([]);
 });
+
+test("money: opens from the live map and the budget box moves the dollars", async ({ page }) => {
+  // The numbers are checked against the locked plan in Python
+  // (tests/unit/test_money_page.py). Here: the link works under the real
+  // base path, and typing a budget reaches the lists.
+  await page.route(/events\.mapbox\.com/, (route) => route.fulfill({ status: 204, body: "" }));
+  const errors = collectErrors(page);
+  await page.goto("./");
+  await page.locator("#money-link").click();
+  await expect(page).toHaveURL(/\/geo-fluid-dynamics-engine\/money\.html$/);
+
+  await expect(page.locator("#doors-list li").first()).toContainText("St. Louis County");
+  const before = await page.locator("#ads-total").textContent();
+  await page.locator("#budget").fill("1000000");
+  await expect(page.locator("#ads-total")).not.toHaveText(before ?? "");
+  expect(errors).toEqual([]);
+});
+
+test("money: nothing runs off the side of a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 624 });
+  await page.goto("./money.html");
+
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(extra).toBeLessThanOrEqual(0);
+});

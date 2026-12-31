@@ -12,8 +12,8 @@ Live: https://mtgiguere.github.io/geo-fluid-dynamics-engine/
   Add an entry when something changes direction.
 - **Research questions asked and answered, dated:** `docs/RESEARCH_LOG.md`.
 - **Research design and the 2026 protocol:** `docs/MEASUREMENT_DESIGN.md`.
-- **Dated plan to MPSA (April 1-4, 2027):** `docs/TODO_2027.md`.
-- **Paper outline (draft):** `docs/PAPER_OUTLINE.md`.
+- **Dated plan (MPSA dropped 2026-12-29; the pitch comes first):** `docs/TODO_2027.md`.
+- **Paper outline (parked):** `docs/PAPER_OUTLINE.md`.
 - **Deferred work, each with its trigger:** `BACKLOG.md`.
 - **Original spec:** `docs/geo-fluid-dynamics-engine.docx`.
 
@@ -122,7 +122,7 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `notebooks/`: jupytext py:percent + executed `.ipynb`; each finding is summarized in
   `docs/FINDINGS.md`; `mo_2026_scorecard` grades the registration
 - `web/`: Vite + TS + Mapbox app (`src/`), E2E in `e2e/`; `public/` holds the static
-  pages (`demo.html`, `forecast.html`, `blueprint.html`, `waves.html`, `mexico.html`) and their tested
+  pages (`money.html`: the pitch, doors or ads; `demo.html`, `forecast.html`, `blueprint.html`, `waves.html`, `mexico.html`) and their tested
   logic (`calc.js`, `waves.js`)
 - `tests/unit/`: one test file per module
 - `docs/`: also `RELATED_WORK.md`, `FAQ.md`, `RUNBOOK_2026.md`, `BRING_YOUR_OWN_STATE.md`,

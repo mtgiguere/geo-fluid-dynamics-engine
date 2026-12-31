@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+<title>Doors or ads? Where your campaign money goes</title>
+<!-- Numbers in data-fact and the embedded plan are checked against the locked
+     Missouri plan by tests/unit/test_money_page.py. Change the words freely,
+     not the numbers. -->
+<style>
+  :root { --ink:#15202B; --ink-2:#1E2D3B; --paper:#F2F3EF; --graphite:#28313B; --muted:#5C6770;
+    --ember:#E8A33D; --ember-deep:#A85F12; --teal:#6FB3A2; --line:#D8DAD2;
+    --sans: ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--graphite); font:18px/1.6 var(--sans);
+    -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { text-wrap:balance; letter-spacing:-.02em; line-height:1.12; color:var(--ink); margin:0; }
+  h2 { font-size:clamp(27px,4vw,40px); font-weight:800; margin-bottom:.5em; }
+  p { max-width:62ch; margin:0 0 1em; }
+  a { color:var(--ember-deep); }
+  section { padding:60px 0; }
+  section.wrap { padding:60px 24px; }  /* .wrap alone would zero the vertical padding */
+  .dark { background:var(--ink); color:#B7C4CE; }
+  .dark h1,.dark h2,.dark h3,.dark b { color:#fff; }
+  .dark a { color:var(--ember); }
+  .hero { padding:36px 0 68px; }
+  .hero nav { font-size:15px; margin-bottom:52px; }
+  .hero h1 { font-size:clamp(38px,7vw,72px); font-weight:800; line-height:1; margin-bottom:.4em; }
+  .hero h1 span { color:var(--ember); }
+  .lede { font-size:clamp(19px,2.4vw,23px); line-height:1.5; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:32px; }
+  .three > div { border-top:4px solid var(--c); padding-top:18px; }
+  .three h3 { font-size:22px; margin-bottom:10px; }
+  .big { display:block; font-size:58px; font-weight:800; line-height:1; color:var(--ink);
+    font-variant-numeric:tabular-nums; margin-bottom:12px; }
+  .money { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin:0 0 28px; }
+  .money label { font-weight:700; color:#fff; }
+  .money input { font:700 26px var(--sans); width:200px; padding:10px 14px; border-radius:6px;
+    border:2px solid var(--ember); background:var(--ink-2); color:#fff; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .split .sum { font-size:40px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; }
+  .split ul { list-style:none; margin:14px 0 0; padding:0; }
+  .split li { display:flex; justify-content:space-between; gap:16px; padding:8px 0;
+    border-top:1px solid #2C3D4C; font-variant-numeric:tabular-nums; }
+  dl { margin:0; } dt { font-weight:800; font-size:21px; color:var(--ink); margin-bottom:4px; }
+  dd { margin:0 0 26px; max-width:62ch; }
+  details { border-top:1px solid var(--line); padding:18px 0 0; font-size:16px; }
+  summary { cursor:pointer; font-weight:700; color:var(--ink); }
+  details p { margin-top:14px; }
+  footer.wrap { font-size:15px; color:var(--muted); padding:0 24px 48px; }
+  @media (max-width:760px) { .three,.split { grid-template-columns:1fr; gap:34px; }
+    .hero nav { margin-bottom:34px; } section { padding:46px 0; }
+    section.wrap { padding:46px 24px; } }
+</style>
+</head>
+<body>
+<header class="dark hero"><div class="wrap">
+  <nav><a href="./">&larr; Back to the live map</a></nav>
+  <h1>Doors or ads?<br><span>Know before you spend.</span></h1>
+  <p class="lede">Every campaign has more ideas than money. We show you which counties to knock,
+  which ones to advertise in, and which ones to leave alone, with a reason for each that you can
+  read out loud to your board.</p>
+</div></header>
+
+<section class="wrap">
+  <h2>One state. One measure. Here&rsquo;s the plan.</h2>
+  <p>Missouri, November 2026. The question was whether to keep abortion rights. We locked
+  the counties and the split three weeks before the vote. Here they are, for the side that wanted
+  to keep those rights.</p>
+  <div class="three">
+    <div style="--c:var(--ember)"><span class="big" data-fact="doors-share">90%</span>
+      <h3>Knock doors here</h3>
+      <p>of the supporters who tend to skip midterms live in one place:
+      <b data-fact="doors-place">St. Louis County</b>. They already agree with you. They need a knock.</p></div>
+    <div style="--c:var(--teal)"><span class="big" data-fact="ads-top-five">61%</span>
+      <h3>Advertise here</h3>
+      <p>of the votes still up for grabs sit in just five counties, out of
+      <b data-fact="ads-counties">30</b> in play. These voters are deciding. Make your case.</p></div>
+    <div style="--c:#8A949C"><span class="big" data-fact="skip">79</span>
+      <h3>Keep your money</h3>
+      <p>of the state&rsquo;s <b data-fact="places">116</b> counties and cities can wait. That&rsquo;s
+      gas, mail and weekends you get to spend where they count.</p></div>
+  </div>
+</section>
+
+<section class="dark"><div class="wrap">
+  <h2>Put in your budget</h2>
+  <p>Same plan, your number. <b data-fact="ads-split">78%</b> goes to ads and mail,
+  <b data-fact="doors-split">22%</b> to doors. That&rsquo;s how the votes within reach were split.</p>
+  <div class="money"><label for="budget">Budget, in dollars</label>
+    <input id="budget" type="number" min="0" step="5000" value="250000" inputmode="numeric"></div>
+  <div class="split" aria-live="polite">
+    <div><h3>Ads and mail</h3><div class="sum" id="ads-total"></div><ul id="ads-list"></ul></div>
+    <div><h3>Knocking doors</h3><div class="sum" id="doors-total"></div><ul id="doors-list"></ul></div>
+  </div>
+</div></section>
+
+<section class="wrap">
+  <h2>What you walk away with</h2>
+  <dl>
+    <dt>A ranked list of counties</dt>
+    <dd>Biggest payoff first. You know where to send people Saturday.</dd>
+    <dt>The job in each one</dt>
+    <dd>Knock, advertise, or leave it for later. Your volunteers&rsquo; time goes where it matters.</dd>
+    <dt>A budget you can defend</dt>
+    <dd>Every dollar has a county next to it, and every county has a reason next to it. When someone
+    on the board asks &ldquo;why there?&rdquo;, you have the answer.</dd>
+  </dl>
+</section>
+
+<section class="dark"><div class="wrap">
+  <h2>We put it in writing before the vote.</h2>
+  <p class="lede">Seven ballot questions. Every call on the public record three weeks early.
+  <b>We called 7 of 7 winners correctly.</b></p>
+  <p><a href="forecast.html">See the calls and the results &rarr;</a></p>
+</div></section>
+
+<section class="wrap">
+  <h2>Be our founding partner</h2>
+  <p class="lede">Bring us your issue and your state. We&rsquo;ll build your plan, and we&rsquo;ll measure
+  together what it does for you.</p>
+  <details><summary>Show me the work</summary>
+    <p><b>Who gets a knock and who gets an ad.</b> Supporters who stay home get a knock: in a
+    well-known field experiment, a conversation at the door raised turnout by 8.7 points (Gerber and
+    Green, 2000), while the total amount of political advertising does almost nothing for turnout
+    (Spenkuch and Toniatti, 2018). Voters who are still deciding get ads and mail: an experiment across
+    Oregon found that a mail campaign changed how people voted on ballot measures (Rogers and
+    Middleton, 2015).</p>
+    <p><b>Where the numbers come from.</b> Each county&rsquo;s own certified votes: how it voted on
+    abortion in 2024, and how much smaller its support gets in midterms. Counties we expected within 8
+    points of even are in play. Doors money follows the supporters who tend to skip midterms. Ad money follows
+    what one point is worth in votes. The split between the two is the number of votes within reach
+    in each.</p>
+    <p><b>Either side can use it.</b> The same record builds the plan for whoever is asking.</p>
+    <p><a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/FINDINGS.md#7-the-november-receipt-graded-in-public">Read
+    the full grading</a> or <a href="blueprint.html">the whole story</a>.</p>
+  </details>
+</section>
+
+<footer class="wrap">Built from public election records. <a href="demo.html">See one volunteer&rsquo;s weekend, planned &rarr;</a></footer>
+
+<script type="application/json" id="plan">{"persuasion_share":0.7758,"turnout_share":0.2242,"persuade":[["St. Charles",1701.3],["Greene",1141.3],["Jefferson",880.1],["Cass",429.8],["Franklin",418.5],["Cole",327.6],["Buchanan",294.8],["St. Francois",212.6],["Camden",195.4],["Johnson",173.9],["Callaway",167.3],["Phelps",149.9],["Pettis",148.0],["Warren",136.6],["Lafayette",131.6],["Pulaski",106.5],["Ray",92.3],["Randolph",86.8],["Adair",84.8],["Clinton",84.7],["Audrain",84.5],["Henry",84.3],["Saline",76.8],["Nodaway",75.8],["Andrew",74.4],["Cooper",67.3],["Howard",40.6],["Pemiscot",38.1],["Clark",26.1],["Atchison",21.6]],"turnout":[["St. Louis County",15767.4],["Kansas City",1615.5],["St. Louis City",78.2]]}</script>
+<script type="module">
+  import { allocate } from "./calc.js";
+  const plan = JSON.parse(document.getElementById("plan").textContent);
+  const money = (x) => "$" + Math.round(x).toLocaleString("en-US");
+  const show = (id, part, top) => {
+    document.getElementById(id + "-total").textContent = money(part.total);
+    const rows = part.rows.slice(0, top).map((r) => [r.name, r.dollars]);
+    const rest = part.rows.slice(top);
+    if (rest.length) rows.push([rest.length + " more counties", rest.reduce((a, r) => a + r.dollars, 0)]);
+    document.getElementById(id + "-list").replaceChildren(...rows.map(([name, dollars]) => {
+      const li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = money(dollars);
+      li.append(name, b);
+      return li;
+    }));
+  };
+  const budget = document.getElementById("budget");
+  const update = () => {
+    const out = allocate(budget.value, 1, plan);
+    show("ads", out.persuasion, 5);
+    show("doors", out.turnout, 5);
+  };
+  budget.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

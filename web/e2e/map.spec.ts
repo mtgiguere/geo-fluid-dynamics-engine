@@ -302,7 +302,7 @@ test("every way in fits on a laptop screen", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./");
   const links = page.locator("#controls a");
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(6);
   const edges = await links.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().right));
   expect(Math.max(...edges)).toBeLessThanOrEqual(1280);
 });
