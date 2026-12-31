@@ -41,13 +41,9 @@ body {
   background: #1557b0;
 }
 
-/* The prescriptive demo lives on its own page; this is the way in. Amber to
-   stand apart from the blue Play control and to match the demo's identity. */
-#demo-link,
-#forecast-link,
-#blueprint-link,
-#waves-link,
-#mexico-link {
+/* The ways in to the other pages. Amber to stand apart from the blue Play
+   control. Styled as a group, so a new link can't be left out. */
+#links a {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -59,11 +55,7 @@ body {
   white-space: nowrap;
 }
 
-#demo-link:hover,
-#forecast-link:hover,
-#blueprint-link:hover,
-#waves-link:hover,
-#mexico-link:hover {
+#links a:hover {
   background: #d8932c;
 }
 

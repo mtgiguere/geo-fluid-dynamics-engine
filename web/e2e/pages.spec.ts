@@ -101,6 +101,9 @@ test("money: opens from the live map and the budget box moves the dollars", asyn
   await page.route(/events\.mapbox\.com/, (route) => route.fulfill({ status: 204, body: "" }));
   const errors = collectErrors(page);
   await page.goto("./");
+  // The first link is the pitch; it has to look like the other buttons.
+  const amber = await page.locator("#demo-link").evaluate((a) => getComputedStyle(a).backgroundColor);
+  await expect(page.locator("#money-link")).toHaveCSS("background-color", amber);
   await page.locator("#money-link").click();
   await expect(page).toHaveURL(/\/geo-fluid-dynamics-engine\/money\.html$/);
 
@@ -110,6 +113,13 @@ test("money: opens from the live map and the budget box moves the dollars", asyn
   await expect(page.locator("#doors-total")).toHaveText("$0");
   await page.locator("#budget").fill("1000000");
   await expect(page.locator("#doors-list li").first()).toContainText("St. Charles");
+  // More money than one round of everything needs: the page says so.
+  await page.locator("#budget").fill("5000000");
+  await expect(page.locator("#left")).toContainText("to spare");
+  // Clearing a price box keeps the last price instead of calling mail free.
+  const mail = await page.locator("#price-mail").textContent();
+  await page.locator("#mail").fill("");
+  await expect(page.locator("#price-mail")).toHaveText(mail ?? "");
   const before = await page.locator("#price-persuade").textContent();
   await page.locator("#talk").fill("8");
   await expect(page.locator("#price-persuade")).not.toHaveText(before ?? "");

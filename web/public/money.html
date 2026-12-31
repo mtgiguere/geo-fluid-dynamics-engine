@@ -78,12 +78,14 @@
   <div class="three">
     <div style="--c:var(--ember)"><span class="big" data-fact="ads-top-five">61%</span>
       <h3>Send mail here</h3>
-      <p>of the votes still up for grabs sit in just five counties, out of
-      <b data-fact="ads-counties">30</b> in play. That&rsquo;s where your dollars go first.</p></div>
+      <p>of the voters in our <b data-fact="ads-counties">30</b> close counties live in just five of
+      them. That&rsquo;s where your dollars go first.</p></div>
     <div style="--c:var(--teal)"><span class="big" data-fact="doors-share">90%</span>
       <h3>Knock doors here</h3>
-      <p>of the supporters who tend to skip midterms live in one place:
-      <b data-fact="doors-place">St. Louis County</b>. They already agree with you. Send your volunteers.</p></div>
+      <p>of the votes this side drops in midterms, across its
+      <b data-fact="doors-places">7</b> strongest places, are in one:
+      <b data-fact="doors-place">St. Louis County</b>. Most voters there already agree with you. Send
+      your volunteers.</p></div>
     <div style="--c:#8A949C"><span class="big" data-fact="skip">79</span>
       <h3>Keep your money</h3>
       <p>of the state&rsquo;s <b data-fact="places">116</b> counties and cities can wait. That&rsquo;s
@@ -110,6 +112,7 @@
     <div><h3>Mail</h3><div class="sum" id="mail-total"></div><ul id="mail-list"></ul></div>
     <div><h3>Paid door crews</h3><div class="sum" id="doors-total"></div><ul id="doors-list"></ul></div>
   </div>
+  <p class="after" id="left" aria-live="polite"></p>
   <p class="after">At $1 a voter, one round of mail to every county in play costs about
   <b data-fact="mail-round">$755,000</b>. Volunteers don&rsquo;t cost you by the conversation, so put
   them on doors from day one.</p>
@@ -131,7 +134,14 @@
 <section class="dark"><div class="wrap">
   <h2>We put it in writing before the vote.</h2>
   <p class="lede">Seven ballot questions. Every call on the public record three weeks early.
-  <b>We called 7 of 7 winners correctly.</b></p>
+  <b>We called 7 of 7 winners correctly.</b> And our county map beat party alone, the test we set
+  before the vote.</p>
+  <p>Here&rsquo;s how the plan above turned out on the certified count:</p>
+  <ul class="prices">
+    <li>Places we said to skip that voted the other way<b data-fact="held-skip">79 of 79</b></li>
+    <li>Strong places that voted your way<b data-fact="held-strong">7 of 7</b></li>
+    <li>Close counties that finished within 8 points of even<b data-fact="held-close">26 of 30</b></li>
+  </ul>
   <p><a href="forecast.html">See the calls and the results &rarr;</a></p>
 </div></section>
 
@@ -140,12 +150,13 @@
   <p class="lede">Bring us your issue and your state. We&rsquo;ll build your plan, and we&rsquo;ll measure
   together what it does for you.</p>
   <details><summary>Show me the work</summary>
-    <p><b>What mail does.</b> In Oregon in 2008, mailed ballot guides moved the margin on 10 of 12
+    <p><b>What mail does.</b> In Oregon in 2008, a state that votes by mail, one program&rsquo;s ballot guides moved the margin on 10 of 12
     measures by 2.5 to 6 points, and 3.5 points on average across all 12. They did it by changing
     votes, not turnout (Rogers and Middleton, 2015).</p>
     <p><b>What a talk at the door does.</b> On ballot measures there&rsquo;s no party label to lean on, so
-    people can be won over. Pooling the field experiments, about 3 of every 100 people reached
-    switched sides (Kalla and Broockman, 2018). A switched vote counts twice: one off their side, one
+    people can be won over. Pooling the field experiments on ballot measures, mail and doors
+    together, about 3 of every 100 people reached switched sides, with a range of 1 to 5 (Kalla and
+    Broockman, 2018). A switched vote counts twice: one off their side, one
     on yours. For getting supporters out, 71 experiments average about 2.5 more votes per 100 people
     reached (Green, McGrath and Aronow, 2013).</p>
     <p><b>What TV does.</b> In presidential races, ads work mostly by changing which supporters show
@@ -165,7 +176,7 @@
 
 <script type="application/json" id="plan">[["St. Charles",1701.3],["Greene",1141.3],["Jefferson",880.1],["Cass",429.8],["Franklin",418.5],["Cole",327.6],["Buchanan",294.8],["St. Francois",212.6],["Camden",195.4],["Johnson",173.9],["Callaway",167.3],["Phelps",149.9],["Pettis",148.0],["Warren",136.6],["Lafayette",131.6],["Pulaski",106.5],["Ray",92.3],["Randolph",86.8],["Adair",84.8],["Clinton",84.7],["Audrain",84.5],["Henry",84.3],["Saline",76.8],["Nodaway",75.8],["Andrew",74.4],["Cooper",67.3],["Howard",40.6],["Pemiscot",38.1],["Clark",26.1],["Atchison",21.6]]</script>
 <script type="module">
-  import { spendCheapestFirst, votePrices } from "./calc.js";
+  import { readPrice, spendCheapestFirst, votePrices } from "./calc.js";
   const counties = JSON.parse(document.getElementById("plan").textContent);
   const el = (id) => document.getElementById(id);
   const money = (x) => "$" + Math.round(x).toLocaleString("en-US");
@@ -181,12 +192,14 @@
       return li;
     }));
   };
+  let cost = { mail: 1, talk: 5 };
   const update = () => {
-    const cost = { mail: Math.max(0.01, +el("mail").value), talk: Math.max(0.01, +el("talk").value) };
+    cost = { mail: readPrice(el("mail").value, cost.mail), talk: readPrice(el("talk").value, cost.talk) };
     for (const [way, price] of Object.entries(votePrices(cost))) el("price-" + way).textContent = money(price);
     const out = spendCheapestFirst(el("budget").value, cost, counties);
     show("mail", out.mail, 5);
     show("doors", out.doors, 5);
+    el("left").textContent = out.left > 0 ? "Every close county is covered, with " + money(out.left) + " to spare." : "";
   };
   for (const id of ["budget", "mail", "talk"]) el(id).addEventListener("input", update);
   update();

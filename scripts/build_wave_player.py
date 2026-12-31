@@ -99,7 +99,7 @@ def _solar() -> dict:
         "labels": [f"{p.year} Q{(p.month - 1) // 3 + 1}" for p in pd.to_datetime(periods)],
         "series": running_share_levels(counts, periods, min_total=25),
         "mark": 5,
-        "verdict": "A wave. Neighbors who went first pulled 2.4 to 3 times as hard, "
+        "verdict": "A wave. Neighbors who went first pulled 2.6 to 3.1 times as hard, "
         "about 9 months apart.",
     }
 

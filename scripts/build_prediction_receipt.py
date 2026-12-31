@@ -30,7 +30,7 @@ from geofluid.report import (
     measure_call,
     reader_percent,
 )
-from geofluid.targeting import build_playbook, playbook_budget_split, record_at_level
+from geofluid.targeting import build_playbook, record_at_level
 
 ROOT = Path(__file__).resolve().parents[1]
 PRED = ROOT / "data/predictions"
@@ -222,7 +222,6 @@ def main() -> None:
     record = record_at_level(rec["abortion_2024_gap"], rec["midterm_penalty"], level=level_a3)
     plan = build_playbook(record, rec["expected_votes_2026"], side="progressive")
     plan["county"] = plan["fips"].map(rec["county"])
-    split = playbook_budget_split(plan)
     persuade = plan[plan["bucket"] == "persuade"].nlargest(8, "votes_per_point")
     turnout = plan[plan["bucket"] == "turnout"].nlargest(5, "votes_at_risk_midterm")
     n_hard = int((plan["bucket"] == "hard").sum())
@@ -236,23 +235,6 @@ def main() -> None:
         f"<td>{r.expected_share * 100:.0f}</td><td>{r.votes_at_risk_midterm:,.0f}</td></tr>"
         for r in turnout.itertuples()
     )
-    calc_data = {
-        "persuasion_share": round(float(split["persuasion_share"]), 4),
-        "turnout_share": round(float(split["turnout_share"]), 4),
-        "persuade": [
-            [r.county, round(float(r.votes_per_point), 1)]
-            for r in plan[plan["bucket"] == "persuade"].nlargest(12, "votes_per_point").itertuples()
-        ],
-        "turnout": [
-            # Turnout money follows the supporters at risk of staying home; a
-            # county with none at risk gets none.
-            [r.county, round(float(r.votes_at_risk_midterm), 1)]
-            for r in plan[(plan["bucket"] == "turnout") & (plan["votes_at_risk_midterm"] > 0)]
-            .nlargest(6, "votes_at_risk_midterm")
-            .itertuples()
-        ],
-    }
-
     geo = json.loads((ROOT / "web/public/data/counties.geojson").read_text())
     rings, names = {}, {}
     for f in geo["features"]:
@@ -399,9 +381,6 @@ def main() -> None:
         n_persuade=int((plan["bucket"] == "persuade").sum()),
         n_turnout=int((plan["bucket"] == "turnout").sum()),
         n_hard=n_hard,
-        persuasion_pct=round(float(split["persuasion_share"]) * 100),
-        turnout_pct=round(float(split["turnout_share"]) * 100),
-        calc_json=json.dumps(calc_data, separators=(",", ":")),
         bt=BACKTEST,
         favicon=_FAVICON,
         ink=INK,
@@ -495,17 +474,6 @@ _TEMPLATE = r"""<!doctype html>
   .diff ul {{ padding-left:20px; }} .diff li {{ margin:8px 0; font-size:14.5px; max-width:80ch; }}
   .calc {{ margin-top:28px; background:var(--ink); color:#EAF0F4; border-radius:8px;
     padding:24px 26px; }}
-  .calcrow {{ display:flex; gap:28px; flex-wrap:wrap; margin:12px 0 16px; }}
-  .calcrow label {{ font-size:14px; color:#B7C4CE; }}
-  .calcrow input {{ width:120px; margin:0 6px; padding:6px 8px; border-radius:6px;
-    border:1px solid #33485A; background:#1E2D3B; color:#fff; font:600 15px var(--mono); }}
-  #calcout {{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }}
-  @media (max-width:760px) {{ #calcout {{ grid-template-columns:1fr; }} }}
-  #calcout h4 {{ margin:0 0 6px; font-size:15px; color:#fff; }}
-  #calcout .sum {{ font:800 26px/1.1 var(--mono); color:var(--ember); margin-bottom:8px; }}
-  #calcout ul {{ margin:0; padding-left:18px; font-size:14px; color:#CDD8E0; }}
-  #calcout li {{ margin:3px 0; }}
-  .calc .fine {{ color:#8FA0AE; margin-top:14px; }}
   .cards {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;
     margin-top:24px; }}
   .card {{ background:#fff; border:1px solid var(--line); border-radius:8px;
@@ -619,17 +587,9 @@ _TEMPLATE = r"""<!doctype html>
     </div>
   </div>
   <div class="calc" id="calc">
-    <div class="eyebrow" style="color:var(--ember)">Try it: your budget, county by county</div>
-    <p style="color:#B7C4CE">The October plan for keeping abortion rights in Missouri. Put in your
-    numbers and see where the money goes.</p>
-    <div class="calcrow">
-      <label>Budget <input id="budget" type="number" value="250000" min="0" step="5000"> $</label>
-      <label>Your cost per vote <input id="cpv" type="number" value="40" min="1" step="1"> $</label>
-    </div>
-    <div id="calcout"></div>
-    <p class="fine">Cost per vote is your own figure: what a persuaded or turned-out vote has cost
-    your group. Persuasion money follows what one point is worth in each county. Turnout money
-    follows the supporters who tend to skip midterms.</p>
+    <div class="eyebrow" style="color:var(--ember)">Your budget, county by county</div>
+    <p style="color:#B7C4CE">Put in your budget and your prices, and see where the money goes first.
+    <a href="money.html" style="color:var(--ember)">Doors or ads? &rarr;</a></p>
   </div>
 </section>
 
@@ -637,8 +597,8 @@ _TEMPLATE = r"""<!doctype html>
 <summary>Read the original forecast: every call, the county map, and the full plan</summary>
 <section class="wrap">
   <p class="thesis">This is the forecast as we published it before the vote.</p>
-  <p>New since then: the result line on each card, one corrected column label and one added
-  test result (both marked below), and the budget calculator, which moved to the top of the page.
+  <p>New since then: the result line on each card, one added test result, and corrected labels and
+  budget advice in the worked plan (each marked below).
   One more thing has changed: we went on to catch ideas moving from neighbor to neighbor.
   <a href="waves.html">Watch one travel &rarr;</a></p>
 </section>
@@ -765,20 +725,24 @@ _TEMPLATE = r"""<!doctype html>
     </div>
     <div>
       <h3>2. Where showing up is the whole job</h3>
-      <p>Turnout ground: counties the record puts clearly ahead, ranked by the supporters who
-      tend to skip midterms. Nobody here needs persuading; every one who stays home is a vote
-      lost. <b>{n_turnout} counties</b> qualify; <b>{n_hard}</b> are hard ground where the advice
-      is to spend nothing you can't spare.</p>
+      <p>Turnout ground: counties the record puts clearly ahead, ranked by the votes
+      this side drops there in midterms. Most voters here already agree, so the job is getting
+      them out. <b>{n_turnout} counties</b> qualify; <b>{n_hard}</b> are hard ground where the
+      advice is to spend nothing you can't spare.</p>
       <table class="plan">
         <thead><tr><th>County</th><th>Votes per point</th><th>Record says</th>
-          <th>Votes at risk</th></tr></thead>
+          <th>Midterm drop, in votes</th></tr></thead>
         <tbody>{turnout_rows}</tbody>
       </table>
       <h3>3. How the money divides</h3>
-      <p>For this side of this measure the reachable votes sit <b>{persuasion_pct}% in persuasion
-      ground and {turnout_pct}% in turnout ground</b>. The other side's plan, from the same
-      record, is nearly all persuasion: it holds almost no counties where its own voters stay
-      home. Same data, mirror plans.</p>
+      <p>Cheapest votes first. What you pay for a mailing or a talk at the door decides which votes
+      are cheapest, and the biggest close counties come first.
+      <a href="money.html">Put in your own prices &rarr;</a></p>
+      <p class="fine">"Midterm drop" is how much smaller this side's share runs in midterms than in
+      presidential years, times the votes expected. (Corrected 2026-12-31: the column first read
+      "votes at risk" and was described as supporters who stay home, which it does not count. This
+      section first split the budget 78% persuasion and 22% turnout, as if every vote cost the
+      same. The county lists and their numbers are unchanged.)</p>
     </div>
   </div>
   <p class="thesis" style="margin-top:28px">Not “campaign somewhere.” Not “start a domino.”
@@ -930,7 +894,6 @@ _TEMPLATE = r"""<!doctype html>
 </div></footer>
 
 <script type="module">
-  import {{ allocate }} from "./calc.js";
   const DATA = {data_json};
   const NAMES = {names_json};
   const TRACKED = {tracked_json};
@@ -973,25 +936,6 @@ _TEMPLATE = r"""<!doctype html>
   }});
   recolor();
 
-  const CALC = {calc_json};
-  const money = x => '$' + Math.round(x).toLocaleString();
-  function calc() {{
-    const out = allocate(document.getElementById('budget').value,
-                         document.getElementById('cpv').value, CALC);
-    const li = r => '<li>' + r.name + ': <b>' + money(r.dollars) + '</b></li>';
-    document.getElementById('calcout').innerHTML =
-      '<div><h4>Persuasion (' + Math.round(CALC.persuasion_share * 100) + '%)</h4>'
-      + '<div class="sum">' + money(out.persuasion.total) + '</div><ul>'
-      + out.persuasion.rows.map(li).join('') + '</ul></div>'
-      + '<div><h4>Turnout (' + Math.round(CALC.turnout_share * 100) + '%)</h4>'
-      + '<div class="sum">' + money(out.turnout.total) + '</div><ul>'
-      + out.turnout.rows.map(li).join('') + '</ul>'
-      + '<p style="color:#8FA0AE;font-size:13px;margin:10px 0 0">About <b style="color:#fff">'
-      + Math.round(out.votes).toLocaleString() + ' votes</b> at your cost per vote.</p></div>';
-  }}
-  document.getElementById('budget').addEventListener('input', calc);
-  document.getElementById('cpv').addEventListener('input', calc);
-  calc();
 </script>
 
 </body>
