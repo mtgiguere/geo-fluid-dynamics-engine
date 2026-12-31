@@ -31,7 +31,7 @@ replaces):
 (`spendCheapestFirst` in `web/public/calc.js`). Volunteers take doors from the start.
 
 *How firm.* Mail stays ahead of paid doors until mail costs $2.73 a voter or a
-conversation costs $2.24. The mail figure is one program in one all-mail state.
+conversation costs $1.83. The mail figure is one program in one all-mail state.
 The switching figure pools mail and doors, and its low end (1.4) would put a door
 vote at $174. Only one of those studies was on abortion, and hot issues may be
 harder to move. No price here has been tested on a campaign of ours. The effects
