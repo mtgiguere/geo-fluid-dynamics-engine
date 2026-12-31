@@ -104,10 +104,15 @@ test("money: opens from the live map and the budget box moves the dollars", asyn
   await page.locator("#money-link").click();
   await expect(page).toHaveURL(/\/geo-fluid-dynamics-engine\/money\.html$/);
 
-  await expect(page.locator("#doors-list li").first()).toContainText("St. Louis County");
-  const before = await page.locator("#ads-total").textContent();
+  // At the starting prices $250,000 is all mail; doors join once every county
+  // in play has been mailed.
+  await expect(page.locator("#mail-list li").first()).toContainText("St. Charles");
+  await expect(page.locator("#doors-total")).toHaveText("$0");
   await page.locator("#budget").fill("1000000");
-  await expect(page.locator("#ads-total")).not.toHaveText(before ?? "");
+  await expect(page.locator("#doors-list li").first()).toContainText("St. Charles");
+  const before = await page.locator("#price-persuade").textContent();
+  await page.locator("#talk").fill("8");
+  await expect(page.locator("#price-persuade")).not.toHaveText(before ?? "");
   expect(errors).toEqual([]);
 });
 
