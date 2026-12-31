@@ -26,6 +26,10 @@ _BLOC_COLUMNS = ["dem_votes", "rep_votes", "other_votes"]
 # appear in the raw data: "TOTAL" through 2020, "TOTAL VOTES" in 2024.
 _TOTAL_MODES = ["TOTAL", "TOTAL VOTES"]
 
+# Ballots that chose nobody, or too many. The 2024 file lists them as if they
+# were candidates (party OTHER in Arizona, Iowa and D.C.); no one received them.
+_NOT_CANDIDATES = ["UNDERVOTES", "OVERVOTES"]
+
 # The canonical panel schema, in order. dem_share_2p is the TWO-PARTY share —
 # Democratic votes over (Democratic + Republican) — the standard quantity for
 # tracking partisan movement over time, because it is not distorted by
@@ -35,7 +39,10 @@ PANEL_COLUMNS = ["fips", "year", *_BLOC_COLUMNS, "total_votes", "dem_share_2p"]
 
 def load_county_returns(raw: pd.DataFrame) -> pd.DataFrame:
     """Transform raw MIT-format county returns into the canonical county-year panel."""
-    df = raw.loc[:, ["county_fips", "year", "party", "candidatevotes", "mode"]].copy()
+    df = raw.loc[
+        ~raw["candidate"].isin(_NOT_CANDIDATES),
+        ["county_fips", "year", "party", "candidatevotes", "mode"],
+    ].copy()
 
     # Rows without a county FIPS are not counties — the raw file uses them for
     # statewide records such as "FEDERAL PRECINCT" overseas-absentee ballots.

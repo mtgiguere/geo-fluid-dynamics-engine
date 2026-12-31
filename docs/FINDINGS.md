@@ -389,12 +389,15 @@ more than the ones who go *after*) or just **look-alike neighbours**?
 - **Each idea has its own roads.** Which state goes first barely carries from
   one kind of idea to another (laws vs names ~0.3, against ~0.8-1.0 within a
   kind). Setting it up for a given idea is specialist work.
-- **The wave predicts where an idea goes next.** It does so out of sample:
-  names, 57% of picks correct against 36% at random; laws, 27% against 20%.
+- **Knowing the usual leaders and where the wave is now predicts where an idea
+  goes next.** Out of sample: names, 57% of picks correct with both, 54% with
+  the usual leaders alone, 36% at random. For laws the wave alone does best, 27%
+  against 20%.
 - **It survives the obvious other explanations.** It is not luck (more
   hand-offs than chance), not a common shock (the state clock), not just
-  look-alikes (before beats after), and not only local TV (it crosses metro
-  lines, 1.3x). The one thing it cannot separate is a cause that travels county
+  look-alikes (before beats after), and, for candidate donors, not only local TV
+  (it shows between different metros, 1.3x; pairs with a county outside any
+  metro show none, and solar is not tested yet). The one thing it cannot separate is a cause that travels county
   by county in order, such as a salesman or a field office. Only an experiment
   can. See `docs/FAQ.md`.
 - **Seen vs measured.** On a map, solar is a wave you can see (New York: 80

@@ -486,8 +486,9 @@ _TEMPLATE = r"""<!doctype html>
         wave hadn't been missing. The camera was too slow.</p>
         <p>State laws and baby names move the same way. So does politics, when you look closely
         enough: in the 2019 primary, a new candidate's donors spread county to county over
-        months. And it's useful: pick the next five states for a baby name and 57% adopt within
-        three years, against 36% picking at random.</p>
+        months. And it's useful: know which states usually go first and where a baby name
+        has already landed, and 57% of your next five picks adopt it within three years, against 36%
+        picking at random.</p>
         <p>The data told us no twice. We didn't quit. We built a better camera, and there was the
         wave. <a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/ENGINEERING_JOURNAL.md">Read
         the engineering journal</a>, wrong turns included.</p>
@@ -584,7 +585,7 @@ _TEMPLATE = r"""<!doctype html>
       <p><b>A county receipt</b> for every jurisdiction: its full record on every certified
       measure, next to the state's, checkable line by line. <b>A plan priced in votes</b>:
       where a point of persuasion buys the most, where showing up is the whole job, where to
-      spend nothing, and how the money divides, with your own cost per vote plugged in.
+      spend nothing, and <a href="money.html">where your budget goes first</a>, at your own prices.
       <b>The other side's best plan</b> from the same record, so you know where to expect them.
       <b>A statewide call with a range</b> and a straight answer to whether your money changes
       the odds or only the margin. And <b>a grade</b>: predictions written down before the vote

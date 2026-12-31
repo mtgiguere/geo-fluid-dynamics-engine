@@ -1,24 +1,5 @@
-// The receipt page's budget calculator: pure arithmetic, loaded by the page
-// as a module and unit-tested in src/calc.test.ts. Dollars follow the
-// registered persuasion/turnout split, then within each bucket follow the
-// county weights (votes per point) the page embeds.
-export function allocate(budget, costPerVote, plan) {
-  const b = Math.max(0, Number(budget) || 0);
-  const cpv = Math.max(1, Number(costPerVote) || 1);
-  const bucket = (share, rows) => {
-    const total = b * share;
-    const weight = rows.reduce((a, r) => a + r[1], 0);
-    return {
-      total,
-      rows: rows.map((r) => ({ name: r[0], dollars: weight ? (total * r[1]) / weight : 0 })),
-    };
-  };
-  return {
-    votes: b / cpv,
-    persuasion: bucket(plan.persuasion_share, plan.persuade),
-    turnout: bucket(plan.turnout_share, plan.turnout),
-  };
-}
+// The money page's calculator: pure arithmetic, loaded by the page as a module
+// and unit-tested in src/calc.test.ts. It is the site's only spending rule.
 
 // Votes of margin gained per person reached, from published field experiments
 // on real campaigns (sources in docs/RELATED_WORK.md, Targeting).
@@ -33,6 +14,13 @@ export function votePrices(cost) {
     persuade: cost.talk / PER_DOOR_SWITCH,
     turnout: cost.talk / PER_DOOR_TURNOUT,
   };
+}
+
+// A price box mid-edit reads empty or zero. That is not a price, so the last
+// good one stays in force.
+export function readPrice(text, last) {
+  const price = Number(text);
+  return price > 0 ? price : last;
 }
 
 const ANSWER_RATE = 0.25; // about 1 voter in 4 is reached at the door

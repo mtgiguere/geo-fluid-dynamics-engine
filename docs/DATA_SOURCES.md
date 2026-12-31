@@ -59,9 +59,12 @@ answer is the progressive one is decided downstream by the catalog's
 
 Jurisdiction naming decisions that a new reader needs to know:
 
-- **Kansas City, Missouri** reports as its own jurisdiction spanning four
-  counties. It carries MIT's place-code convention `2938000` so it has a
-  presidential baseline. It has no polygon on the map.
+- **Kansas City, Missouri** reports as its own jurisdiction: the part of the
+  city inside Jackson County, which has its own election board. City voters in
+  Clay, Platte and Cass are counted by those counties. It carries MIT's
+  place-code convention `2938000` (the 2024 file says `36000`) so it has a
+  presidential baseline. It has no polygon on the map; the national panel adds
+  it to Jackson County.
 - **St. Louis City** is `29510`; the canvass's "St. Louis" (county) is
   `29189`; "McDonald" and "De Kalb" need explicit aliases (title-casing
   and the portal's spelling).

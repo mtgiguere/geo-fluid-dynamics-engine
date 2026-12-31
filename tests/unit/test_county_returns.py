@@ -306,3 +306,27 @@ def test_all_zero_placeholder_county_years_are_excluded() -> None:
     panel = load_county_returns(raw)
 
     assert list(panel["fips"]) == ["29189"]
+
+
+def test_blank_and_spoiled_ballots_are_not_votes() -> None:
+    """Arizona, Iowa and D.C. list 2024 ballots that chose nobody (UNDERVOTES)
+    or too many (OVERVOTES) as rows with party OTHER, so they look like
+    third-party votes. Nobody received them.
+
+    Derivation: 300 D + 200 R + 10 Libertarian = 510 votes; the 7 blank and 3
+    spoiled ballots add nothing, so other_votes is 10 and the total 510."""
+    row = {"county_fips": 19001.0, "year": 2024, "mode": "TOTAL VOTES"}
+    raw = pd.DataFrame(
+        [
+            {**row, "candidate": "KAMALA D HARRIS", "party": "DEMOCRAT", "candidatevotes": 300},
+            {**row, "candidate": "DONALD J TRUMP", "party": "REPUBLICAN", "candidatevotes": 200},
+            {**row, "candidate": "CHASE OLIVER", "party": "OTHER", "candidatevotes": 10},
+            {**row, "candidate": "UNDERVOTES", "party": "OTHER", "candidatevotes": 7},
+            {**row, "candidate": "OVERVOTES", "party": "OTHER", "candidatevotes": 3},
+        ]
+    )
+
+    panel = load_county_returns(raw)
+
+    assert list(panel["other_votes"]) == [10]
+    assert list(panel["total_votes"]) == [510]
