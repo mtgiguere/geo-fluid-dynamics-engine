@@ -12,6 +12,34 @@ says so.
 
 ---
 
+## 2026-12-31: Doors or ads, once each vote has a price
+
+The October plans split a budget by where the votes were: 78% persuasion, 22%
+turnout. That treats every vote as costing the same. Published field experiments
+say it doesn't. Cost of gaining one vote on the other side, at our starting prices
+($1 per voter mailed, $5 per conversation; both are planning guesses the buyer
+replaces):
+
+| Way | Votes of margin per 100 reached | Price of one |
+|---|---|---|
+| Mail in a close county (Rogers & Middleton, 12 measures) | 3.5 | $29 |
+| A talk at that voter's door (Kalla & Broockman, Figure 3b, 3.2 switch, each counts twice) | 6.4 | $78 |
+| TV, presidential (Spenkuch & Toniatti, 2008) | | $170 |
+| A talk that gets a supporter out (Green, McGrath & Aronow, 71 experiments) | 2.5 | $200 |
+
+**So:** money goes to mail in the close counties first, then paid door crews there
+(`spendCheapestFirst` in `web/public/calc.js`). Volunteers take doors from the start.
+
+*How firm.* Mail stays ahead of paid doors until mail costs $2.73 a voter or a
+conversation costs $1.83. The mail figure is one program in one all-mail state.
+The switching figure pools mail and doors, and its low end (1.4) would put a door
+vote at $174. Only one of those studies was on abortion, and hot issues may be
+harder to move. No price here has been tested on a campaign of ours. The effects
+are taken as the same in every county, so the prices rank the ways to reach
+people, not the counties. One voter in 4 reached at the door is a vendor's figure.
+
+---
+
 ## 2026-12-29: The pendulum again, with the same question asked twice
 
 The first pendulum test compared very different measures. Here each question is
