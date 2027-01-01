@@ -12,6 +12,39 @@ says so.
 
 ---
 
+## 2026-12-31: Names, laws and donors, rebuilt from the raw data
+
+The fourth to ninth looks were scratch runs that were never saved. Rebuilt as
+`notebooks/names_and_laws_waves.py` and `notebooks/candidate_donors_wave.py`, with the
+settings written below on 2026-11-11.
+
+| Result | November | Rebuilt |
+|---|---|---|
+| Laws, past ÷ next (5 years) | 1.56 [1.42, 1.72] | 1.56 [1.42, 1.73] |
+| Laws, began before 1960 / since | 2.03 / 1.38 | 2.03 / 1.38 |
+| Names, past ÷ next (5 years) | 10.3 [9.4, 11.2] | 10.2 [9.4, 11.2] |
+| Roads: names with names, laws with laws, laws with names | 0.98, 0.81, 0.33 | 0.97, 0.80, 0.33 |
+| Pairs called right, wave + usual leaders: names, laws | 66.8%, 56.3% | 66.8%, 56.3% |
+| Five picks, names: both / at random | 56.9% / 35.8% | 55.8% / **41.5%** |
+| Five picks, laws: the wave / at random | 27.3% / 20.1% | 27.0% / **22.0%** |
+| Donors, all 15: past ÷ next (4 weeks) | 1.27 [1.06, 1.52] | 1.27 [1.04, 1.51] |
+| Buttigieg / Sanders / Warren | 1.64 / 1.42 / 1.45 | 1.67 / 1.42 / 1.41 |
+| Biden / Yang / Harris | 1.09 / 1.06 / 0.90 | 1.07 / 1.08 / 1.12 |
+| Same metro / different metros / no metro | 2.13 / 1.30 / 0.44 | 2.13 / 1.30 / 0.45 |
+| Surged the same day: Dobbs, leak | 735 of 797, 556 of 752 | 735 of 797, 556 of 752 |
+
+**One correction.** "At random" in the sixth look pooled every waiting state over all
+years. The picks were averaged year by year. Those are different decisions: the pool
+is mostly early years, when many states wait and few are about to move. Graded on the
+same decisions, the edge is 14 points for names (not 21) and 5 for laws (not 7). Years with
+five or fewer states waiting are now left out, since there is nothing to choose.
+
+**Two settings the November entry left unsaid.** A name's share is out of babies of its
+own sex, not all babies. "Rare in 1910-14" means its share over those five years together.
+With both, 837 names qualify (838 in November).
+
+---
+
 ## 2026-12-31: Doors or ads, once each vote has a price
 
 The October plans split a budget by where the votes were: 78% persuasion, 22%

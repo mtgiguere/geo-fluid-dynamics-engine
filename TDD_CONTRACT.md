@@ -133,6 +133,11 @@ code path instead of a new config value.
   laugh? Fix a weak claim by replacing it with a stronger true one. Say only
   what was measured: "voted ahead of its peers" is measured, "persuadable" is
   not.
+- **Published means reproducible.** A number in FINDINGS or on a page comes from a
+  saved notebook or a tested function, never from a scratch run. Notebooks are saved
+  exactly as they ran (`test_notebooks.py`).
+- **Grade the benchmark like the model.** "At random" and "party alone" are scored on
+  the same decisions, by the same function, as the method they are set against.
 - **Say what a share is out of.** Every public percentage names its whole
   group in the sentence, and the test's docstring names it too. A test that
   recomputes a number proves the number, not the sentence around it: someone

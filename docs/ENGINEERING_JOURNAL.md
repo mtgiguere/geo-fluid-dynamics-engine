@@ -168,7 +168,8 @@ in June could not have found a wave like this one even if it was there.
   Both travel.
 - *Can it forecast?* Trained on older waves and tested on newer ones: for baby
   names, 57% of its five-state picks adopted within three years, against 36%
-  at random. For laws, 27% against 20%.
+  at random. For laws, 27% against 20%. (Both "at random" figures were too
+  low; see entry 15.)
 
 **Then politics, where we got two more noes first.** Committed donors after
 the leaked Dobbs draft: no wave. Donors new that year, after the ruling: no
@@ -291,6 +292,22 @@ checked against that count. One page does the budget.
 
 **Evidence:** `tests/unit/test_map_data.py`, `tests/unit/test_master_panel.py`,
 `tests/unit/test_money_page.py`.
+
+### 15. Our win was real, and smaller than we said (December 31)
+
+**We believed:** for baby names, 57% of our five-state picks came true against 36%
+at random. The runs behind names, laws and donors had never been saved.
+**What happened:** rebuilt from the raw data, the wave results came back almost to the
+decimal. The random benchmark did not.
+**What broke or surprised us:** "at random" had pooled every waiting state in every
+year, so early years, when many states wait and few move, counted most. Our picks
+were graded year by year. On the same decisions random gets 41%, and we get 56%.
+Laws: 27% against 22%, not 20%.
+**What we changed because of it:** one tested function grades every ranking, random
+included, on the same decisions (`spatial/nextplace`). A test now fails if a
+notebook is not saved exactly as it ran. The blueprint reads the two numbers from the data.
+**Evidence:** `notebooks/names_and_laws_waves.py`, `tests/unit/test_nextplace.py`,
+`tests/unit/test_notebooks.py`.
 
 ---
 

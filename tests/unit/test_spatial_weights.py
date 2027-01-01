@@ -20,6 +20,7 @@ from geofluid.spatial.weights import (
     county_adjacency,
     flow_adjacency,
     spatial_weights,
+    state_adjacency,
 )
 
 
@@ -268,3 +269,18 @@ def test_flow_adjacency_links_each_county_to_its_strongest_ties_counted_both_way
         "C": frozenset({"A"}),
         "D": frozenset({"C"}),
     }
+
+
+def test_states_touch_when_any_of_their_counties_do() -> None:
+    """State 01 holds two counties. Only 01003 touches the other state, and
+    that is enough: 01 borders 02 and 02 borders 01. County 15001 is an island
+    with no neighbour, so state 15 borders nobody and is left out, and a border
+    between two counties of one state is not a border between states.
+    """
+    counties = {
+        "01001": frozenset({"01003"}),
+        "01003": frozenset({"01001", "02001"}),
+        "02001": frozenset({"01003"}),
+        "15001": frozenset(),
+    }
+    assert state_adjacency(counties) == {"01": frozenset({"02"}), "02": frozenset({"01"})}

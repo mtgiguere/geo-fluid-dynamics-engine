@@ -14,13 +14,6 @@ build narratives). Dated items are in `docs/TODO_2027.md`. MPSA was dropped on
 
 ## Science
 
-- **Save the analysis behind three published results.** Finding 9's numbers for
-  state laws, baby names and candidate donors came from scratch runs that were
-  never saved as notebooks (solar's was). Write one notebook for each on
-  `geofluid.spatial.timing`, and correct FINDINGS, the FAQ and the pages if a
-  number moves. With them, a contract rule: published means reproducible.
-  Trigger: now, the next branch.
-
 - **Neighbours in the forecast (the spatial-lag model).** The 2026 Amendment 3
   misses cluster on the map (Moran's I 0.33): neighbouring counties carry
   information the registered model left out. `spatial/lag` already fits SAR.

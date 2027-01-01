@@ -129,3 +129,18 @@ def spatial_weights(
             for neighbor in neighbors:
                 matrix[index[fips], index[neighbor]] = weight
     return matrix, order
+
+
+def state_adjacency(counties: dict[str, frozenset[str]]) -> dict[str, frozenset[str]]:
+    """Which states border which, read off `county_adjacency`.
+
+    Two states touch when any of their counties do, so Arizona and Colorado,
+    which meet only at the Four Corners point, count as neighbours. States are
+    two-digit FIPS codes; one with no bordering state (Alaska, Hawaii) is left
+    out, because it has no neighbours to learn from.
+    """
+    states: dict[str, set[str]] = {}
+    for fips, neighbours in counties.items():
+        for other in {n[:2] for n in neighbours} - {fips[:2]}:
+            states.setdefault(fips[:2], set()).add(other)
+    return {state: frozenset(others) for state, others in states.items()}

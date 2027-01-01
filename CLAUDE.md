@@ -97,7 +97,8 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/spatial/`: `weights` (queen adjacency, W, `attribute_knn_adjacency`,
   `flow_adjacency`),
   `moran` (global I, LISA), `lag` (SAR, `durbin=True`), `timing` (take-off, at-risk table,
-  neighbour hazard, `photograph_takeoffs`), `distance`, `influence` + `leadlag` (tested, falsified on real data)
+  neighbour hazard, `photograph_takeoffs`, `at_risk_waves`, `resample_hazard`),
+  `nextplace` (grading "where next?": `picks_hit`, `pairs_won`), `distance`, `influence` + `leadlag` (tested, falsified on real data)
 - `src/geofluid/catalog`: the 271-measure ballot catalog (`data/catalog/`)
 - `src/geofluid/dissonance`: issue-vs-party gap, `issue_resistance`
 - `src/geofluid/targeting`: `build_itinerary`, `history_buckets`, `state_likeness`, `build_playbook`,
@@ -123,7 +124,8 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
   the freeze-guard test enforces it. Tags: `registration-2026-11-03`,
   `registration-supplement-2026-11-02`
 - `data/results/`: the certified November 2026 votes behind the published grades
-  (written by `scripts/export_results_2026.py`)
+  (written by `scripts/export_results_2026.py`), `where_next.csv` and `donor_waves.csv`
+  (numbers the pages quote, written by `names_and_laws_waves` and `candidate_donors_wave`)
 - `notebooks/`: jupytext py:percent + executed `.ipynb`; each finding is summarized in
   `docs/FINDINGS.md`; `mo_2026_scorecard` grades the registration
 - `web/`: Vite + TS + Mapbox app (`src/`), E2E in `e2e/`; `public/` holds the static

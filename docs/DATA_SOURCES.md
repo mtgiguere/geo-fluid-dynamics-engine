@@ -111,7 +111,7 @@ person, recorded install by install with a date and a ZIP code.
 | File | `data/raw/us_spid_v12_20261111/SPID_v1.2.dta`, `SPID_v1.2_policies.dta` (in `dataverse_files.zip`, with the codebook and the v1.2 changes list) |
 |---|---|
 | Source | State Policy Innovation and Diffusion database v1.2 (Boehmke, LaCombe, Brockway; Harvard Dataverse doi:10.7910/DVN/CVYSR7). CC0. The year each state first adopted each of 724 policies, 1691–2017. |
-| Consumed by | `geofluid.ingest.spid.load_spid_adoptions`. The "do the roads a wave travels change over time?" question. |
+| Consumed by | `geofluid.ingest.spid.load_spid_adoptions`, `notebooks/names_and_laws_waves.py`. The "do the roads a wave travels change over time?" question. |
 | Acceptance | 17,823 adoptions, 724 policies, 50 states, mean 24.6 states per policy, 1691–2017, no blanks: equal to the codebook. |
 | Quirks | Dataverse's "Download ZIP" serves its re-exported `.dta`, not the original upload. The files are about 3x the listed size, and the adoptions file has only `policy`, `statenam`, `adopt_year`; the codebook's other state identifiers are absent. The state name is enough: the loader maps it to FIPS and stops on any name it cannot map. A state that never adopted a policy has no row; it is "not yet" through 2017, not missing. 194 policies come from the Uniform Law Commission, a model-law shop: a natural "pushed" group to set against the rest. |
 
@@ -122,7 +122,7 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 | File | `data/raw/us_ssa_namesbystate_20261111/namesbystate.zip` (51 `XX.TXT` files + `StateReadMe.pdf`; extracted alongside, `SHA256SUMS` covers all) |
 |---|---|
 | Source | Social Security Administration, "Popular baby names by state" (ssa.gov/oact/babynames/limits.html), tabulated from SSN records as of 2026-03-01. Public domain. |
-| Consumed by | `geofluid.ingest.names.load_state_names`. Each new name is a wave across 50 states + DC, 1910-2025. |
+| Consumed by | `geofluid.ingest.names.load_state_names` and `name_takeoffs`, `notebooks/names_and_laws_waves.py`. Each new name is a wave across 50 states + DC, 1910-2025. |
 | Acceptance | 6,696,687 rows, 51 states, 1910-2025, no duplicates, minimum count 5, names 2-15 characters. Summed state counts give SSA's published national #1s: Mary/John 1910, Linda/James 1950, Emily/Jacob 2000, Olivia/Liam 2024. |
 | Quirks | Headerless lines `state,sex,year,name,count`. Names under 5 in a state-year are suppressed, so state sums fall short of the national file, most in small states. **Read with `keep_default_na=False`:** pandas would otherwise turn the names "Nan" and "Na" into missing values. |
 
@@ -149,7 +149,7 @@ Related, not yet downloaded: the researchers' own estimated state-to-state diffu
 |---|---|
 | Source | `https://docquery.fec.gov/dcdev/posted/{file_number}.fec`. In 2019 ActBlue filed semiannually (MY, YE), then monthly from 2020. Use the amended MY (1780795), not the original (1344765). |
 | Acceptance | 18,133,520 earmarked individual gifts to 15 Democratic presidential committees (Jan 2019 to Jan 2020). A dollar check against each committee's published totals is still to do. |
-| Quirks | Same v8.3/8.4 layout as the 2022 files. The recipient is in the memo text, field 43: `Earmarked for <NAME> (<committee id>)`; field 22 says `Earmark` or `Contribution to Act Blue`. The extracts hold counts per candidate, ZIP and day plus each donor's first-gift date keyed by a hash of name + ZIP + candidate (`PYTHONHASHSEED=0`, so hashes match across filings). That hash is a pseudonymous key: keep these files out of git like the raw filings. `actblue_2019_new_donors_by_zip_day.csv.gz` (5.3M rows, 8.26M donors) is the keyless summary built from them: new donors per candidate, ZIP and first-gift day. The wave player reads it; it holds counts only. |
+| Quirks | Same v8.3/8.4 layout as the 2022 files. The recipient is in the memo text, field 43: `Earmarked for <NAME> (<committee id>)`; field 22 says `Earmark` or `Contribution to Act Blue`. The extracts hold counts per candidate, ZIP and day plus each donor's first-gift date keyed by a hash of name + ZIP + candidate (`PYTHONHASHSEED=0`, so hashes match across filings). That hash is a pseudonymous key: keep these files out of git like the raw filings. `actblue_2019_new_donors_by_zip_day.csv.gz` (5.3M rows, 8.26M donors) is the keyless summary built from them: new donors per candidate, ZIP and first-gift day. The wave player and `notebooks/candidate_donors_wave.py` read it; it holds counts only. |
 
 ### Metro areas (a free stand-in for TV markets)
 

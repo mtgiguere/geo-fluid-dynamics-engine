@@ -217,3 +217,59 @@ def fit_hazard(
         ):
             break
     return {name: float(np.exp(b)) for name, b in zip(covariates, beta, strict=True)}
+
+
+def at_risk_waves(
+    takeoffs: pd.DataFrame,
+    adjacency: Mapping[str, frozenset[str]],
+    freq: str,
+    units: Iterable[str] = (),
+    end: pd.Timestamp | None = None,
+    window: int = 0,
+) -> pd.DataFrame:
+    """`at_risk_table` for many waves at once (563 laws, 800 names, 15
+    candidates), stacked with the `wave` column `fit_hazard` reads.
+
+    `takeoffs` has a `wave` column beside fips and takeoff. `units` lists
+    everyone who was watched: whoever has no take-off in a wave was still waiting
+    when the record ended. Leave it empty when a missing take-off means unknown.
+    """
+    watched = set(units)
+    tables = [
+        at_risk_table(
+            one, adjacency, freq, never=watched - set(one["fips"]), end=end, window=window
+        ).assign(wave=wave)
+        for wave, one in takeoffs.groupby("wave")
+    ]
+    # A wave that began too close to the end to be graded has no rows; stacking
+    # its empty table would turn everyone's dates into plain objects.
+    return pd.concat([t for t in tables if len(t)], ignore_index=True)
+
+
+def resample_hazard(
+    table: pd.DataFrame,
+    covariates: list[str],
+    clock: Literal["national", "state"],
+    by: pd.Series,
+    draws: int,
+    rng: np.random.Generator,
+) -> pd.DataFrame:
+    """How far `fit_hazard` would move on other evidence of the same kind: one
+    row of odds ratios per draw. The middle 95% of a column is its interval.
+
+    `by` names the block each row belongs to (its law, its name, its state), and
+    whole blocks are drawn with replacement. Rows inside a block lean on each
+    other (one state's counties share programmes, one law's years share a fight),
+    so drawing single rows would pretend to far more evidence than there is. A
+    block drawn twice counts twice.
+    """
+    blocks = [rows for _, rows in table.groupby(by.to_numpy())]
+    fits = [
+        fit_hazard(
+            pd.concat([blocks[i] for i in rng.integers(0, len(blocks), len(blocks))]),
+            covariates,
+            clock,
+        )
+        for _ in range(draws)
+    ]
+    return pd.DataFrame(fits)

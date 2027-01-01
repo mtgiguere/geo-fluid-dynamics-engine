@@ -365,8 +365,8 @@ more than the ones who go *after*) or just **look-alike neighbours**?
 |---|---|---|
 | Rooftop solar | 3.6M installs, county by quarter, 2000-2025 | 2.6-3.1x |
 | State laws | 563 laws x 50 states, 1691-2017 | ~1.6x (2.0 before 1960, 1.4 since) |
-| Baby names | ~1,000 names x 51 states, 1910-2025 | ~10x |
-| A new candidate's donors (2019 primary) | 18.1M ActBlue gifts by ZIP and day | ~1.3x [1.06, 1.52]; Buttigieg 1.6x, Biden and Yang ~1 |
+| Baby names | 837 names x 51 places (states and DC), 1910-2025 | ~10x |
+| A new candidate's donors (2019 primary) | 18.1M ActBlue gifts by ZIP and day | ~1.3x [1.04, 1.51]; Buttigieg 1.7x, Biden and Yang ~1 |
 | Giving after a news shock (Dobbs, 2022) | 28.8M ActBlue gifts by ZIP and day | none: 735 of 797 counties surged the same day |
 
 - **Waves are real, and mostly learning.** In all four slow ideas, neighbours
@@ -391,9 +391,11 @@ more than the ones who go *after*) or just **look-alike neighbours**?
   one kind of idea to another (laws vs names ~0.3, against ~0.8-1.0 within a
   kind). Setting it up for a given idea is specialist work.
 - **Knowing the usual leaders and where the wave is now predicts where an idea
-  goes next.** Out of sample: names, 57% of picks correct with both, 54% with
-  the usual leaders alone, 36% at random. For laws the wave alone does best, 27%
-  against 20%.
+  goes next.** Out of sample, five states picked each year: names, 56% of picks
+  correct with both, 52% with the usual leaders alone, 41% at random. For laws
+  the wave alone does best, 27% against 22%. (Corrected 2026-12-31: "at
+  random" was first given as 36% and 20%, pooled over different decisions than the
+  picks were graded on.)
 - **It survives the obvious other explanations.** It is not luck (more
   hand-offs than chance), not a common shock (the state clock), not just
   look-alikes (before beats after), and, for candidate donors, not only local TV
@@ -405,9 +407,9 @@ more than the ones who go *after*) or just **look-alike neighbours**?
   hand-offs against 49 by chance). The political wave is real but too faint to
   see by eye; it has to be measured.
 
-*Caveats:* solar is in a notebook (`solar_wave`). Laws, names and donors are still
-scratch analyses on the tested `geofluid.spatial.timing` model, with error bars
-from resampling states or waves. Solar's intervals are wide (2.6x is [1.1, 5.9]):
+*Notebooks:* `solar_wave`, `names_and_laws_waves`, `candidate_donors_wave`.
+
+*Caveats:* error bars come from resampling states or waves. Solar's intervals are wide (2.6x is [1.1, 5.9]):
 there are only 24 states and DC to resample. The FEC bulk file omits donors
 under $200, so the political runs use ActBlue's raw filings, which are
 Democratic-side only. A metro area is a stand-in for a TV market. *(Research
