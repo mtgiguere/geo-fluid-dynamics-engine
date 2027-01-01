@@ -45,3 +45,32 @@ describe("boundsForScope", () => {
     expect(() => boundsForScope(FEATURES, new Set(["99999"]))).toThrow(/no counties/i);
   });
 });
+
+describe("boundsForScope across the date line", () => {
+  it("frames Alaska, whose western islands sit at positive longitudes", () => {
+    // Derivation: one part at -150 to -130, one island at 179 to 179.5. Read
+    // plainly the box is 329.5 degrees wide, nearly the whole world. The island
+    // is really at 179 - 360 = -181, so the box runs from -181 to -130.
+    const square = (w: number, e: number) => [
+      [
+        [w, 55],
+        [e, 55],
+        [e, 70],
+        [w, 55],
+      ],
+    ];
+    const alaska = [
+      {
+        properties: { fips: "02016" },
+        geometry: {
+          type: "MultiPolygon" as const,
+          coordinates: [square(-150, -130), square(179, 179.5)],
+        },
+      },
+    ];
+    expect(boundsForScope(alaska, new Set(["02016"]))).toEqual([
+      [-181, 55],
+      [-130, 70],
+    ]);
+  });
+});

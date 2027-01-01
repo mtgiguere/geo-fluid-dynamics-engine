@@ -19,6 +19,7 @@ import {
   levelColor,
   markCurve,
   openingFrame,
+  statesWithData,
   tally,
   zoomBox,
 } from "../public/waves.js";
@@ -156,5 +157,15 @@ describe("openingFrame: where the page starts playing", () => {
     expect(openingFrame([0, 0, 0, 0, 0, 0.1, 0.4], 2)).toBe(3);
     expect(openingFrame([0, 0.2, 0.5], 2)).toBe(0);
     expect(openingFrame([0, 0, 0], 2)).toBe(0);
+  });
+});
+
+describe("statesWithData", () => {
+  it("offers only the states the topic has counties for, by name", () => {
+    const states = { "29": "Missouri", "06": "California", "04": "Arizona" };
+    expect(statesWithData(states, { "06001": "0A", "04013": "0A", "04019": "00" })).toEqual([
+      ["04", "Arizona"],
+      ["06", "California"],
+    ]);
   });
 });

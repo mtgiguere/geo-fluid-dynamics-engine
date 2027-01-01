@@ -135,3 +135,56 @@ test("money: nothing runs off the side of a phone", async ({ page }) => {
   );
   expect(extra).toBeLessThanOrEqual(0);
 });
+
+test("waves: only states with data for the topic are offered", async ({ page }) => {
+  await page.goto("./waves.html");
+  const states = page.locator("#state option");
+  await expect(states.filter({ hasText: "California" }).first()).toBeAttached({ timeout: 30_000 });
+  // The solar file has no Missouri installs; Missouri has donors on other topics.
+  await expect(states.filter({ hasText: "Missouri" })).toHaveCount(0);
+  await page.locator("#topic").selectOption("1");
+  await expect(states.filter({ hasText: "Missouri" })).toHaveCount(1);
+});
+
+// WCAG AA: text needs 4.5:1 against its background, 3:1 when it is large
+// (24px, or 18.66px bold). Only a browser knows which background text lands on.
+for (const name of ["money", "demo", "forecast", "blueprint", "waves", "mexico"]) {
+  test(`${name}: every line of text is readable against its background`, async ({ page }) => {
+    await page.goto(`./${name}.html`);
+    await page.waitForLoadState("networkidle");
+    const faint = await page.evaluate(() => {
+      const parse = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number);
+      const light = (rgb: number[]) => {
+        const [r, g, b] = rgb.slice(0, 3).map((v) => {
+          const c = v / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const over = (top: number[], under: number[]) =>
+        [0, 1, 2].map((i) => top[i]! * (top[3] ?? 1) + under[i]! * (1 - (top[3] ?? 1)));
+      const backdrop = (el: Element | null): number[] => {
+        if (!el) return [255, 255, 255];
+        const own = parse(getComputedStyle(el).backgroundColor);
+        return (own[3] ?? 1) === 1 ? own : over(own, backdrop(el.parentElement));
+      };
+      const found = new Set<string>();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const text = walker.currentNode.textContent!.trim();
+        const el = walker.currentNode.parentElement!;
+        if (!text || el.closest("svg, script, style") || !el.checkVisibility()) continue;
+        const style = getComputedStyle(el);
+        const size = parseFloat(style.fontSize);
+        const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+        const back = backdrop(el);
+        const [hi, lo] = [light(over(parse(style.color), back)), light(back)].sort((a, b) => b - a);
+        const ratio = (hi! + 0.05) / (lo! + 0.05);
+        if (ratio < (large ? 3 : 4.5))
+          found.add(`${ratio.toFixed(2)} ${style.color} on ${back.join(",")}: ${text.slice(0, 40)}`);
+      }
+      return [...found];
+    });
+    expect(faint).toEqual([]);
+  });
+}

@@ -20,3 +20,7 @@ export const MID: string;
 export const LATE: string;
 export function arrivalColor(frame: number, lo: number, hi: number): string;
 export function openingFrame(curve: number[], lead: number): number;
+export function statesWithData(
+  states: Record<string, string>,
+  series: Record<string, string>,
+): [string, string][];

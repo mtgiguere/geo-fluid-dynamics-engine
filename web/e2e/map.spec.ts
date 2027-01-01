@@ -51,6 +51,12 @@ test("clicking a county opens its data popup", async ({ page }) => {
   await expect(popup).toBeVisible({ timeout: 15_000 });
   await expect(popup).toContainText("Two-party result");
   await expect(popup).toContainText("Bachelor's or higher");
+
+  // The card opens in full view, not half hidden under the control panel.
+  const panelBottom = await page
+    .locator("#bar")
+    .evaluate((bar) => bar.getBoundingClientRect().bottom);
+  await expect.poll(async () => (await popup.boundingBox())!.y).toBeGreaterThanOrEqual(panelBottom);
 });
 
 test("metric switcher recolors the map and relabels the legend", async ({ page }) => {
@@ -305,4 +311,47 @@ test("every way in fits on a laptop screen", async ({ page }) => {
   await expect(links).toHaveCount(6);
   const edges = await links.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().right));
   expect(Math.max(...edges)).toBeLessThanOrEqual(1280);
+});
+
+test("on a ballot measure, a county answers with its vote on that measure", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("#status")).toContainText("counties", { timeout: 30_000 });
+  await page.locator("#metric").selectOption("measure:ks_abortion_2022");
+  await expect(page.locator("#storyline")).toContainText("leaned more pro-choice");
+  // The vote was in 2022: the slider's year has nothing to do with it.
+  await expect(page.locator("#status")).toHaveText("105 counties");
+  await page.waitForTimeout(3_000); // the camera flies to Kansas, then tiles paint
+
+  await page.mouse.click(640, 480);
+
+  const popup = page.locator(".mapboxgl-popup");
+  await expect(popup).toContainText("Voted pro-choice");
+  await expect(popup).not.toContainText("Two-party result");
+
+  // Back on a yearly view, the card from the measure is brought up to date.
+  await page.locator("#metric").selectOption("dem_share_2p");
+  await expect(popup).toContainText("Two-party result");
+});
+
+test("a slow answer for an old choice never overwrites the newer one", async ({ page }) => {
+  // 2000 is held back until after the reader has returned to 2024.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/metrics_2000\.json/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("./");
+  await expect(page.locator("#status")).toContainText("2024", { timeout: 30_000 });
+
+  const asked = page.waitForRequest(/metrics_2000\.json/);
+  await page.locator("#year").fill("0");
+  await asked;
+  await page.locator("#year").fill("6");
+  const arrived = page.waitForResponse(/metrics_2000\.json/);
+  release();
+  await (await arrived).finished();
+  await page.waitForTimeout(1_000); // time for a late answer to do its damage
+
+  await expect(page.locator("#year-label")).toHaveText("2024");
 });
