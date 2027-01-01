@@ -26,15 +26,15 @@ project. The short version:
 
 ```
 uv sync
-git config core.hooksPath .githooks     # the pre-commit gate: ruff check, ruff format --check, pytest
+git config core.hooksPath .githooks     # the pre-commit gate: ruff check, ruff format --check, pytest, mypy
 uv run pytest
 cd web && npm install && npm test       # Vitest for frontend logic
 ```
 
-The pre-commit hook refuses a commit that fails lint, format, or tests.
+The pre-commit hook refuses a commit that fails lint, format, tests or types.
 CI (`qa.yml`) repeats those gates on Linux with branch coverage ≥ 90%,
-`pip-audit`, CodeQL, and the Playwright E2E gate against the production
-build before any deploy. Mutation testing runs on main as a watchdog for
+`pip-audit`, CodeQL, and the Playwright E2E tests against the production
+build, on every pull request and before any deploy. Mutation testing runs on main as a watchdog for
 hollow tests.
 
 ## What a good pull request looks like

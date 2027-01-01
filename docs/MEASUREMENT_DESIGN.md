@@ -15,6 +15,10 @@ exist, and how many ideological dimensions the topic space actually has.
 > *selectively* by identification value, and grade every prediction after the
 > fact.
 
+> **Since then:** the 2026 experiment (section 7) ran and was graded on
+> 2026-12-07 (`FINDINGS.md` section 7), and the MPSA talk was dropped on
+> 2026-12-29. The design below stands as written.
+
 ---
 
 ## 1. The measurement model: county positions × measure cutpoints

@@ -3,8 +3,8 @@
 Referendums are the engine's purest fuel: actual county-level votes on
 TOPICS (abortion, marijuana, wages) rather than parties — the data Module 3
 needs to measure the gap between a county's partisan identity and its issue
-behavior. First source: the Kansas SoS precinct file for the August 2022
-constitutional amendment.
+behavior. One loader per state format (Kansas, Kentucky, Ohio, Missouri), all
+returning the same panel.
 
 Semantics: the panel carries raw yes/no plus no_share and stays agnostic
 about politics. For Kansas 2022 specifically, "NO" preserved abortion

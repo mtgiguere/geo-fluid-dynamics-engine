@@ -1,6 +1,7 @@
 # Geo-Fluid Dynamics Engine
 
 **Live map: https://mtgiguere.github.io/geo-fluid-dynamics-engine/**
+· [Doors or ads?](https://mtgiguere.github.io/geo-fluid-dynamics-engine/money.html)
 · [The blueprint](https://mtgiguere.github.io/geo-fluid-dynamics-engine/blueprint.html)
 · [The November receipt](https://mtgiguere.github.io/geo-fluid-dynamics-engine/forecast.html)
 · [The art of the possible](https://mtgiguere.github.io/geo-fluid-dynamics-engine/demo.html)
@@ -72,11 +73,11 @@ in the order the argument built, including the ideas that failed their tests:
 
 **What's live.** The interactive map (results, swing, wave anchors, six
 demographic layers, ballot-measure dissonance for Kansas, Kentucky, Ohio;
-scoped focus; a play-the-decades time-lapse). Public pages built from
+scoped focus; a play-the-decades time-lapse). The money page (what a group
+gets for its budget, doors or ads). Public pages built from
 data by scripts: the blueprint (the whole arc with the notebooks' own
 figures), the November receipt (the registered predictions explained for
-volunteers and decision-makers, with a plan priced in votes and a budget
-calculator), the art of the possible (one volunteer's weekend plan
+volunteers and decision-makers, with a plan priced in votes), the art of the possible (one volunteer's weekend plan
 from real Kansas data), the wave player (press play and watch an idea travel),
 and Mexico (the same gap measure, unchanged, on 2,475
 municipalities).
@@ -112,7 +113,7 @@ gauge registered and graded. The original spec is
 ```
 uv sync                                # Python dependencies (lockfile)
 git config core.hooksPath .githooks   # one-time: the pre-commit gate
-uv run pytest                          # 100+ tests, no raw data needed
+uv run pytest                          # 300+ tests, no raw data needed
 ```
 
 The test suite runs without any raw data. Everything below needs the
@@ -155,9 +156,9 @@ Strict test-driven development under a binding contract
 without a test that demanded it, no random seeds in numerical tests, and
 every loader of real data must reproduce its state's certified totals before
 anything downstream may use it. CI repeats the gates on Linux with branch
-coverage ≥ 90%, dependency audit, CodeQL, mutation testing as a watchdog,
-and a Playwright end-to-end gate against the production build before every
-deploy.
+coverage ≥ 90%, a daily dependency audit, CodeQL, mutation testing as a
+watchdog, and Playwright end-to-end tests against the production build on every
+pull request and before every deploy.
 
 ## What it is not
 

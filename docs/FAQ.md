@@ -1,7 +1,7 @@
 # Questions you will get
 
 Ready answers to the questions people ask when they see the wave player
-(`web/public/waves.html`) or hear the talk. Each answer has a short version
+(`web/public/waves.html`) or hear the pitch. Each answer has a short version
 (one breath) and a longer one. The numbers come from `docs/RESEARCH_LOG.md`
 (fourth to ninth looks).
 

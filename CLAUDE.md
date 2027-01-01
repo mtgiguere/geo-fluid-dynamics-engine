@@ -109,6 +109,8 @@ mutmut on pushes to main (Linux only), report-only survivor diffs.
 - `src/geofluid/turnout`: `turnout_surprise` (turnout above what state and year predict)
 - `src/geofluid/pendulum`: `mood_slope`, `repeat_slope`, `forecast_left_out` (national mood vs measures)
 - `src/geofluid/seal`: seal-then-reveal manifests for the 2026 playbooks
+- `src/geofluid/report`: every number and date the public pages publish (calls, grades,
+  which file is the record, `abortion_repeat`)
 - `src/geofluid/realignment`, `src/geofluid/scope`
 - `src/geofluid/map/`: `layers` (GeoJSON + per-year metrics), `svg` (`project_rings`,
   shared by every page builder), `waves` (wave-player frames, hand-offs, chance hand-offs)

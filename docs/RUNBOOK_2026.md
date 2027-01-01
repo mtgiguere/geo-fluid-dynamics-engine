@@ -1,5 +1,8 @@
 # Runbook — election night and the December scorecard (2026)
 
+> **Done.** Both passes ran: provisional in November, certified and unsealed on
+> 2026-12-07. Kept as the recipe for the next registration.
+
 The registration is frozen (`data/predictions/*_REGISTERED_2026-10-14.csv`,
 tag `registration-2026-11-03`). This is the step-by-step for scoring it. Two
 passes: a **provisional** scorecard from election-night counts within a day,

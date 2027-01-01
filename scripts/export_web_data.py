@@ -4,9 +4,12 @@ Thin orchestration only — every transform it calls is contract-tested.
 Writes to web/public/data/:
   counties.geojson      county geometry (cb_2021 5m scale), fetched once
   metrics_<year>.json   per-election metrics, joined client-side by fips
+  scopes.json           the states and metro areas a reader can focus on
+  measures.json         the ballot measures on the map
+  measure_<id>.json     each measure's county votes against the party vote
 
-Requires CENSUS_API_KEY in the environment and the MIT returns CSV plus the
-cb_2021 5m boundary shapefile under data/raw/ (see README in repo root).
+Requires CENSUS_API_KEY in the environment and the raw files under data/raw/
+(see docs/DATA_SOURCES.md); it stops if a measure's source is missing.
 """
 
 import json
