@@ -97,3 +97,12 @@ export function arrivalColor(frame, lo, hi) {
 export function openingFrame(curve, lead) {
   return Math.max(0, curve.findIndex((v) => v > 0) - lead);
 }
+
+// The states a visitor can zoom to: those with at least one county in this
+// topic's data, sorted by name. The rest would open on an empty map.
+export function statesWithData(states, series) {
+  const have = new Set(Object.keys(series).map((fips) => fips.slice(0, 2)));
+  return Object.entries(states)
+    .filter(([code]) => have.has(code))
+    .sort((a, b) => a[1].localeCompare(b[1]));
+}

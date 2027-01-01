@@ -38,21 +38,30 @@ function eachPoint(coords: unknown, fn: (lng: number, lat: number) => void): voi
 // Out-of-scope features are ignored; an empty scope throws rather than
 // returning a degenerate box that would aim the camera at nothing.
 export function boundsForScope(features: CountyFeature[], fips: Set<string>): Bounds {
-  let west = Infinity;
+  const lngs: number[] = [];
   let south = Infinity;
-  let east = -Infinity;
   let north = -Infinity;
   for (const feature of features) {
     if (!fips.has(feature.properties.fips)) continue;
     eachPoint(feature.geometry.coordinates, (lng, lat) => {
-      west = Math.min(west, lng);
+      lngs.push(lng);
       south = Math.min(south, lat);
-      east = Math.max(east, lng);
       north = Math.max(north, lat);
     });
   }
-  if (west === Infinity) {
+  if (lngs.length === 0) {
     throw new Error("boundsForScope: no counties in scope");
+  }
+  const edges = (values: number[]): [number, number] =>
+    values.reduce<[number, number]>(
+      ([w, e], lng) => [Math.min(w, lng), Math.max(e, lng)],
+      [Infinity, -Infinity],
+    );
+  let [west, east] = edges(lngs);
+  // Wider than half the world means the area crosses the date line (Alaska's
+  // Aleutians): count its eastern longitudes on from the western side.
+  if (east - west > 180) {
+    [west, east] = edges(lngs.map((lng) => (lng > 0 ? lng - 360 : lng)));
   }
   return [
     [west, south],

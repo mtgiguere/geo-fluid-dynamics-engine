@@ -178,3 +178,13 @@ describe("legendModel", () => {
     });
   });
 });
+
+describe("storyline where nobody reports by county", () => {
+  it("says so instead of counting zero winners or blaming the first election", () => {
+    for (const key of ["dem_share_2p", "swing_dem_2p", "median_age"]) {
+      expect(storyline(key, 2024, {})).toBe(
+        "No county-by-county results here. Alaska reports by district, and the territories don't vote for president.",
+      );
+    }
+  });
+});

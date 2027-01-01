@@ -214,6 +214,9 @@ export function storyline(
   invitation = countyInvitation({ phone: false, nation: true }),
 ): string {
   const counties = Object.values(data);
+  if (counties.length === 0) {
+    return "No county-by-county results here. Alaska reports by district, and the territories don't vote for president.";
+  }
   if (key === "dem_share_2p") {
     const rep = counties.filter((c) => c.dem_share_2p < 0.5).length;
     const dem = counties.filter((c) => c.dem_share_2p > 0.5).length;

@@ -404,7 +404,8 @@ _TEMPLATE = r"""<!doctype html>
 <style>
   :root {{
     --ink:{ink}; --ink-2:#1E2D3B; --paper:#F2F3EF; --graphite:#28313B; --muted:#5C6770;
-    --ember:{ember}; --ember-deep:{ember_deep}; --slate:{slate}; --slate-deep:{slate_deep};
+    --ember:{ember}; --ember-deep:{ember_deep};
+    --ember-text:#9A5710; --slate:{slate}; --slate-deep:{slate_deep};
     --neutral:{neutral}; --line:#D8DAD2;
     --sans: ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif: ui-serif,Georgia,"Times New Roman",serif;
@@ -415,7 +416,7 @@ _TEMPLATE = r"""<!doctype html>
     line-height:1.6; -webkit-font-smoothing:antialiased; }}
   .wrap {{ max-width:1080px; margin:0 auto; padding:0 28px; }}
   .eyebrow {{ font:600 12px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
-    color:var(--ember-deep); }}
+    color:var(--ember-text); }}
   h1,h2,h3 {{ text-wrap:balance; letter-spacing:-.02em; }}
   .hero {{ background:var(--ink); color:#EAF0F4; padding:72px 0 56px; }}
   .hero .eyebrow {{ color:var(--ember); }}
@@ -448,12 +449,12 @@ _TEMPLATE = r"""<!doctype html>
   details > p {{ font-size:14.5px; margin:.6em 0 0; }}
   details.original {{ max-width:none; margin:0; padding:0; background:none; border-radius:0; }}
   details.original > summary {{ max-width:1080px; margin:0 auto; padding:26px 28px;
-    font:700 20px var(--sans); color:var(--ember-deep); }}
+    font:700 20px var(--sans); color:var(--ember-text); }}
   .proofs {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
     margin:26px 0 8px; }}
   .proofs div {{ background:#fff; border:1px solid var(--line); border-left:4px solid var(--ember);
     border-radius:6px; padding:18px 20px; }}
-  .proofs b {{ display:block; font:800 34px/1 var(--mono); color:var(--ember-deep);
+  .proofs b {{ display:block; font:800 34px/1 var(--mono); color:var(--ember-text);
     margin-bottom:8px; }}
   code {{ font:500 13px var(--mono); }}
   table.plan {{ width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 6px; }}
@@ -479,7 +480,7 @@ _TEMPLATE = r"""<!doctype html>
   .card.sw {{ background:#F7F8F4; }}
   .card h3 {{ font-size:17px; margin:.4em 0 .6em; line-height:1.3; }}
   .call {{ display:flex; align-items:baseline; gap:10px; margin:6px 0; }}
-  .big {{ font:800 44px/1 var(--mono); color:var(--ember-deep); }}
+  .big {{ font:800 44px/1 var(--mono); color:var(--ember-text); }}
   .of {{ font-size:14px; color:var(--muted); max-width:22ch; line-height:1.3; }}
   .range {{ font-size:13.5px; color:var(--graphite); margin:6px 0 10px; }}
   .card p {{ font-size:14.5px; margin:.4em 0; }}
@@ -509,7 +510,7 @@ _TEMPLATE = r"""<!doctype html>
   .readout b {{ color:#E7EEF3; }}
   ul.props {{ padding-left:20px; }} ul.props li {{ margin:10px 0; font-size:14.5px;
     max-width:80ch; }}
-  .call-tag {{ display:inline-block; font:600 12px var(--mono); color:var(--ember-deep);
+  .call-tag {{ display:inline-block; font:600 12px var(--mono); color:var(--ember-text);
     margin-left:6px; }}
   ul.manifest {{ list-style:none; padding:0; font-size:13px; }}
   ul.manifest li {{ padding:4px 0; border-bottom:1px dashed var(--line); }}
@@ -519,7 +520,7 @@ _TEMPLATE = r"""<!doctype html>
     letter-spacing:.04em; }}
   .backlink:hover {{ color:var(--ember); }}
   .hero .backlink {{ display:inline-block; margin-bottom:24px; }}
-  a {{ color:var(--ember-deep); }}
+  a {{ color:var(--ember-text); }}
   :focus-visible {{ outline:2px solid var(--ember); outline-offset:3px; border-radius:2px; }}
 </style>
 </head>

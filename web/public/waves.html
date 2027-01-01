@@ -159,7 +159,7 @@
 </main>
 <script type="module">
 import {
-  EARLY, FULL, LATE, MID, arrivalColor, crossFrame, frameDelay, isFront, levelAt, levelColor, markCurve, openingFrame, tally, zoomBox,
+  EARLY, FULL, LATE, MID, arrivalColor, crossFrame, frameDelay, isFront, levelAt, levelColor, markCurve, openingFrame, statesWithData, tally, zoomBox,
 } from "./waves.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -200,10 +200,9 @@ function fillStates() {
   stateSel.innerHTML = "";
   stateSel.add(new Option("Whole country", ""));
   if (f) stateSel.add(new Option(`★ Clearest: ${data.states[f.state]}`, f.state));
-  for (const [code, name] of Object.entries(data.states).sort((a, b) => a[1].localeCompare(b[1]))) {
-    stateSel.add(new Option(name, code));
-  }
-  stateSel.value = state && data.states[state] ? state : "";
+  const offered = statesWithData(data.states, topic.series);
+  for (const [code, name] of offered) stateSel.add(new Option(name, code));
+  stateSel.value = offered.some(([code]) => code === state) ? state : "";
   const box = document.getElementById("featured");
   box.hidden = !f;
   if (f) document.getElementById("featuredtext").textContent =

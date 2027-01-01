@@ -110,7 +110,8 @@ _TEMPLATE = r"""<!doctype html>
 <style>
   :root {{
     --ink:{ink}; --ink-2:#1E2D3B; --paper:#F2F3EF; --graphite:#28313B; --muted:#5C6770;
-    --ember:{ember}; --ember-deep:{ember_deep}; --slate:{slate}; --line:#D8DAD2;
+    --ember:{ember}; --ember-deep:{ember_deep};
+    --ember-text:#9A5710; --slate:{slate}; --line:#D8DAD2;
     --sans: ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif: ui-serif,Georgia,"Times New Roman",serif;
     --mono: ui-monospace,"SFMono-Regular","Cascadia Code",Menlo,Consolas,monospace;
@@ -120,7 +121,7 @@ _TEMPLATE = r"""<!doctype html>
     line-height:1.6; -webkit-font-smoothing:antialiased; }}
   .wrap {{ max-width:1080px; margin:0 auto; padding:0 28px; }}
   .eyebrow {{ font:600 12px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
-    color:var(--ember-deep); }}
+    color:var(--ember-text); }}
   h1,h2,h3 {{ text-wrap:balance; letter-spacing:-.02em; }}
   .hero {{ background:var(--ink); color:#EAF0F4; padding:72px 0 56px; }}
   .hero .eyebrow {{ color:var(--ember); }}
@@ -170,9 +171,9 @@ _TEMPLATE = r"""<!doctype html>
     padding:30px 0; border-top:1px dashed var(--line); }}
   @media (max-width:860px) {{ .finding {{ grid-template-columns:1fr; }} }}
   .finding h3 {{ margin:0 0 .4em; font-size:20px; }}
-  .finding .num {{ font:800 13px var(--mono); color:var(--ember-deep); letter-spacing:.1em; }}
+  .finding .num {{ font:800 13px var(--mono); color:var(--ember-text); letter-spacing:.1em; }}
   .finding p {{ font-size:15px; }}
-  .stat {{ font:800 34px/1 var(--mono); color:var(--ember-deep); margin:4px 0 6px; }}
+  .stat {{ font:800 34px/1 var(--mono); color:var(--ember-text); margin:4px 0 6px; }}
   .locked {{ background:var(--ink); color:#EAF0F4; }}
   .locked h2 {{ color:#fff; }} .locked .act {{ color:#fff; }}
   .locked p {{ color:#B7C4CE; }}
@@ -188,7 +189,7 @@ _TEMPLATE = r"""<!doctype html>
     letter-spacing:.04em; }}
   .backlink:hover {{ color:var(--ember); }}
   .hero .backlink {{ display:inline-block; margin-bottom:24px; }}
-  a {{ color:var(--ember-deep); }}
+  a {{ color:var(--ember-text); }}
   :focus-visible {{ outline:2px solid var(--ember); outline-offset:3px; border-radius:2px; }}
 </style>
 </head>

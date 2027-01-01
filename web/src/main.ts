@@ -3,6 +3,8 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import "./style.css";
 import { METRIC_DEFS, countyInvitation, fillColor, legendModel, storyline } from "./metrics";
 import type { MetricDef, Metrics } from "./metrics";
+import { latestOnly } from "./latest";
+import { dropBelowPanel, measureCard, placeName, resultCard } from "./popup";
 import { boundsForScope } from "./scope";
 import type { CountyFeature, Scope } from "./scope";
 import { DISSONANCE_DEF, measureCaption, measureStoryline } from "./measure";
@@ -88,6 +90,11 @@ let activeOverlay: MeasureOverlay | null = null;
 
 // The open county answer, if any.
 let countyPopup: mapboxgl.Popup | null = null;
+let openCounty: { fips: string; name: string } | null = null;
+
+// One line of tickets for both yearly views and measures, so whichever the
+// reader chose last is what ends up on the map.
+const beginRequest = latestOnly();
 
 function currentMetricDef(): MetricDef {
   return METRIC_DEFS.find((d) => d.key === metricSelect.value) ?? METRIC_DEFS[0]!;
@@ -165,8 +172,12 @@ async function applyView(): Promise<void> {
     const id = value.slice(MEASURE_PREFIX.length);
     const measure = measures.find((m) => m.id === id);
     if (!measure) return;
+    setYearControlsEnabled(false);
+    const isLatest = beginRequest();
+    const overlay = await loadMeasureOverlay(id);
+    if (!isLatest()) return;
     activeMeasure = measure;
-    activeOverlay = await loadMeasureOverlay(id);
+    activeOverlay = overlay;
     for (const fips of allFips) {
       const county = activeOverlay[fips];
       map.setFeatureState(
@@ -182,7 +193,6 @@ async function applyView(): Promise<void> {
       fillColor(DISSONANCE_DEF) as mapboxgl.ExpressionSpecification,
     );
     renderMeasureLegend(measure);
-    setYearControlsEnabled(false);
     scopeSelect.value = measure.scope;
     applyScope(); // filter + camera + status + (measure-aware) storyline
     return;
@@ -246,9 +256,11 @@ async function fetchJson<T>(path: string): Promise<T> {
 }
 
 async function loadYear(year: number): Promise<void> {
+  const isLatest = beginRequest();
   if (!metricsCache.has(year)) {
     metricsCache.set(year, await fetchJson<YearMetrics>(`data/metrics_${year}.json`));
   }
+  if (!isLatest()) return;
   currentMetrics = metricsCache.get(year)!;
   for (const fips of allFips) {
     const m = currentMetrics[fips];
@@ -258,6 +270,9 @@ async function loadYear(year: number): Promise<void> {
     );
   }
   yearLabel.textContent = String(year);
+  if (countyPopup && openCounty) {
+    countyPopup.setHTML(countyCard(openCounty.fips, openCounty.name));
+  }
   renderStatus();
   renderStoryline();
 }
@@ -265,6 +280,12 @@ async function loadYear(year: number): Promise<void> {
 // The status counts counties IN THE ACTIVE SCOPE, so it agrees with the map
 // and the storyline (Kansas reads "105 counties", not the national 3,112).
 function renderStatus(): void {
+  if (activeOverlay) {
+    // A measure was voted on once, so the slider's year does not belong here.
+    const voted = Object.values(activeOverlay).filter((c) => c.dissonance != null).length;
+    status.textContent = `${voted.toLocaleString()} counties`;
+    return;
+  }
   const year = YEARS[Number(slider.value)]!;
   const counted = Object.keys(scopedMetrics()).length;
   status.textContent = `${counted.toLocaleString()} counties · ${year}`;
@@ -298,51 +319,17 @@ function startPlaying(): void {
   }, 1600);
 }
 
-function fmtPct(v: number | null): string {
-  return v == null ? "–" : `${(v * 100).toFixed(1)}%`;
-}
-function fmtNum(v: number | null): string {
-  return v == null ? "–" : v.toLocaleString();
-}
-function fmtUsd(v: number | null): string {
-  return v == null ? "–" : `$${v.toLocaleString()}`;
-}
-function fmtLean(share: number): string {
-  return share >= 0.5
-    ? `D +${((share - 0.5) * 200).toFixed(1)}`
-    : `R +${((0.5 - share) * 200).toFixed(1)}`;
-}
-function fmtSwing(swing: number | null): string {
-  if (swing == null) return "–";
-  return swing >= 0 ? `D +${(swing * 100).toFixed(1)}` : `R +${(-swing * 100).toFixed(1)}`;
-}
-function fmtQuadrant(quadrant: string | null): string {
-  const labels: Record<string, string> = {
-    "high-high": "D-swing core",
-    "low-low": "R-swing core",
-    "high-low": "D outlier",
-    "low-high": "R outlier",
-  };
-  return quadrant == null ? "–" : (labels[quadrant] ?? quadrant);
-}
-
-function popupHtml(name: string, m: Metrics): string {
-  return `
-    <strong>${name}</strong>
-    <table>
-      <tr><td>Two-party result</td><td><b>${fmtLean(m.dem_share_2p)}</b></td></tr>
-      <tr><td>Swing vs last election</td><td>${fmtSwing(m.swing_dem_2p)}</td></tr>
-      <tr><td>Wave position</td><td>${fmtQuadrant(m.swing_lisa_quadrant)}</td></tr>
-      <tr><td>Total votes</td><td>${fmtNum(m.total_votes)}</td></tr>
-      <tr><td>Population</td><td>${fmtNum(m.total_population)}</td></tr>
-      <tr><td>Median age</td><td>${fmtNum(m.median_age)}</td></tr>
-      <tr><td>65 and over</td><td>${fmtPct(m.pct_65_plus)}</td></tr>
-      <tr><td>Median income</td><td>${fmtUsd(m.median_hh_income)}</td></tr>
-      <tr><td>Median home value</td><td>${fmtUsd(m.median_home_value)}</td></tr>
-      <tr><td>Owner-occupied</td><td>${fmtPct(m.pct_owner_occupied)}</td></tr>
-      <tr><td>Bachelor's or higher</td><td>${fmtPct(m.pct_bachelors_plus)}</td></tr>
-    </table>
-    <small>Demographics: ACS 5-year ${m.acs_vintage}</small>`;
+// The card for one county, about whatever is on screen: the ballot measure if
+// one is selected, otherwise the chosen year's presidential vote.
+function countyCard(fips: string, name: string): string {
+  const place = placeName(fips, name);
+  if (activeMeasure && activeOverlay) {
+    return measureCard(place, activeMeasure, activeOverlay[fips]);
+  }
+  const m = currentMetrics[fips];
+  return m
+    ? resultCard(place, m)
+    : `<strong>${place}</strong><br/><small>No separate result here. Its votes are reported with a larger area, or it does not vote for president.</small>`;
 }
 
 map.on("load", async () => {
@@ -432,7 +419,7 @@ map.on("load", async () => {
     if (!feature) return;
     const fips = (feature.properties as { fips: string }).fips;
     const name = (feature.properties as { NAME: string }).NAME;
-    const m = currentMetrics[fips];
+    openCounty = { fips, name };
     // On a phone the answer is a card over the map's lower part, so bring the
     // tapped county up to the middle of what stays visible.
     if (phoneLayout.matches) {
@@ -441,12 +428,14 @@ map.on("load", async () => {
     }
     countyPopup = new mapboxgl.Popup({ maxWidth: "320px" })
       .setLngLat(e.lngLat)
-      .setHTML(
-        m
-          ? popupHtml(name, m)
-          : `<strong>${name}</strong><br/><small>No county-level data (reported statewide or non-voting territory)</small>`,
-      )
+      .setHTML(countyCard(fips, name))
       .addTo(map);
+    if (!phoneLayout.matches) {
+      const card = countyPopup.getElement()!.getBoundingClientRect();
+      const panelBottom = document.querySelector("#bar")!.getBoundingClientRect().bottom;
+      const drop = dropBelowPanel(card, e.point.y, panelBottom);
+      if (drop > 0) map.panBy([0, -drop]);
+    }
   });
   map.on("mouseenter", "county-fills", () => {
     map.getCanvas().style.cursor = "pointer";
