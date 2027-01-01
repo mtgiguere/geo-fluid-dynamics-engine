@@ -10,13 +10,13 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "mapbox-gl": "^3.36.0"
+    "mapbox-gl": "^3.37.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@types/geojson": "^7946.0.16",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
