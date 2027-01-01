@@ -52,7 +52,7 @@ in the order the argument built, including the ideas that failed their tests:
   lead the others found none.
 - Slow-building ideas travel neighbor to neighbor. Knowing which states usually
   go first and where an idea is now helps call where it goes next (baby names:
-  57% of picks correct against 36% at random). News lands everywhere at once.
+  56% of picks correct against 41% at random). News lands everywhere at once.
 - Party is a label; disposition is the signal. Direct issue votes expose it.
 - "False Bastions": places whose issue vote runs ahead of their party, on the
   social axis (abortion) and the economic one (minimum wage, strongest in the

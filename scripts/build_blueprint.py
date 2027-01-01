@@ -54,6 +54,10 @@ def _figure(notebook: str, nth: int = 0) -> str:
     return "data:image/png;base64," + images[nth].replace("\n", "")
 
 
+def _spread(row: pd.Series) -> str:
+    return f"{row['ratio']:.2f} [{row['ratio_lo']:.2f}, {row['ratio_hi']:.2f}]"
+
+
 def main() -> None:
     figs = {
         "leadlag": _figure("leadlag_node_roles"),
@@ -79,6 +83,10 @@ def main() -> None:
         latest_prediction_file(pred, "county_receipts_mo")[0], dtype={"fips": str}
     )
     leaders, repeated = abortion_repeat(reg, receipts, votes)
+    # Written by notebooks/names_and_laws_waves.py: of five states picked, the
+    # share that took a name up within three years, by way of picking.
+    donors = pd.read_csv(results / "donor_waves.csv").set_index("candidate")
+    next_state = pd.read_csv(results / "where_next.csv").set_index(["idea", "ranking"])["hit"]
     html = _TEMPLATE.format(
         favicon=_FAVICON,
         ink=INK,
@@ -89,6 +97,10 @@ def main() -> None:
         supplements=" and ".join(supplements),
         n_leaders=leaders,
         n_repeated=repeated,
+        donors_all=_spread(donors.loc["all 15"]),
+        donors_buttigieg=_spread(donors.loc["Buttigieg"]),
+        next_hit=next_state["names", "both"] * 100,
+        next_random=next_state["names", "at random"] * 100,
         n_calls=len(graded),
         n_correct=int(graded["winner_correct"].sum()),
         n_in_range=int(graded["in_range"].sum()),
@@ -488,8 +500,8 @@ _TEMPLATE = r"""<!doctype html>
         <p>State laws and baby names move the same way. So does politics, when you look closely
         enough: in the 2019 primary, a new candidate's donors spread county to county over
         months. And it's useful: know which states usually go first and where a baby name
-        has already landed, and 57% of your next five picks adopt it within three years, against 36%
-        picking at random.</p>
+        has already landed, and {next_hit:.0f}% of your next five picks adopt it within three years,
+        against {next_random:.0f}% picking at random.</p>
         <p>The data told us no twice. We didn't quit. We built a better camera, and there was the
         wave. <a href="https://github.com/mtgiguere/geo-fluid-dynamics-engine/blob/main/docs/ENGINEERING_JOURNAL.md">Read
         the engineering journal</a>, wrong turns included.</p>
@@ -502,7 +514,7 @@ _TEMPLATE = r"""<!doctype html>
           <p>A discrete-time hazard model with each state's own clock removed. The learning ratio
           compares neighbors who went before with neighbors who went after, who could not have
           been copied: solar 2.6 to 3.1, state laws about 1.6, baby names about 10, a new
-          candidate's donors 1.27 [1.06, 1.52], Buttigieg 1.64 [1.13, 2.26]. Giving after the
+          candidate's donors {donors_all}, Buttigieg {donors_buttigieg}. Giving after the
           Dobbs ruling shows none: 735 of the 797 counties that surged did so the same day. Solar
           is the calibration case, already established by Bollinger and Gillingham (2012). The
           model shows neighbors going first; an experiment is what shows cause.</p>

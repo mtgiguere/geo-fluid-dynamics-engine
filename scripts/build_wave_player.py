@@ -34,26 +34,29 @@ DATA_OUT = ROOT / "web/public/data/waves.json"
 # left off: on one projection they would shrink the lower 48 to a speck.
 OFF_MAP = ("02", "15", "60", "66", "69", "72", "78")
 
+# Each verdict's numbers come from notebooks/candidate_donors_wave.py.
+SPREAD = ROOT / "data/results/donor_waves.csv"
 CANDIDATES = {
     "buttigieg": (
         "Pete Buttigieg's donors, 2019",
-        "A wave. Neighbors who gave first pulled 1.6 times as hard [1.13 to 2.26].",
+        "A wave. Neighbors who gave first pulled {ratio} times as hard [{low} to {high}].",
     ),
     "sanders": (
         "Bernie Sanders' donors, 2019",
-        "A wave. Neighbors who gave first pulled 1.4 times as hard [1.09 to 1.88].",
+        "A wave. Neighbors who gave first pulled {ratio} times as hard [{low} to {high}].",
     ),
     "warren": (
         "Elizabeth Warren's donors, 2019",
-        "Probably a wave. Neighbors who gave first pulled 1.5 times as hard [0.95 to 2.13].",
+        "Probably a wave. Neighbors who gave first pulled {ratio} times as hard [{low} to {high}].",
     ),
     "yang": (
         "Andrew Yang's donors, 2019",
-        "No county wave. Who gave first made little difference: 1.1 [0.64 to 1.82].",
+        "No county wave. Who gave first made little difference: {ratio} [{low} to {high}].",
     ),
     "biden": (
         "Joe Biden's donors, 2019",
-        "A broadcast. Already known everywhere, he landed everywhere at once: 1.1 [0.79 to 1.47].",
+        "A broadcast. Already known everywhere, he landed everywhere at once: "
+        "{ratio} [{low} to {high}].",
     ),
 }
 # The state where each idea is easiest to SEE, from a scratch scan
@@ -117,6 +120,7 @@ def _candidates(look: pd.DataFrame) -> list[dict]:
     donors = donors.merge(look, on="zip5")
     donors["period"] = donors["date"] - pd.to_timedelta(donors["date"].dt.weekday, unit="D")
     periods = list(pd.date_range("2018-12-31", "2020-01-27", freq="W-MON"))
+    spread = pd.read_csv(SPREAD).set_index("candidate")
     topics = []
     for cand, (title, verdict) in CANDIDATES.items():
         counts = donors[donors["cand"] == cand].groupby(["fips", "period"])["new_donors"].sum()
@@ -131,7 +135,11 @@ def _candidates(look: pd.DataFrame) -> list[dict]:
                 # candidate's mark lands on the summer debates and the June 30
                 # deadline, a broadcast that hides the difference.
                 "mark": 2,
-                "verdict": verdict,
+                "verdict": verdict.format(
+                    ratio=f"{spread.loc[cand.capitalize(), 'ratio']:.1f}",
+                    low=f"{spread.loc[cand.capitalize(), 'ratio_lo']:.2f}",
+                    high=f"{spread.loc[cand.capitalize(), 'ratio_hi']:.2f}",
+                ),
             }
         )
     return topics

@@ -16,14 +16,17 @@ Three steps, each tested here:
      quarter for everyone) is accounted for.
 """
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from geofluid.spatial.timing import (
     at_risk_table,
+    at_risk_waves,
     fit_hazard,
     fit_neighbour_hazard,
     photograph_takeoffs,
+    resample_hazard,
     takeoff_quarters,
 )
 
@@ -429,3 +432,87 @@ def test_a_photograph_dates_a_takeoff_to_the_first_picture_that_shows_it() -> No
         "C": 2008,
         "D": 2012,
     }
+
+
+def test_many_waves_stack_into_one_table_each_with_its_own_units_still_waiting() -> None:
+    """Two laws over two bordering states watched to 2003.
+
+    Law p: A in 2001, B in 2002. Rows: 2001 A event 1, B 0; 2002 B event 1. Three.
+    Law q: A in 2002, B never. Its own clock starts in 2002: A event 1, B 0 in
+    2002, B 0 in 2003. Three. B is waiting on q although q's rows never name it,
+    because `units` says everyone who was watched.
+    """
+    takeoffs = pd.DataFrame(
+        {
+            "wave": ["p", "p", "q"],
+            "fips": ["A", "B", "A"],
+            "takeoff": pd.to_datetime(["2001-01-01", "2002-01-01", "2002-01-01"]),
+        }
+    )
+    border = {"A": frozenset({"B"}), "B": frozenset({"A"})}
+
+    table = at_risk_waves(
+        takeoffs, border, freq="YS", units=["A", "B"], end=pd.Timestamp("2003-01-01")
+    )
+
+    got = sorted(
+        zip(table["wave"], table["fips"], table["period"].dt.year, table["event"], strict=True)
+    )
+    assert got == [
+        ("p", "A", 2001, 1),
+        ("p", "B", 2001, 0),
+        ("p", "B", 2002, 1),
+        ("q", "A", 2002, 1),
+        ("q", "B", 2002, 0),
+        ("q", "B", 2003, 0),
+    ]
+
+
+def test_resampling_identical_waves_returns_the_same_answer_every_time() -> None:
+    """Three waves that are copies of one another. Whichever three are drawn,
+    the evidence is the same table three times over, so every draw must give
+    exactly the fit on the full table: chance has no room to act.
+    """
+    one = pd.DataFrame(
+        {
+            "fips": ["A", "B", "C", "D", "E", "F"],
+            "period": ["1"] * 6,
+            "event": [1, 1, 0, 1, 0, 0],
+            "neighbour_share": [1.0, 1.0, 1.0, 0.0, 0.0, 0.0],
+        }
+    )
+    table = pd.concat([one.assign(wave=w) for w in "pqr"], ignore_index=True)
+    full = fit_hazard(table, ["neighbour_share"], "national")
+
+    draws = resample_hazard(
+        table,
+        ["neighbour_share"],
+        "national",
+        by=table["wave"],
+        draws=5,
+        rng=np.random.default_rng(),
+    )
+
+    assert len(draws) == 5
+    assert draws["neighbour_share"].tolist() == pytest.approx([full["neighbour_share"]] * 5)
+
+
+def test_a_wave_too_young_to_grade_leaves_the_other_waves_dates_alone() -> None:
+    """With a one-year window, a year counts only if the next one is on record.
+    The record ends in 2004. Law p (A 2001, B 2002) has rows from 2001. Law q
+    began in 2004, so it has none. The stacked table is p's, and its periods are
+    still dates (found on the real laws: the empty piece turned them to text).
+    """
+    takeoffs = pd.DataFrame(
+        {
+            "wave": ["p", "p", "q"],
+            "fips": ["A", "B", "A"],
+            "takeoff": pd.to_datetime(["2001-01-01", "2002-01-01", "2004-01-01"]),
+        }
+    )
+    border = {"A": frozenset({"B"}), "B": frozenset({"A"})}
+
+    table = at_risk_waves(takeoffs, border, "YS", end=pd.Timestamp("2004-01-01"), window=1)
+
+    assert set(table["wave"]) == {"p"}
+    assert set(table["period"].dt.year) == {2001, 2002}

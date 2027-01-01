@@ -59,7 +59,7 @@ can earn.
 > need someone to measure it.
 
 **Longer:** Rooftop solar beats chance clearly enough to see (New York). A
-new candidate's donor base spreads too (Buttigieg 1.6x in the model), but
+new candidate's donor base spreads too (Buttigieg 1.7x in the model), but
 on a map the hand-offs look like chance. A faint signal over thousands of
 counties is real and usable, but only by measuring it, not by eyeballing.
 
