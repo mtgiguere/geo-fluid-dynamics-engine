@@ -128,30 +128,37 @@ same issue is the best guide you can have.
 The map is showing one thing: **the gap between how a county votes on the
 issue and how its party label says it "should" vote.** Not who won. The gap.
 
-Walk one real county with us. Clark County, Missouri — the state's
-northeastern tip — gave the Democratic presidential candidate **19%** in
-2024. The party map writes it off: one neighbor in five. On the same day, on
-the same ballots, **40% of Clark County voted pro-choice**. Two in five. The
-label said one-in-five; the direct question found two-in-five. That
-21-point gap is what the map colors. Nothing about Clark County's yard
-signs, church marquees, or bumper stickers would have told you — the *only*
-place that second number exists is the ballot measure, and now the map.
+Walk one real county with us. Ray County, Missouri, just outside Kansas
+City, gave the Democratic presidential candidate **25%** in 2024. The party map
+writes it off: one neighbor in four. On the same day, on the same ballots,
+**44% of Ray County voted pro-choice**. That 19-point gap is what the map
+colors. Nothing about Ray County's yard signs, church marquees, or bumper
+stickers would have told you. The *only* place that second number exists is the
+ballot measure, and now the map.
+
+Then the question came back. In November 2026 abortion was on the Missouri
+ballot again, and **48% of Ray County voted pro-choice**.
 
 Now the crucial correction, because almost everyone misreads this at first:
 
-> **Clark County still voted 60% against.** The map is NOT saying "you can
-> win Clark County." For a statewide ballot measure you don't need to win
-> counties — every vote counts the same statewide. The map is saying votes
-> are CHEAPER here than the label claims: thousands of quiet agreers, zero
-> attention paid to them by anyone, because everyone read the label. You're
-> not flipping a county; you're harvesting where the orchard is secretly
-> twice as full.
+> **Ray County still voted 52% against.** The map is NOT saying "you can
+> win Ray County." For a statewide ballot measure you don't need to win
+> counties: every vote counts the same statewide. The map is saying there are
+> far more people on your side here than the label claims: about 3,750 of them
+> in 2026, and little attention paid to them by anyone, because everyone read
+> the label. You're not flipping a county; you're harvesting where the orchard
+> is secretly twice as full.
 
-Contrast Bollinger County: 12% Democratic, 21% pro-choice. Also "ahead of
-its label" — but by less than its equally-red peers moved, so the engine
-scores it *behind* expectations. Same red label as Clark; opposite verdict.
-That's the whole point: **the label can't tell these two counties apart.
-The ballot can.**
+Contrast Bollinger County: 12% Democratic, 21% pro-choice in 2024 and 25% in
+2026. Also "ahead of its label", but by less than equally red counties were, so
+the engine scores it *behind* expectations, both times. Two red counties on the
+party map, opposite verdicts. That's the whole point: **the label can't tell
+you which is which. The ballot can.**
+
+One county is an illustration; the group is the evidence. Of the 27 Missouri red
+counties furthest ahead of their party on abortion in 2024, 25 were ahead again in
+2026. Two were not: Clark, which had led the whole list, and Atchison. Plan around a group of
+counties, never a single one.
 
 ## "So what do I actually DO?" — the three buckets, in action words
 
@@ -160,8 +167,8 @@ translated from map-language into Tuesday-afternoon language:
 
 - **TARGET (red label, big gap)** — *persuasion country.* Your scarce
   door-knocking, town-halls, and visibility money go here. And know what
-  job you're doing: you are usually not converting anyone. Two in five
-  already agree — in a place where everyone assumes it's one in five,
+  job you're doing: you are usually not converting anyone. In Ray County
+  nearly half already agree, in a place where everyone assumes it's one in four,
   *including the agreers*. Your job is to make agreement visible and
   ordinary: a yard sign where "nobody like us" has one, a neighbor saying
   it out loud first. You're building a permission structure, not winning
@@ -198,8 +205,8 @@ translated from map-language into Tuesday-afternoon language:
   sleepy standalone ballot. WHO shows up decides close measures; our
   Missouri data shows primary-day electorates behave like a different
   state.
-- **A journalist or researcher:** the anomalies are your leads. "Why is
-  this 19%-Democratic county 21 points pro-choice?" is a story with a
+- **A journalist or researcher:** the anomalies are your leads. "Why did
+  this 25%-Democratic county vote 44% pro-choice?" is a story with a
   dateline; the map hands you the dateline.
 
 ## Five questions to ask standing in front of the map
@@ -229,8 +236,8 @@ grade: 7 of 7 winners called correctly.
   a statement about a place, never about your neighbor.
 - **Issues nobody voted on.** No measure, no signal (see Georgia, above).
 - **The future, unaccountably.** The project's rule for predictions is that
-  they get written down *in public, before* the election, and scored after —
-  that experiment is running right now for Missouri's November 2026 ballot.
+  they get written down *in public, before* the election, and scored after.
+  Missouri's November 2026 ballot was the first, and its grade is public.
 
 ## The whole thing on one napkin
 

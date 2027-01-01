@@ -132,8 +132,9 @@ geography stayed the dominant organizer throughout (0.50–0.74). The "diploma
 divide" was the defining axis of the 2016/2020 *swings* specifically, not a
 permanent new map; 2024's broad rightward shift was not education-patterned.
 
-A realignment that switches on and off is precisely the regime-change signal the
-unbuilt **Module 5 (systemic phase transitions)** is meant to detect — and a
+A realignment that switches on and off is precisely the regime-change signal
+**Module 5 (systemic phase transitions)** is meant to detect (its first gauge, how
+closely abortion tracks party, is graded in Finding 7) — and a
 caution against treating any single election's cleavage as the new permanent
 structure. *(Notebook: `education_channel_over_time`.)*
 
@@ -448,7 +449,7 @@ The plan and every setting were written down first (research log,
 - **Ranges sized from past misses hold on average and fail on the
   surprise.** Every method's 90% range held 87-89% of 2024 counties, but
   65% on abortion with party alone (28% with the wrong analog). The 2026
-  registration's ranges held 65%.
+  registration's ranges held 66% on the same terms (statewide level given).
 
 *What it changes:* use the same-subject past vote whenever one exists;
 otherwise partisanship, with "how party-line will this be?" as its own
@@ -481,8 +482,8 @@ The engine is a poor oracle and an excellent instrument. Its value is:
   changes the headline numbers by <0.005). Sharpest new caveat: resistance
   coheres by ELECTORATE TYPE (general×general mean r ≈ +0.47 vs
   primary×general ≈ +0.06, while the two primary measures correlate +0.44
-  with each other) — the turnout adjustment is where the 2026 prediction will
-  be won or lost. *(Notebook: `mo_issue_space`.)*
+  with each other). We expected turnout to decide the 2026 prediction; it did
+  not (r = -0.07 between our misses and turnout, Finding 7). *(Notebook: `mo_issue_space`.)*
 - **Migration as the network:** people moving *is* the geospatial signal;
   county-to-county migration flows are a better-motivated diffusion network than
   borders or demographic similarity. First test, on solar (2026-12-16): moving ties

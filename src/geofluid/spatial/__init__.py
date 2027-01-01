@@ -1,1 +1,1 @@
-"""Spatial structure: adjacency, weights matrices, and (later) diffusion."""
+"""Spatial structure: who neighbours whom, and how ideas pass between them."""
